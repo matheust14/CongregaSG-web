@@ -5,6 +5,7 @@ import { useAuth } from "../hooks/useAuth";
 import { translateAuthError } from "../services/authService";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SENHA_MIN_CARACTERES = 6;
 
 const inputBase =
   "peer h-[52px] w-full select-none rounded-[14px] border bg-slate-50 px-4 text-base text-slate-900 placeholder:text-slate-400 transition-all duration-300 ease-smooth hover:border-slate-300 focus:bg-white focus:outline-none sm:text-sm";
@@ -23,12 +24,15 @@ export default function Login() {
   const [errors, setErrors] = useState<{ email?: string; senha?: string }>({});
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [touched, setTouched] = useState({ email: false, senha: false });
 
   const validate = () => {
     const next: typeof errors = {};
     if (!email.trim()) next.email = "Informe seu e-mail.";
     else if (!EMAIL_RE.test(email)) next.email = "Informe um e-mail válido.";
     if (!senha) next.senha = "Informe sua senha.";
+    else if (senha.length < SENHA_MIN_CARACTERES)
+      next.senha = `A senha deve ter pelo menos ${SENHA_MIN_CARACTERES} caracteres.`;
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -51,6 +55,16 @@ export default function Login() {
 
   const generalError = error ?? sessionErro;
   const podeTentar = email.trim().length > 0 && senha.length > 0;
+
+  const emailInvalido = email.trim().length > 0 && !EMAIL_RE.test(email);
+  const senhaCurta = senha.length > 0 && senha.length < SENHA_MIN_CARACTERES;
+  const emailMsg =
+    errors.email ??
+    (touched.email && emailInvalido ? "Informe um e-mail válido." : null);
+  const senhaCurtaMsg =
+    !errors.senha && touched.senha && senhaCurta
+      ? `A senha deve ter pelo menos ${SENHA_MIN_CARACTERES} caracteres.`
+      : null;
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-sky-50 to-blue-50 px-4 py-10">
@@ -103,13 +117,14 @@ export default function Login() {
                   placeholder="voce@exemplo.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  aria-invalid={!!errors.email || undefined}
-                  className={`${inputBase} ${errors.email ? inputInvalid : inputNormal} pl-11`}
+                  onBlur={() => setTouched((t) => ({ ...t, email: true }))}
+                  aria-invalid={!!emailMsg || undefined}
+                  className={`${inputBase} ${emailMsg ? inputInvalid : inputNormal} pl-11`}
                 />
               </div>
-              {errors.email && (
+              {emailMsg && (
                 <p role="alert" aria-live="polite" className="animate-fade-in mt-1.5 text-sm font-medium text-red-600">
-                  {errors.email}
+                  {emailMsg}
                 </p>
               )}
             </div>
@@ -128,6 +143,7 @@ export default function Login() {
                   placeholder="••••••••"
                   value={senha}
                   onChange={(e) => setSenha(e.target.value)}
+                  onBlur={() => setTouched((t) => ({ ...t, senha: true }))}
                   aria-invalid={!!errors.senha || undefined}
                   className={`${inputBase} ${errors.senha ? inputInvalid : inputNormal} pr-14 pl-11`}
                 />
@@ -147,6 +163,11 @@ export default function Login() {
               {errors.senha && (
                 <p role="alert" aria-live="polite" className="animate-fade-in mt-1.5 text-sm font-medium text-red-600">
                   {errors.senha}
+                </p>
+              )}
+              {senhaCurtaMsg && (
+                <p aria-live="polite" className="animate-fade-in mt-1.5 text-sm font-medium text-amber-600">
+                  {senhaCurtaMsg}
                 </p>
               )}
             </div>
