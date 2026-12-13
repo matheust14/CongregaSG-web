@@ -5,3 +5,8 @@ dist
 *.local
 .firebase/
 *.tsbuildinfo
+
+# Chaves de service account (firebase-admin) — nunca versionar
+serviceAccount*.json
+adminsdk-*.json
+*-firebase-adminsdk-*.json
