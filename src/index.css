@@ -63,6 +63,12 @@ input::placeholder {
   -webkit-user-select: none;
 }
 
+@media (max-width: 640px) {
+  body {
+    font-weight: 600;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-card-in,
   .animate-blob,
