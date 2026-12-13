@@ -9,18 +9,24 @@
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Paleta Congregação Sul Guará (app mobile) */
-  --color-page: #f1f3f7;
-  --color-ink: #2d3748;
-  --color-ink-soft: #4a5568;
+  --color-page: #f3f5f9;
+  --color-ink: #1f2937;
+  --color-ink-soft: #6b7280;
+  --color-ink-faint: #9ca3af;
+  --color-ink-body: #374151;
+  --color-line: #e5e9f0;
   --color-brand: #4a90d9;
-  --color-brand-light: #5496d4;
-  --color-brand-vivid: #4b8bf5;
-  --color-brand-active: #3b82f6;
+  --color-brand-hover: #3a7bc0;
+  --color-brand-active: #3a7bc0;
   --color-brand-tint: #eaf2fb;
-  --color-accent-orange: #e8a33d;
-  --color-accent-orange-soft: #fdf3e3;
+  --color-field-a: #5b9bdd;
+  --color-field-b: #4a87c9;
+  --color-zoom-a: #5b93f7;
+  --color-zoom-b: #4a82ee;
   --color-danger: #e53e3e;
   --color-danger-soft: #fdf2f2;
+  --color-danger-line: #fbd5d5;
+  --color-danger-hover: #fbe4e4;
 }
 
 body {

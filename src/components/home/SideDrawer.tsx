@@ -81,13 +81,16 @@ export default function SideDrawer({ aberto, onFechar }: SideDrawerProps) {
 
   const emRotaArranjo = location.pathname.startsWith("/arranjo-oradores");
 
+  const classesItem =
+    "relative flex min-h-14 w-full items-center gap-3.5 rounded-[14px] px-4 text-left text-[15px] font-semibold transition-all duration-200 ease-out";
+
   return (
     <>
       {/* Overlay */}
       <div
         aria-hidden="true"
         onClick={onFechar}
-        className={`fixed inset-0 z-40 bg-slate-900/50 transition-opacity duration-300 ease-smooth ${
+        className={`fixed inset-0 z-40 bg-slate-950/45 backdrop-blur-[2px] transition-opacity duration-[250ms] ease-out ${
           aberto ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
@@ -97,32 +100,38 @@ export default function SideDrawer({ aberto, onFechar }: SideDrawerProps) {
         role="dialog"
         aria-label="Menu"
         aria-hidden={!aberto}
-        className={`fixed inset-y-0 left-0 z-50 flex w-[75%] max-w-xs flex-col rounded-tr-3xl bg-white shadow-2xl transition-transform duration-300 ease-smooth ${
-          aberto ? "translate-x-0" : "-translate-x-full"
+        className={`fixed inset-y-0 left-0 z-50 flex w-[340px] max-w-[85vw] flex-col rounded-r-3xl bg-white transition-[transform,box-shadow] duration-[250ms] ease-smooth ${
+          aberto
+            ? "translate-x-0 shadow-[8px_0_30px_rgba(16,24,40,0.08)]"
+            : "-translate-x-full shadow-none"
         }`}
       >
         {/* Topo: fechar + perfil */}
-        <div className="flex items-start justify-between px-5 pt-5">
+        <div className="flex items-start justify-between px-5 pb-4 pt-5">
           <div className="flex flex-col items-center gap-2">
             <div className="relative">
-              <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-2 border-brand bg-brand-tint">
+              <div className="flex h-[88px] w-[88px] items-center justify-center overflow-hidden rounded-full border-2 border-brand bg-brand-tint shadow-md">
                 {fotoUrl ? (
-                  <img src={fotoUrl} alt="" className="h-full w-full object-cover" />
+                  <img
+                    src={fotoUrl}
+                    alt=""
+                    className="h-full w-full object-cover"
+                  />
                 ) : (
-                  <User size={44} className="text-brand" />
+                  <User size={36} className="text-brand" />
                 )}
               </div>
               <span
                 aria-hidden="true"
-                className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-brand text-white"
+                className="absolute -bottom-0.5 -right-0.5 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-brand text-white shadow-sm transition-transform duration-200 hover:scale-105"
               >
-                <Camera size={14} />
+                <Camera size={13} />
               </span>
             </div>
-            <p className="max-w-full truncate text-center text-base font-bold text-ink">
+            <p className="max-w-[220px] truncate text-center text-lg font-bold tracking-tight text-ink">
               {nome}
             </p>
-            <p className="max-w-full truncate text-center text-xs text-slate-500">
+            <p className="max-w-[220px] truncate text-center text-[13px] text-ink-soft">
               {email}
             </p>
           </div>
@@ -130,66 +139,86 @@ export default function SideDrawer({ aberto, onFechar }: SideDrawerProps) {
             type="button"
             onClick={onFechar}
             aria-label="Fechar menu"
-            className="flex h-11 w-11 items-center justify-center rounded-full text-ink-soft transition-all duration-200 ease-smooth hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-active/40 active:scale-95"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-ink-soft transition-colors duration-200 hover:bg-page focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
           >
-            <ChevronLeft size={24} />
+            <ChevronLeft size={22} />
           </button>
         </div>
 
-        <div className="mx-5 mt-4 border-t border-slate-100" />
+        <div className="mx-5 border-t border-line" />
 
         {/* Itens */}
-        <nav className="mt-3 flex-1 overflow-y-auto px-3 pb-4" aria-label="Menu lateral">
+        <nav
+          className="mt-3 flex-1 overflow-y-auto px-3 pb-4"
+          aria-label="Menu lateral"
+        >
           {ITENS.map((item) => {
-            const classesBase =
-              "flex min-h-16 w-full items-center gap-3 rounded-2xl px-4 text-left text-[15px] font-semibold transition-all duration-200 ease-smooth";
-
             if (item.children) {
               const abertoAcordeao = expandido === item.label;
               return (
-                <div key={item.label}>
+                <div key={item.label} className="mb-1">
                   <button
                     type="button"
-                    onClick={() => setExpandido(abertoAcordeao ? null : item.label)}
+                    onClick={() =>
+                      setExpandido(abertoAcordeao ? null : item.label)
+                    }
                     aria-expanded={abertoAcordeao}
-                    className={`${classesBase} ${
+                    className={`${classesItem} ${
                       emRotaArranjo
-                        ? "bg-brand-tint text-brand"
-                        : "text-ink hover:bg-slate-50 active:bg-slate-100"
+                        ? "bg-brand-tint text-brand-hover"
+                        : "text-ink-body hover:bg-page active:bg-line/60"
                     }`}
                   >
+                    {emRotaArranjo && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 top-1/2 h-7 w-[3px] -translate-y-1/2 rounded-full bg-brand"
+                      />
+                    )}
                     <item.Icon
-                      size={20}
-                      className={`shrink-0 ${emRotaArranjo ? "text-brand" : "text-ink-soft"}`}
+                      size={22}
+                      strokeWidth={1.75}
+                      className={`shrink-0 ${emRotaArranjo ? "text-brand-hover" : "text-ink-soft"}`}
                     />
                     <span className="flex-1">{item.label}</span>
                     <ChevronDown
                       size={18}
-                      className={`text-slate-400 transition-transform duration-200 ease-smooth ${
+                      strokeWidth={2}
+                      className={`text-ink-faint transition-transform duration-300 ease-smooth ${
                         abertoAcordeao ? "rotate-180" : ""
                       }`}
                     />
                   </button>
-                  {abertoAcordeao && (
-                    <div className="ml-8 mt-1 flex flex-col gap-1">
-                      {item.children.map((filho) => (
-                        <NavLink
-                          key={filho.to}
-                          to={filho.to}
-                          onClick={onFechar}
-                          className={({ isActive }) =>
-                            `flex min-h-11 items-center rounded-xl px-4 text-sm font-medium transition-colors ${
-                              isActive
-                                ? "bg-brand-tint font-semibold text-brand"
-                                : "text-ink-soft hover:bg-slate-50 hover:text-ink"
-                            }`
-                          }
-                        >
-                          {filho.label}
-                        </NavLink>
-                      ))}
+
+                  {/* Acordeão com animação de altura */}
+                  <div
+                    className={`grid transition-all duration-300 ease-smooth ${
+                      abertoAcordeao
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="mb-1 ml-8 mt-1 flex flex-col gap-0.5 border-l border-line pl-3">
+                        {item.children.map((filho) => (
+                          <NavLink
+                            key={filho.to}
+                            to={filho.to}
+                            onClick={onFechar}
+                            className={({ isActive }) =>
+                              `relative flex min-h-11 items-center rounded-lg px-3 text-sm transition-colors duration-200 ${
+                                isActive
+                                  ? "bg-brand-tint font-semibold text-brand-hover"
+                                  : "font-medium text-ink-body hover:bg-page"
+                              }`
+                            }
+                          >
+                            {filho.label}
+                          </NavLink>
+                        ))}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             }
@@ -201,22 +230,33 @@ export default function SideDrawer({ aberto, onFechar }: SideDrawerProps) {
                 end
                 onClick={onFechar}
                 className={({ isActive }) =>
-                  `${classesBase} ${
+                  `${classesItem} mb-1 ${
                     isActive
-                      ? "bg-brand-tint text-brand"
-                      : "text-ink hover:bg-slate-50 active:bg-slate-100"
+                      ? "bg-brand-tint text-brand-hover"
+                      : "text-ink-body hover:bg-page active:bg-line/60"
                   }`
                 }
               >
                 {({ isActive }) => (
                   <>
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 top-1/2 h-7 w-[3px] -translate-y-1/2 rounded-full bg-brand"
+                      />
+                    )}
                     <item.Icon
-                      size={20}
-                      className={`shrink-0 ${isActive ? "text-brand" : "text-ink-soft"}`}
+                      size={22}
+                      strokeWidth={1.75}
+                      className={`shrink-0 ${isActive ? "text-brand-hover" : "text-ink-soft"}`}
                     />
                     <span className="flex-1">{item.label}</span>
                     {isActive ? null : (
-                      <ChevronRight size={18} className="text-slate-300" />
+                      <ChevronRight
+                        size={18}
+                        strokeWidth={2}
+                        className="text-ink-faint"
+                      />
                     )}
                   </>
                 )}
@@ -226,11 +266,11 @@ export default function SideDrawer({ aberto, onFechar }: SideDrawerProps) {
         </nav>
 
         {/* Rodapé: Sair */}
-        <div className="border-t border-slate-100 p-4">
+        <div className="border-t border-line p-4">
           <button
             type="button"
             onClick={() => void handleSair()}
-            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-red-200 bg-danger-soft px-4 text-[15px] font-bold text-danger transition-all duration-200 ease-smooth hover:bg-red-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/40 active:scale-[0.99]"
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[14px] border border-danger-line bg-danger-soft px-4 text-[15px] font-semibold text-danger transition-all duration-200 ease-out hover:bg-danger-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-danger/35 active:scale-[0.98]"
           >
             <LogOut size={18} />
             Sair
