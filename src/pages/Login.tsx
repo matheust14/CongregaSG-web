@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FocusEvent, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
@@ -25,6 +25,12 @@ export default function Login() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [touched, setTouched] = useState({ email: false, senha: false });
+
+  const handleFieldFocus = (e: FocusEvent<HTMLInputElement>) => {
+    window.setTimeout(() => {
+      e.target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 350);
+  };
 
   const validate = () => {
     const next: typeof errors = {};
@@ -117,6 +123,7 @@ export default function Login() {
                   placeholder="voce@exemplo.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  onFocus={handleFieldFocus}
                   onBlur={() => setTouched((t) => ({ ...t, email: true }))}
                   aria-invalid={!!emailMsg || undefined}
                   className={`${inputBase} ${emailMsg ? inputInvalid : inputNormal} pl-11`}
@@ -143,6 +150,7 @@ export default function Login() {
                   placeholder="••••••••"
                   value={senha}
                   onChange={(e) => setSenha(e.target.value)}
+                  onFocus={handleFieldFocus}
                   onBlur={() => setTouched((t) => ({ ...t, senha: true }))}
                   aria-invalid={!!errors.senha || undefined}
                   className={`${inputBase} ${errors.senha ? inputInvalid : inputNormal} pr-14 pl-11`}
