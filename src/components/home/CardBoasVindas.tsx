@@ -1,7 +1,3 @@
-const VERSAO =
-  (import.meta.env.VITE_APP_VERSION as string | undefined) ??
-  "1.5.0 (update-13)";
-
 export default function CardBoasVindas() {
   return (
     <section
@@ -14,9 +10,6 @@ export default function CardBoasVindas() {
       <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
         Clique no menu no topo esquerdo para as opções.
       </p>
-      <span className="mt-5 inline-block rounded-full bg-page px-3 py-1 text-xs font-medium text-ink-faint">
-        Versão {VERSAO}
-      </span>
     </section>
   );
 }
