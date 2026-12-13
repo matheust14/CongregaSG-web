@@ -1,9 +1,10 @@
-import { Suspense, lazy, type ReactNode } from "react";
+import { Suspense, lazy, useEffect, type ReactNode } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import PrivateRoute from "./components/PrivateRoute";
 import LoadingFallback from "./components/LoadingFallback";
+import OfflineBanner from "./components/OfflineBanner";
 import Login from "./pages/Login";
-import { ToastProvider } from "./components/Toast";
+import { ToastProvider, useToast } from "./components/Toast";
 
 const Home = lazy(() => import("./pages/Home"));
 const TemasDiscursosPage = lazy(
@@ -18,10 +19,19 @@ function rotaProtegida(element: ReactNode) {
   );
 }
 
+function PaginaNaoEncontrada() {
+  const { toast } = useToast();
+  useEffect(() => {
+    toast("info", "Página não encontrada.");
+  }, [toast]);
+  return <Navigate to="/" replace />;
+}
+
 export default function App() {
   return (
     <ToastProvider>
       <BrowserRouter>
+        <OfflineBanner />
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/" element={rotaProtegida(<Home />)} />
@@ -29,7 +39,7 @@ export default function App() {
             path="/arranjo-oradores/temas"
             element={rotaProtegida(<TemasDiscursosPage />)}
           />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<PaginaNaoEncontrada />} />
         </Routes>
       </BrowserRouter>
     </ToastProvider>

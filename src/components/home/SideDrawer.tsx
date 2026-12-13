@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 import { useToast } from "../Toast";
+import ConfirmDialog from "../ConfirmDialog";
 
 interface ItemMenu {
   label: string;
@@ -51,7 +52,23 @@ export default function SideDrawer({
   const { toast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
-  const [expandido, setExpandido] = useState<string | null>(null);
+  const [expandido, setExpandidoState] = useState<string | null>(() => {
+    try {
+      return sessionStorage.getItem("drawer-expandido");
+    } catch {
+      return null;
+    }
+  });
+  const setExpandido = (v: string | null) => {
+    setExpandidoState(v);
+    try {
+      if (v) sessionStorage.setItem("drawer-expandido", v);
+      else sessionStorage.removeItem("drawer-expandido");
+    } catch {
+      /* storage indisponível */
+    }
+  };
+  const [confirmarSair, setConfirmarSair] = useState(false);
   const painelRef = useRef<HTMLElement>(null);
   const btnFecharRef = useRef<HTMLButtonElement>(null);
   const touchStartX = useRef<number | null>(null);
@@ -129,6 +146,7 @@ export default function SideDrawer({
   }, [location.pathname]);
 
   const handleSair = async () => {
+    setConfirmarSair(false);
     onFechar();
     await logout();
     toast("info", "Sessão encerrada.");
@@ -330,7 +348,7 @@ export default function SideDrawer({
         <div className="border-t border-line p-4">
           <button
             type="button"
-            onClick={() => void handleSair()}
+            onClick={() => setConfirmarSair(true)}
             className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[14px] border border-danger-line bg-danger-soft px-4 text-[15px] font-semibold text-danger transition-all duration-200 ease-out hover:bg-danger-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-danger/35 active:scale-[0.98]"
           >
             <LogOut size={18} />
@@ -338,6 +356,15 @@ export default function SideDrawer({
           </button>
         </div>
       </aside>
+
+      <ConfirmDialog
+        aberto={confirmarSair}
+        titulo="Deseja sair?"
+        mensagem="Sua sessão será encerrada neste dispositivo."
+        textoConfirmar="Sair"
+        onConfirmar={() => void handleSair()}
+        onCancelar={() => setConfirmarSair(false)}
+      />
     </>
   );
 }

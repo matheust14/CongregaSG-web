@@ -17,6 +17,19 @@ import type { Tema } from "../types/tema";
 
 export const TEMAS_COLLECTION = "temas_discursos";
 
+/** Cache em memória do último snapshot — a tela abre instantânea. */
+let cacheTemas: Tema[] | null = null;
+
+function erroSemConexao(): Error {
+  return Object.assign(new Error("Sem conexão"), { code: "unavailable" });
+}
+
+function garantirConexao() {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    throw erroSemConexao();
+  }
+}
+
 /** Erro lançado quando já existe um tema com o número informado. */
 export class TemaExistenteError extends Error {
   constructor() {
@@ -40,6 +53,9 @@ function docParaTema(id: string, data: DocumentData): Tema | null {
  * Traduz erros do Firestore para mensagens amigáveis em português.
  */
 export function mensagemErroFirestore(erro: unknown): string {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    return "Sem conexão com a internet. Verifique sua rede e tente novamente.";
+  }
   const code =
     typeof erro === "object" && erro !== null && "code" in erro
       ? String((erro as { code: unknown }).code)
@@ -67,18 +83,22 @@ export function assinarTemas(
   onDados: (temas: Tema[]) => void,
   onErro: (erro: unknown) => void,
 ): Unsubscribe {
+  // Emite o cache imediatamente; o snapshot em tempo real corrige em seguida.
+  if (cacheTemas) onDados(cacheTemas);
+
   const q = query(
     collection(db, TEMAS_COLLECTION),
     orderBy("numero", "asc"),
   );
   return onSnapshot(
     q,
-    (snap) =>
-      onDados(
-        snap.docs
-          .map((d) => docParaTema(d.id, d.data()))
-          .filter((t): t is Tema => t !== null),
-      ),
+    (snap) => {
+      const lista = snap.docs
+        .map((d) => docParaTema(d.id, d.data()))
+        .filter((t): t is Tema => t !== null);
+      cacheTemas = lista;
+      onDados(lista);
+    },
     onErro,
   );
 }
@@ -93,6 +113,7 @@ async function temaExiste(numero: number): Promise<boolean> {
  * Lança TemaExistenteError se o número já estiver em uso.
  */
 export async function criarTema(numero: number, tema: string): Promise<void> {
+  garantirConexao();
   if (await temaExiste(numero)) throw new TemaExistenteError();
   await setDoc(doc(db, TEMAS_COLLECTION, String(numero)), {
     numero,
@@ -104,6 +125,7 @@ export async function criarTema(numero: number, tema: string): Promise<void> {
 
 /** Edita apenas o texto do tema. O número é o ID e não pode mudar. */
 export async function editarTema(numero: number, tema: string): Promise<void> {
+  garantirConexao();
   await updateDoc(doc(db, TEMAS_COLLECTION, String(numero)), {
     tema,
     atualizadoEm: serverTimestamp(),
@@ -112,6 +134,7 @@ export async function editarTema(numero: number, tema: string): Promise<void> {
 
 /** Alterna bloqueado do tema e atualiza atualizadoEm. */
 export async function alternarBloqueio(tema: Tema): Promise<void> {
+  garantirConexao();
   await updateDoc(doc(db, TEMAS_COLLECTION, String(tema.numero)), {
     bloqueado: !tema.bloqueado,
     atualizadoEm: serverTimestamp(),
@@ -120,5 +143,17 @@ export async function alternarBloqueio(tema: Tema): Promise<void> {
 
 /** Exclui o tema pelo número (ID do documento). */
 export async function excluirTema(numero: number): Promise<void> {
+  garantirConexao();
   await deleteDoc(doc(db, TEMAS_COLLECTION, String(numero)));
+}
+
+/** Restaura um tema excluído (usado pelo "Desfazer"). */
+export async function restaurarTema(tema: Tema): Promise<void> {
+  garantirConexao();
+  await setDoc(doc(db, TEMAS_COLLECTION, String(tema.numero)), {
+    numero: tema.numero,
+    tema: tema.tema,
+    bloqueado: tema.bloqueado,
+    atualizadoEm: serverTimestamp(),
+  });
 }

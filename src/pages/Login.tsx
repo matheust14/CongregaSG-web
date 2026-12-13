@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
 import { translateAuthError } from "../services/authService";
@@ -16,6 +16,7 @@ const inputInvalid =
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { login, erro: sessionErro } = useAuth();
 
   const [email, setEmail] = useState("");
@@ -45,7 +46,9 @@ export default function Login() {
     setLoading(true);
     try {
       await login(email, senha);
-      navigate("/home", { replace: true });
+      const de = (location.state as { from?: { pathname?: string } } | null)
+        ?.from?.pathname;
+      navigate(de && de !== "/login" ? de : "/", { replace: true });
     } catch (err) {
       setError(translateAuthError(err));
     } finally {

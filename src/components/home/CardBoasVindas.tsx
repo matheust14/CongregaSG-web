@@ -1,9 +1,29 @@
+import { useAuth } from "../../hooks/useAuth";
+
+function saudacao(): string {
+  const h = new Date().getHours();
+  if (h < 12) return "Bom dia";
+  if (h < 18) return "Boa tarde";
+  return "Boa noite";
+}
+
 export default function CardBoasVindas() {
+  const { user, dadosUsuario } = useAuth();
+
+  const nomeCompleto =
+    (dadosUsuario?.nome as string | undefined) ?? user?.displayName ?? "";
+  const primeiroNome = nomeCompleto.trim().split(/\s+/)[0] ?? "";
+
   return (
     <section
       aria-label="Boas-vindas"
       className="animate-card-in rounded-[24px] border border-line bg-white px-8 py-8 text-center shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)]"
     >
+      {primeiroNome && (
+        <p className="mb-1 text-sm font-medium text-brand">
+          {saudacao()}, {primeiroNome}
+        </p>
+      )}
       <h2 className="text-[28px] font-bold tracking-tight text-ink">
         Seja bem-vindo!
       </h2>

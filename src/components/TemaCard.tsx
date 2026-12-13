@@ -4,23 +4,44 @@ import type { Tema } from "../types/tema";
 interface TemaCardProps {
   tema: Tema;
   desabilitado: boolean;
+  destaque?: string;
+  flash?: boolean;
   onEditar: () => void;
   onExcluir: () => void;
   onToggleBloqueio: () => void;
 }
 
+/** Envolve a primeira ocorrência (case-insensitive) do termo em <mark>. */
+function TextoDestaque({ texto, termo }: { texto: string; termo?: string }) {
+  if (!termo) return <>{texto}</>;
+  const idx = texto.toLowerCase().indexOf(termo.toLowerCase());
+  if (idx === -1) return <>{texto}</>;
+  return (
+    <>
+      {texto.slice(0, idx)}
+      <mark className="rounded bg-brand-tint px-0.5 text-brand">
+        {texto.slice(idx, idx + termo.length)}
+      </mark>
+      {texto.slice(idx + termo.length)}
+    </>
+  );
+}
+
 export default function TemaCard({
   tema,
   desabilitado,
+  destaque,
+  flash,
   onEditar,
   onExcluir,
   onToggleBloqueio,
 }: TemaCardProps) {
   return (
     <li
-      className={`flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm transition-opacity duration-300 ${
-        tema.bloqueado ? "opacity-60" : ""
-      }`}
+      data-numero={tema.numero}
+      className={`flex items-center gap-3 rounded-2xl border bg-white p-3.5 shadow-sm transition-all duration-500 ${
+        tema.bloqueado ? "border-slate-200 opacity-60" : "border-slate-200"
+      } ${flash ? "border-brand/50 bg-brand-tint/70 ring-2 ring-brand/30" : ""}`}
     >
       <span
         aria-hidden="true"
@@ -30,7 +51,7 @@ export default function TemaCard({
       </span>
 
       <p className="min-w-0 flex-1 text-[15px] font-semibold leading-snug text-ink">
-        {tema.tema}
+        <TextoDestaque texto={tema.tema} termo={destaque} />
         {tema.bloqueado && (
           <span className="ml-2 align-middle text-xs font-bold text-slate-400">
             Bloqueado
@@ -50,13 +71,13 @@ export default function TemaCard({
         }
         onClick={onToggleBloqueio}
         disabled={desabilitado}
-        className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-200 ease-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-active/40 disabled:opacity-50 ${
+        className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 disabled:opacity-50 ${
           tema.bloqueado ? "bg-slate-300" : "bg-emerald-500"
         }`}
       >
         <span
           aria-hidden="true"
-          className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all duration-200 ease-smooth ${
+          className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all duration-200 ${
             tema.bloqueado ? "left-0.5" : "left-[22px]"
           }`}
         />

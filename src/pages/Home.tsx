@@ -2,8 +2,10 @@ import { useRef, useState } from "react";
 import HomeHeader from "../components/home/HomeHeader";
 import SideDrawer from "../components/home/SideDrawer";
 import CardBoasVindas from "../components/home/CardBoasVindas";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 export default function Home() {
+  usePageMeta("Início");
   const [menuAberto, setMenuAberto] = useState(false);
   const botaoMenuRef = useRef<HTMLButtonElement>(null);
 

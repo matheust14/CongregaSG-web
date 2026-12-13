@@ -48,7 +48,7 @@ export default function HomeHeader({
         )}
       </button>
       <div className="mx-auto flex h-16 max-w-[520px] items-center justify-center px-4">
-        <h1 className="text-xl font-semibold tracking-tight text-ink">
+        <h1 className="text-xl font-semibold tracking-tight text-ink focus:outline-none">
           Congregação Sul Guará
         </h1>
       </div>

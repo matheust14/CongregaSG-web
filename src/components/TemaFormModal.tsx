@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Loader2, X } from "lucide-react";
 import {
   TemaExistenteError,
@@ -7,6 +7,7 @@ import {
   mensagemErroFirestore,
 } from "../services/temasService";
 import { useToast } from "./Toast";
+import ConfirmDialog from "./ConfirmDialog";
 import type { Tema } from "../types/tema";
 
 const TEMA_MAX = 200;
@@ -17,6 +18,7 @@ interface TemaFormModalProps {
   tema: Tema | null;
   proximoNumero: number;
   onFechar: () => void;
+  onSalvo?: (numero: number) => void;
 }
 
 export default function TemaFormModal({
@@ -25,41 +27,58 @@ export default function TemaFormModal({
   tema,
   proximoNumero,
   onFechar,
+  onSalvo,
 }: TemaFormModalProps) {
   const { toast } = useToast();
   const [numero, setNumero] = useState("");
   const [texto, setTexto] = useState("");
+  const [initialNumero, setInitialNumero] = useState("");
+  const [initialTexto, setInitialTexto] = useState("");
   const [errors, setErrors] = useState<{ numero?: string; tema?: string }>({});
   const [erroGeral, setErroGeral] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
+  const [confirmarFechar, setConfirmarFechar] = useState(false);
+  const [touched, setTouched] = useState({ numero: false, tema: false });
+  const [submitAttempted, setSubmitAttempted] = useState(false);
+  const inputNumeroRef = useRef<HTMLInputElement>(null);
+  const inputTextoRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     if (!aberto) return;
     setErrors({});
     setErroGeral(null);
     setSalvando(false);
+    setConfirmarFechar(false);
+    setTouched({ numero: false, tema: false });
+    setSubmitAttempted(false);
     if (modo === "editar" && tema) {
       setNumero(String(tema.numero));
       setTexto(tema.tema);
+      setInitialNumero(String(tema.numero));
+      setInitialTexto(tema.tema);
     } else {
-      setNumero(String(proximoNumero));
+      const prox = String(proximoNumero);
+      setNumero(prox);
       setTexto("");
+      setInitialNumero(prox);
+      setInitialTexto("");
     }
   }, [aberto, modo, tema, proximoNumero]);
 
+  // Foco automático no primeiro campo editável
   useEffect(() => {
     if (!aberto) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !salvando) onFechar();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [aberto, salvando, onFechar]);
+    const id = requestAnimationFrame(() => {
+      if (modo === "editar") inputTextoRef.current?.focus();
+      else inputNumeroRef.current?.focus();
+    });
+    return () => cancelAnimationFrame(id);
+  }, [aberto, modo]);
 
-  if (!aberto) return null;
+  const sujo = numero !== initialNumero || texto !== initialTexto;
 
-  const validate = () => {
-    const next: typeof errors = {};
+  const validar = () => {
+    const next: { numero?: string; tema?: string } = {};
     if (modo === "criar") {
       const n = Number(numero);
       if (!numero.trim() || !Number.isInteger(n) || n <= 0) {
@@ -70,24 +89,58 @@ export default function TemaFormModal({
     if (!t) next.tema = "Informe o tema do discurso.";
     else if (t.length > TEMA_MAX)
       next.tema = `O tema deve ter no máximo ${TEMA_MAX} caracteres.`;
-    setErrors(next);
-    return Object.keys(next).length === 0;
+    return next;
   };
+
+  // Revalida em tempo real depois do primeiro toque/submit
+  const revalidar = () => {
+    if (submitAttempted || touched.numero || touched.tema) {
+      setErrors(validar());
+    }
+  };
+
+  const tentativaFechar = () => {
+    if (salvando) return;
+    if (sujo) setConfirmarFechar(true);
+    else onFechar();
+  };
+
+  useEffect(() => {
+    if (!aberto) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (confirmarFechar) return; // ConfirmDialog trata o ESC
+        e.stopPropagation();
+        tentativaFechar();
+      }
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aberto, salvando, sujo, confirmarFechar]);
+
+  if (!aberto) return null;
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setErroGeral(null);
-    if (!validate()) return;
+    setSubmitAttempted(true);
+    const next = validar();
+    setErrors(next);
+    if (Object.keys(next).length > 0) return;
 
     setSalvando(true);
     try {
       const textoFinal = texto.trim();
       if (modo === "editar" && tema) {
         await editarTema(tema.numero, textoFinal);
-        toast("success", "Tema atualizado com sucesso.");
+        toast("success", "Tema salvo com sucesso.");
+        onSalvo?.(tema.numero);
       } else {
-        await criarTema(Number(numero), textoFinal);
-        toast("success", "Tema criado com sucesso.");
+        const n = Number(numero);
+        await criarTema(n, textoFinal);
+        toast("success", "Tema salvo com sucesso.");
+        onSalvo?.(n);
       }
       onFechar();
     } catch (err) {
@@ -112,7 +165,7 @@ export default function TemaFormModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
         className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
-        onClick={() => !salvando && onFechar()}
+        onClick={tentativaFechar}
         aria-hidden="true"
       />
       <div
@@ -137,7 +190,7 @@ export default function TemaFormModal({
           </div>
           <button
             type="button"
-            onClick={onFechar}
+            onClick={tentativaFechar}
             disabled={salvando}
             aria-label="Fechar"
             className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition-all duration-300 ease-smooth hover:bg-slate-100 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 active:scale-95 disabled:opacity-50"
@@ -165,13 +218,21 @@ export default function TemaFormModal({
             </label>
             <input
               id="tema-numero"
+              ref={inputNumeroRef}
               type="number"
               inputMode="numeric"
               min={1}
               step={1}
               disabled={modo === "editar" || salvando}
               value={numero}
-              onChange={(e) => setNumero(e.target.value)}
+              onChange={(e) => {
+                setNumero(e.target.value);
+                revalidar();
+              }}
+              onBlur={() => {
+                setTouched((t) => ({ ...t, numero: true }));
+                revalidar();
+              }}
               aria-invalid={!!errors.numero || undefined}
               className={`${inputClasse(!!errors.numero)} disabled:cursor-not-allowed disabled:opacity-60`}
             />
@@ -195,11 +256,19 @@ export default function TemaFormModal({
             </label>
             <textarea
               id="tema-texto"
+              ref={inputTextoRef}
               rows={3}
               maxLength={TEMA_MAX + 20}
               disabled={salvando}
               value={texto}
-              onChange={(e) => setTexto(e.target.value)}
+              onChange={(e) => {
+                setTexto(e.target.value);
+                revalidar();
+              }}
+              onBlur={() => {
+                setTouched((t) => ({ ...t, tema: true }));
+                revalidar();
+              }}
               placeholder="Ex.: O amor de Deus"
               aria-invalid={!!errors.tema || undefined}
               className={`${inputClasse(!!errors.tema)} h-auto min-h-[96px] resize-y py-3`}
@@ -225,7 +294,7 @@ export default function TemaFormModal({
           <div className="flex justify-end gap-3">
             <button
               type="button"
-              onClick={onFechar}
+              onClick={tentativaFechar}
               disabled={salvando}
               className="rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 transition-all duration-300 ease-smooth hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 active:scale-[0.98] disabled:opacity-60"
             >
@@ -242,6 +311,18 @@ export default function TemaFormModal({
           </div>
         </form>
       </div>
+
+      <ConfirmDialog
+        aberto={confirmarFechar}
+        titulo="Descartar alterações?"
+        mensagem="Você tem alterações não salvas neste formulário."
+        textoConfirmar="Descartar"
+        onConfirmar={() => {
+          setConfirmarFechar(false);
+          onFechar();
+        }}
+        onCancelar={() => setConfirmarFechar(false)}
+      />
     </div>
   );
 }
