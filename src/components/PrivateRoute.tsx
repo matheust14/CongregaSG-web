@@ -1,14 +1,13 @@
 import type { ReactNode } from "react";
 import { Navigate } from "react-router-dom";
-import { useAuth, type Role } from "../contexts/AuthContext";
+import { useAuth } from "../hooks/useAuth";
 
 interface PrivateRouteProps {
   children: ReactNode;
-  allowedRoles?: Role[];
 }
 
-export default function PrivateRoute({ children, allowedRoles }: PrivateRouteProps) {
-  const { user, role, loading } = useAuth();
+export default function PrivateRoute({ children }: PrivateRouteProps) {
+  const { user, loading } = useAuth();
 
   if (loading) {
     return (
@@ -20,10 +19,6 @@ export default function PrivateRoute({ children, allowedRoles }: PrivateRoutePro
 
   if (!user) {
     return <Navigate to="/login" replace />;
-  }
-
-  if (allowedRoles && (!role || !allowedRoles.includes(role))) {
-    return <Navigate to="/acesso-negado" replace />;
   }
 
   return <>{children}</>;

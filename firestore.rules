@@ -2,41 +2,28 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Verifica se o usuário autenticado possui role "admin"
-    // consultando o documento users/{uid} do próprio usuário.
-    function isAdmin() {
+    // O SPA só pode acessar o próprio documento em "usuarios",
+    // cujo ID é o e-mail normalizado (minúsculo) do usuário autenticado.
+    function isOwnerDoc(email) {
       return request.auth != null
-        && firestore.get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+        && request.auth.token.email != null
+        && email == request.auth.token.email.lower();
     }
 
-    function isOwner(userId) {
-      return request.auth != null && request.auth.uid == userId;
+    match /usuarios/{email} {
+      // Leitura: apenas o próprio documento (sem listagem da coleção).
+      allow get: if isOwnerDoc(email);
+      allow list: if false;
+
+      // Escrita: apenas o campo "ultimoAcesso" do próprio documento.
+      // Nenhum outro campo pode ser criado, alterado ou removido pelo SPA.
+      allow update: if isOwnerDoc(email)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ultimoAcesso']);
+
+      allow create, delete: if false;
     }
 
-    match /users/{userId} {
-      // Cada usuário lê o próprio documento; admin lê qualquer documento.
-      allow get: if isOwner(userId) || isAdmin();
-
-      // Somente admin pode listar a coleção (ex.: painel administrativo).
-      allow list: if isAdmin();
-
-      // Cadastro (e-mail/senha ou Google): qualquer usuário autenticado cria
-      // o próprio documento, mas sempre como "membro" e ativo.
-      allow create: if isOwner(userId)
-        && request.resource.data.role == 'membro'
-        && request.resource.data.ativo == true;
-
-      // Dono pode atualizar o próprio documento EXCETO role e ativo.
-      // Admin pode atualizar apenas role e ativo de qualquer documento.
-      allow update: if isOwner(userId)
-          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'ativo'])
-        || isAdmin()
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'ativo']);
-
-      allow delete: if false;
-    }
-
-    // Nenhuma outra coleção é acessível pelo cliente.
+    // Qualquer outra coleção/documento é negado.
     match /{document=**} {
       allow read, write: if false;
     }
