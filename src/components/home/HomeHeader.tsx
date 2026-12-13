@@ -7,7 +7,7 @@ interface HomeHeaderProps {
 export default function HomeHeader({ onAbrirMenu }: HomeHeaderProps) {
   return (
     <header className="fixed inset-x-0 top-0 z-30 border-b border-slate-200 bg-white">
-      <div className="mx-auto flex h-14 max-w-md items-center justify-center px-4">
+      <div className="relative mx-auto flex h-14 max-w-md items-center justify-center px-4">
         <button
           type="button"
           onClick={onAbrirMenu}
