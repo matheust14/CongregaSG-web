@@ -1,5 +1,4 @@
 import {
-  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
   type User,
@@ -7,35 +6,18 @@ import {
 import { doc, getDoc, serverTimestamp, updateDoc } from "firebase/firestore";
 import { auth, db } from "../firebase";
 import {
-  MENSAGENS_BLOQUEIO,
   MSG_ACESSO_NEGADO,
   USUARIOS_COLLECTION,
-  motivoBloqueio,
   normalizarEmail,
   validarAcessoUsuario,
 } from "./usuarioAccess";
-import type { MotivoBloqueio } from "./usuarioAccess";
 
 export {
-  MENSAGENS_BLOQUEIO,
   MSG_ACESSO_NEGADO,
   USUARIOS_COLLECTION,
-  motivoBloqueio,
   normalizarEmail,
   validarAcessoUsuario,
 };
-export type { MotivoBloqueio };
-
-/** Erro lançado quando o documento "usuarios" não atende às regras de acesso. */
-export class AcessoNegadoError extends Error {
-  readonly motivo: MotivoBloqueio;
-
-  constructor(motivo: MotivoBloqueio) {
-    super(MENSAGENS_BLOQUEIO[motivo]);
-    this.name = "AcessoNegadoError";
-    this.motivo = motivo;
-  }
-}
 
 const AUTH_ERRORS: Record<string, string> = {
   "auth/email-already-in-use": "Este e-mail já está cadastrado.",
@@ -81,9 +63,9 @@ export function translateAuthError(error: unknown): string | null {
  * Login do SPA: autentica no Firebase Auth e valida as regras de acesso
  * no documento "usuarios/{emailNormalizado}".
  *
- * Se qualquer regra falhar: executa signOut e lança AcessoNegadoError
- * com a mensagem específica do motivo. Em caso de sucesso, atualiza
- * apenas "ultimoAcesso" (falha de permissão nesse update não bloqueia o login).
+ * Se qualquer regra falhar: executa signOut e lança erro com a mensagem padrão.
+ * Em caso de sucesso, atualiza apenas "ultimoAcesso" (falha de permissão
+ * nesse update não bloqueia o login).
  */
 export async function login(email: string, senha: string): Promise<User> {
   const emailNorm = normalizarEmail(email);
@@ -93,10 +75,9 @@ export async function login(email: string, senha: string): Promise<User> {
   const ref = doc(db, USUARIOS_COLLECTION, emailNorm);
   const snap = await getDoc(ref);
 
-  const motivo = snap.exists() ? motivoBloqueio(snap.data()) : "inexistente";
-  if (motivo) {
+  if (!snap.exists() || !validarAcessoUsuario(snap.data())) {
     await signOut(auth);
-    throw new AcessoNegadoError(motivo);
+    throw new Error(MSG_ACESSO_NEGADO);
   }
 
   try {
@@ -106,12 +87,4 @@ export async function login(email: string, senha: string): Promise<User> {
   }
 
   return cred.user;
-}
-
-/**
- * Envia e-mail de redefinição de senha via Firebase Auth.
- * Não revela se o e-mail existe — a mensagem de sucesso é neutra na UI.
- */
-export async function sendPasswordReset(email: string): Promise<void> {
-  await sendPasswordResetEmail(auth, normalizarEmail(email));
 }

@@ -2,14 +2,9 @@ import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
-import {
-  sendPasswordReset,
-  translateAuthError,
-} from "../services/authService";
-import { useToast } from "../components/Toast";
+import { translateAuthError } from "../services/authService";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const SENHA_MIN_CARACTERES = 6;
 
 const inputBase =
   "peer h-[52px] w-full select-none rounded-[14px] border bg-slate-50 px-4 text-base text-slate-900 placeholder:text-slate-400 transition-all duration-300 ease-smooth hover:border-slate-300 focus:bg-white focus:outline-none sm:text-sm";
@@ -21,7 +16,6 @@ const inputInvalid =
 export default function Login() {
   const navigate = useNavigate();
   const { login, erro: sessionErro } = useAuth();
-  const { toast } = useToast();
 
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -29,7 +23,6 @@ export default function Login() {
   const [errors, setErrors] = useState<{ email?: string; senha?: string }>({});
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [resetLoading, setResetLoading] = useState(false);
 
   const validate = () => {
     const next: typeof errors = {};
@@ -57,44 +50,6 @@ export default function Login() {
   };
 
   const generalError = error ?? sessionErro;
-
-  const emailValido = EMAIL_RE.test(email.trim());
-  const senhaValida = senha.length >= SENHA_MIN_CARACTERES;
-  const podeEntrar = emailValido && senhaValida;
-
-  const handleForgotPassword = async () => {
-    setError(null);
-    if (!emailValido) {
-      toast(
-        "info",
-        "Digite um e-mail válido acima para receber o link de redefinição.",
-      );
-      return;
-    }
-    setResetLoading(true);
-    try {
-      await sendPasswordReset(email);
-      toast(
-        "success",
-        "Se este e-mail estiver cadastrado, enviaremos um link para redefinir sua senha.",
-      );
-    } catch (err) {
-      const code =
-        typeof err === "object" && err !== null && "code" in err
-          ? String((err as { code: unknown }).code)
-          : "";
-      if (code === "auth/user-not-found" || code === "auth/invalid-email") {
-        toast(
-          "success",
-          "Se este e-mail estiver cadastrado, enviaremos um link para redefinir sua senha.",
-        );
-      } else {
-        toast("error", translateAuthError(err) ?? "Não foi possível enviar o e-mail. Tente novamente.");
-      }
-    } finally {
-      setResetLoading(false);
-    }
-  };
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-sky-50 to-blue-50 px-4 py-10">
@@ -158,7 +113,7 @@ export default function Login() {
               )}
             </div>
 
-            <div className="mb-2">
+            <div className="mb-6">
               <label htmlFor="senha" className="mb-2 block text-sm font-semibold text-slate-700">
                 Senha
               </label>
@@ -195,20 +150,9 @@ export default function Login() {
               )}
             </div>
 
-            <div className="mb-6 flex justify-end">
-              <button
-                type="button"
-                onClick={() => void handleForgotPassword()}
-                disabled={resetLoading}
-                className="rounded-lg px-2 py-1.5 text-sm font-medium text-blue-600 transition-all duration-300 ease-smooth hover:text-blue-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {resetLoading ? "Enviando..." : "Esqueci minha senha"}
-              </button>
-            </div>
-
             <button
               type="submit"
-              disabled={loading || !podeEntrar}
+              disabled={loading}
               className="animate-fade-in mb-6 flex h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 text-sm font-semibold tracking-wide text-white shadow-lg shadow-blue-600/25 transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-600/30 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-lg"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}

@@ -1,9 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  MENSAGENS_BLOQUEIO,
   MSG_ACESSO_NEGADO,
-  motivoBloqueio,
   normalizarEmail,
   validarAcessoUsuario,
 } from "./usuarioAccess.ts";
@@ -75,34 +73,4 @@ test("mensagem padrão de acesso negado", () => {
     MSG_ACESSO_NEGADO,
     "Seu cadastro ainda não está liberado. Conclua o processo no aplicativo e tente novamente.",
   );
-});
-
-test("motivoBloqueio retorna null para documento válido", () => {
-  assert.equal(motivoBloqueio(docValido), null);
-});
-
-test("motivoBloqueio identifica cada motivo de bloqueio", () => {
-  assert.equal(motivoBloqueio(undefined), "inexistente");
-  assert.equal(motivoBloqueio(null), "inexistente");
-  assert.equal(motivoBloqueio({ ...docValido, status: "pendente" }), "pendente");
-  assert.equal(motivoBloqueio({ ...docValido, status: "rejeitado" }), "invalido");
-  assert.equal(motivoBloqueio({ ...docValido, lgpdAgreed: false }), "lgpd");
-  assert.equal(motivoBloqueio({ ...docValido, primeiroAcesso: true }), "primeiro-acesso");
-  assert.equal(motivoBloqueio({ ...docValido, publicadorId: "  " }), "sem-publicador");
-});
-
-test("toda mensagem de bloqueio é específica e orienta o próximo passo", () => {
-  const motivos = [
-    "inexistente",
-    "pendente",
-    "lgpd",
-    "primeiro-acesso",
-    "sem-publicador",
-    "invalido",
-  ] as const;
-  for (const m of motivos) {
-    assert.ok(MENSAGENS_BLOQUEIO[m].length > 20, `mensagem vazia para ${m}`);
-  }
-  assert.notEqual(MENSAGENS_BLOQUEIO.pendente, MSG_ACESSO_NEGADO);
-  assert.notEqual(MENSAGENS_BLOQUEIO.lgpd, MSG_ACESSO_NEGADO);
 });

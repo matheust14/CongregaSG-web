@@ -1,8 +1,6 @@
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
-import { useToast } from "./Toast";
-import ConfirmDialog from "./ConfirmDialog";
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -10,14 +8,6 @@ interface AppLayoutProps {
 
 export default function AppLayout({ children }: AppLayoutProps) {
   const { user, dadosUsuario, logout } = useAuth();
-  const { toast } = useToast();
-  const [confirmLogout, setConfirmLogout] = useState(false);
-
-  const handleLogout = async () => {
-    setConfirmLogout(false);
-    await logout();
-    toast("info", "Sessão encerrada.");
-  };
 
   const nome =
     (dadosUsuario?.nome as string | undefined) ??
@@ -50,7 +40,7 @@ export default function AppLayout({ children }: AppLayoutProps) {
             <span className="hidden text-sm text-slate-600 sm:block">{nome}</span>
             <button
               type="button"
-              onClick={() => setConfirmLogout(true)}
+              onClick={() => void logout()}
               className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 transition-all duration-300 ease-smooth hover:-translate-y-px hover:bg-slate-50 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 active:scale-[0.99]"
             >
               Sair
@@ -58,17 +48,6 @@ export default function AppLayout({ children }: AppLayoutProps) {
           </div>
         </div>
       </header>
-
-      <ConfirmDialog
-        open={confirmLogout}
-        title="Sair da conta?"
-        message="Você precisará entrar novamente para acessar o sistema."
-        confirmLabel="Sair"
-        cancelLabel="Ficar"
-        danger
-        onConfirm={() => void handleLogout()}
-        onCancel={() => setConfirmLogout(false)}
-      />
 
       <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
     </div>

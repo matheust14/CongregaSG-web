@@ -3,15 +3,13 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import PrivateRoute from "./components/PrivateRoute";
 import LoadingFallback from "./components/LoadingFallback";
 import Login from "./pages/Login";
-import { ToastProvider } from "./components/Toast";
 
 const Home = lazy(() => import("./pages/Home"));
 
 export default function App() {
   return (
-    <ToastProvider>
-      <BrowserRouter>
-        <Routes>
+    <BrowserRouter>
+      <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<Login />} />
           <Route
@@ -25,8 +23,7 @@ export default function App() {
             }
           />
           <Route path="*" element={<Navigate to="/login" replace />} />
-        </Routes>
-      </BrowserRouter>
-    </ToastProvider>
+      </Routes>
+    </BrowserRouter>
   );
 }
