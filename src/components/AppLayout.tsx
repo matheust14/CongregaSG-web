@@ -34,6 +34,9 @@ export default function AppLayout({ children }: AppLayoutProps) {
             <NavLink to="/home" className={navLinkClass}>
               Início
             </NavLink>
+            <NavLink to="/temas" className={navLinkClass}>
+              Temas
+            </NavLink>
           </nav>
 
           <div className="flex items-center gap-3">
