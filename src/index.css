@@ -29,6 +29,11 @@ body {
   animation: card-in 300ms ease-out both;
 }
 
+input::placeholder {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-card-in {
     animation: none;
