@@ -1,6 +1,6 @@
 export default function LoadingFallback() {
   return (
-    <div className="min-h-screen bg-slate-100">
+    <div className="min-h-dvh bg-slate-100">
       <div className="h-16 animate-pulse border-b border-slate-200 bg-white" />
       <div className="mx-auto max-w-5xl px-4 py-8">
         <div className="animate-pulse rounded-3xl bg-white p-8 shadow-sm">

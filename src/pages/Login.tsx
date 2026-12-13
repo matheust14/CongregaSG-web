@@ -67,7 +67,7 @@ export default function Login() {
       : null;
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-sky-50 to-blue-50 px-4 py-10">
+    <div className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-sky-50 to-blue-50 px-4 py-10">
       <div className="animate-blob pointer-events-none absolute -top-32 -left-32 h-80 w-80 rounded-full bg-blue-400/[0.08] blur-3xl" />
       <div className="animate-blob pointer-events-none absolute -right-32 -bottom-32 h-80 w-80 rounded-full bg-indigo-400/[0.08] blur-3xl [animation-delay:-7s] [animation-duration:18s]" />
 

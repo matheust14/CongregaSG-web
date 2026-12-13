@@ -20,7 +20,7 @@ export default function AppLayout({ children }: AppLayoutProps) {
     }`;
 
   return (
-    <div className="min-h-screen bg-slate-100">
+    <div className="min-h-dvh bg-slate-100">
       <header className="animate-fade-in border-b border-slate-200 bg-white">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
           <Link to="/home" className="flex items-center gap-3">
