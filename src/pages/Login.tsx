@@ -5,6 +5,7 @@ import { useAuth } from "../hooks/useAuth";
 import { translateAuthError } from "../services/authService";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SENHA_MIN_CARACTERES = 6;
 
 const inputBase =
   "peer h-[52px] w-full select-none rounded-[14px] border bg-slate-50 px-4 text-base text-slate-900 placeholder:text-slate-400 transition-all duration-300 ease-smooth hover:border-slate-300 focus:bg-white focus:outline-none sm:text-sm";
@@ -50,6 +51,10 @@ export default function Login() {
   };
 
   const generalError = error ?? sessionErro;
+
+  const emailValido = EMAIL_RE.test(email.trim());
+  const senhaValida = senha.length >= SENHA_MIN_CARACTERES;
+  const podeEntrar = emailValido && senhaValida;
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-sky-50 to-blue-50 px-4 py-10">
@@ -149,7 +154,7 @@ export default function Login() {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading || !podeEntrar}
               className="animate-fade-in mb-6 flex h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 text-sm font-semibold tracking-wide text-white shadow-lg shadow-blue-600/25 transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-600/30 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-lg"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
