@@ -15,13 +15,13 @@ export default function AppLayout({ children }: AppLayoutProps) {
     user?.email;
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `rounded-lg px-3 py-2 text-sm font-medium transition ${
-      isActive ? "bg-blue-50 text-blue-700" : "text-slate-600 hover:bg-slate-100"
+    `rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 ${
+      isActive ? "bg-blue-50 text-blue-700" : "text-slate-600 hover:-translate-y-px hover:bg-slate-100"
     }`;
 
   return (
     <div className="min-h-screen bg-slate-100">
-      <header className="border-b border-slate-200 bg-white">
+      <header className="animate-fade-in border-b border-slate-200 bg-white">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
           <Link to="/home" className="flex items-center gap-3">
             <img src="/icon.svg" alt="" className="h-9 w-auto rounded-lg" />
@@ -41,7 +41,7 @@ export default function AppLayout({ children }: AppLayoutProps) {
             <button
               type="button"
               onClick={() => void logout()}
-              className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+              className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 transition-all duration-200 hover:-translate-y-px hover:bg-slate-50 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 active:scale-[0.98]"
             >
               Sair
             </button>

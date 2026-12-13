@@ -7,7 +7,7 @@ import { translateAuthError } from "../services/authService";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const inputBase =
-  "peer h-[52px] w-full select-none rounded-[14px] border bg-slate-50 px-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-200 hover:border-slate-300 focus:bg-white focus:outline-none";
+  "peer h-[52px] w-full select-none rounded-[14px] border bg-slate-50 px-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-300 ease-out hover:border-slate-300 focus:bg-white focus:outline-none";
 const inputNormal =
   "border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10";
 const inputInvalid =
@@ -53,8 +53,8 @@ export default function Login() {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-sky-50 to-blue-50 px-4 py-10">
-      <div className="pointer-events-none absolute -top-32 -left-32 h-80 w-80 rounded-full bg-blue-400/[0.08] blur-3xl" />
-      <div className="pointer-events-none absolute -right-32 -bottom-32 h-80 w-80 rounded-full bg-indigo-400/[0.08] blur-3xl" />
+      <div className="animate-blob pointer-events-none absolute -top-32 -left-32 h-80 w-80 rounded-full bg-blue-400/[0.08] blur-3xl" />
+      <div className="animate-blob pointer-events-none absolute -right-32 -bottom-32 h-80 w-80 rounded-full bg-indigo-400/[0.08] blur-3xl [animation-delay:-7s] [animation-duration:18s]" />
 
       <div className="relative w-full max-w-md">
         <div className="animate-card-in mb-10 flex flex-col items-center text-center">
@@ -80,7 +80,7 @@ export default function Login() {
             <p
               role="alert"
               aria-live="polite"
-              className="mb-5 rounded-2xl border border-red-100 bg-red-50/80 px-4 py-3 text-sm font-medium text-red-700"
+              className="animate-fade-in mb-5 rounded-2xl border border-red-100 bg-red-50/80 px-4 py-3 text-sm font-medium text-red-700"
             >
               {generalError}
             </p>
@@ -105,7 +105,7 @@ export default function Login() {
                 />
               </div>
               {errors.email && (
-                <p role="alert" aria-live="polite" className="mt-1.5 text-sm font-medium text-red-600">
+                <p role="alert" aria-live="polite" className="animate-fade-in mt-1.5 text-sm font-medium text-red-600">
                   {errors.email}
                 </p>
               )}
@@ -131,7 +131,7 @@ export default function Login() {
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
-                  className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-[14px] text-slate-400 transition-colors duration-200 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+                  className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-[14px] text-slate-400 transition-all duration-200 hover:text-slate-600 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -141,7 +141,7 @@ export default function Login() {
                 </button>
               </div>
               {errors.senha && (
-                <p role="alert" aria-live="polite" className="mt-1.5 text-sm font-medium text-red-600">
+                <p role="alert" aria-live="polite" className="animate-fade-in mt-1.5 text-sm font-medium text-red-600">
                   {errors.senha}
                 </p>
               )}
@@ -150,7 +150,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="flex h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 text-sm font-semibold tracking-wide text-white shadow-lg shadow-blue-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-600/30 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-lg"
+              className="animate-fade-in mb-6 flex h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 text-sm font-semibold tracking-wide text-white shadow-lg shadow-blue-600/25 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-600/30 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-lg"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
               {loading ? "Entrando..." : "Entrar"}
