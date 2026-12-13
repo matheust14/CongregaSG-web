@@ -67,6 +67,11 @@ input::placeholder {
   body {
     font-weight: 600;
   }
+
+  .font-normal,
+  .font-medium {
+    font-weight: 600 !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
