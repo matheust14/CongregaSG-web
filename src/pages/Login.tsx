@@ -9,9 +9,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const inputBase =
   "peer h-[52px] w-full select-none rounded-[14px] border bg-slate-50 px-4 text-base text-slate-900 placeholder:text-slate-400 transition-all duration-300 ease-smooth hover:border-slate-300 focus:bg-white focus:outline-none sm:text-sm";
 const inputNormal =
-  "border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10";
+  "border-slate-200 focus:border-blue-500 focus:bg-white focus:shadow-[0_10px_28px_-10px_rgba(37,99,235,0.35)] focus:ring-4 focus:ring-blue-500/10";
 const inputInvalid =
-  "border-red-300 focus:border-red-400 focus:ring-4 focus:ring-red-100";
+  "border-red-300 focus:border-red-400 focus:shadow-[0_10px_28px_-10px_rgba(239,68,68,0.25)] focus:ring-4 focus:ring-red-100";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -92,7 +92,7 @@ export default function Login() {
                 E-mail
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors duration-300 peer-focus:text-blue-500" />
+                <Mail className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400 transition-all duration-300 peer-focus:scale-110 peer-focus:text-blue-500" />
                 <input
                   id="email"
                   type="email"
@@ -118,7 +118,7 @@ export default function Login() {
                 Senha
               </label>
               <div className="relative">
-                <Lock className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors duration-300 peer-focus:text-blue-500" />
+                <Lock className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400 transition-all duration-300 peer-focus:scale-110 peer-focus:text-blue-500" />
                 <input
                   id="senha"
                   type={showPassword ? "text" : "password"}
