@@ -1,20 +1,14 @@
 import { useEffect, useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
   Camera,
   ChevronDown,
   ChevronRight,
   ChevronLeft,
-  Church,
-  ClipboardList,
   Home,
   LogOut,
-  Map,
   Mic,
-  ShieldCheck,
   User,
-  Users,
-  Video,
   type LucideIcon,
 } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
@@ -25,7 +19,6 @@ interface ItemMenu {
   to?: string;
   Icon: LucideIcon;
   children?: { label: string; to: string }[];
-  somenteSe?: "secretario" | "admin";
 }
 
 interface SideDrawerProps {
@@ -33,19 +26,20 @@ interface SideDrawerProps {
   onFechar: () => void;
 }
 
-function temPerfil(perfilId: unknown, alvo: "secretario" | "admin"): boolean {
-  if (!Array.isArray(perfilId)) return false;
-  const ids = perfilId.map((p) => String(p).toLowerCase());
-  if (alvo === "secretario") {
-    return ids.some((p) => p.includes("secret"));
-  }
-  return ids.some((p) => p.includes("admin"));
-}
+const ITENS: ItemMenu[] = [
+  { label: "Início", to: "/", Icon: Home },
+  {
+    label: "Arranjo de Oradores",
+    Icon: Mic,
+    children: [{ label: "Temas de discursos", to: "/arranjo-oradores/temas" }],
+  },
+];
 
 export default function SideDrawer({ aberto, onFechar }: SideDrawerProps) {
   const { user, dadosUsuario, logout } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
   const [expandido, setExpandido] = useState<string | null>(null);
 
   const nome =
@@ -57,23 +51,6 @@ export default function SideDrawer({ aberto, onFechar }: SideDrawerProps) {
     (dadosUsuario?.email as string | undefined) ?? user?.email ?? "";
   const fotoUrl =
     user?.photoURL ?? (dadosUsuario?.fotoUrl as string | undefined) ?? null;
-  const perfilId = dadosUsuario?.perfilId;
-
-  const itens: ItemMenu[] = [
-    { label: "Início", to: "/", Icon: Home },
-    { label: "Grupos de Serviço", to: "/grupos", Icon: Users },
-    { label: "Territórios", to: "/territorios", Icon: Map },
-    { label: "Congregação", to: "/congregacao", Icon: Church },
-    {
-      label: "Arranjo de Oradores",
-      Icon: Mic,
-      children: [{ label: "Temas de discursos", to: "/temas" }],
-    },
-    { label: "Reuniões", to: "/reunioes", Icon: Video },
-    { label: "Secretário", to: "/secretario", Icon: ClipboardList, somenteSe: "secretario" },
-    { label: "Administração", to: "/administracao", Icon: ShieldCheck, somenteSe: "admin" },
-    { label: "Meu Perfil", to: "/perfil", Icon: User },
-  ];
 
   useEffect(() => {
     if (!aberto) return;
@@ -88,6 +65,13 @@ export default function SideDrawer({ aberto, onFechar }: SideDrawerProps) {
     };
   }, [aberto, onFechar]);
 
+  // Abre o acordeão automaticamente quando já estamos numa rota filha
+  useEffect(() => {
+    if (location.pathname.startsWith("/arranjo-oradores")) {
+      setExpandido("Arranjo de Oradores");
+    }
+  }, [location.pathname]);
+
   const handleSair = async () => {
     onFechar();
     await logout();
@@ -95,8 +79,7 @@ export default function SideDrawer({ aberto, onFechar }: SideDrawerProps) {
     navigate("/login");
   };
 
-  const itemVisivel = (item: ItemMenu) =>
-    !item.somenteSe || temPerfil(perfilId, item.somenteSe);
+  const emRotaArranjo = location.pathname.startsWith("/arranjo-oradores");
 
   return (
     <>
@@ -157,7 +140,7 @@ export default function SideDrawer({ aberto, onFechar }: SideDrawerProps) {
 
         {/* Itens */}
         <nav className="mt-3 flex-1 overflow-y-auto px-3 pb-4" aria-label="Menu lateral">
-          {itens.filter(itemVisivel).map((item) => {
+          {ITENS.map((item) => {
             const classesBase =
               "flex min-h-16 w-full items-center gap-3 rounded-2xl px-4 text-left text-[15px] font-semibold transition-all duration-200 ease-smooth";
 
@@ -169,9 +152,16 @@ export default function SideDrawer({ aberto, onFechar }: SideDrawerProps) {
                     type="button"
                     onClick={() => setExpandido(abertoAcordeao ? null : item.label)}
                     aria-expanded={abertoAcordeao}
-                    className={`${classesBase} text-ink hover:bg-slate-50 active:bg-slate-100`}
+                    className={`${classesBase} ${
+                      emRotaArranjo
+                        ? "bg-brand-tint text-brand"
+                        : "text-ink hover:bg-slate-50 active:bg-slate-100"
+                    }`}
                   >
-                    <item.Icon size={20} className="shrink-0 text-ink-soft" />
+                    <item.Icon
+                      size={20}
+                      className={`shrink-0 ${emRotaArranjo ? "text-brand" : "text-ink-soft"}`}
+                    />
                     <span className="flex-1">{item.label}</span>
                     <ChevronDown
                       size={18}
@@ -187,7 +177,13 @@ export default function SideDrawer({ aberto, onFechar }: SideDrawerProps) {
                           key={filho.to}
                           to={filho.to}
                           onClick={onFechar}
-                          className="flex min-h-11 items-center rounded-xl px-4 text-sm font-medium text-ink-soft transition-colors hover:bg-slate-50 hover:text-ink"
+                          className={({ isActive }) =>
+                            `flex min-h-11 items-center rounded-xl px-4 text-sm font-medium transition-colors ${
+                              isActive
+                                ? "bg-brand-tint font-semibold text-brand"
+                                : "text-ink-soft hover:bg-slate-50 hover:text-ink"
+                            }`
+                          }
                         >
                           {filho.label}
                         </NavLink>
@@ -202,7 +198,7 @@ export default function SideDrawer({ aberto, onFechar }: SideDrawerProps) {
               <NavLink
                 key={item.label}
                 to={item.to!}
-                end={item.to === "/"}
+                end
                 onClick={onFechar}
                 className={({ isActive }) =>
                   `${classesBase} ${

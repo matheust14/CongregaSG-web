@@ -2,25 +2,28 @@ import { useState } from "react";
 import { Share2, Users, Video } from "lucide-react";
 import { useToast } from "../Toast";
 
-interface CardAcoesRapidasProps {
-  linkReuniao?: string | null;
-}
+// Link da reunião — configurável via variável de ambiente VITE_LINK_REUNIAO_ZOOM.
+const LINK_REUNIAO_ZOOM =
+  (import.meta.env.VITE_LINK_REUNIAO_ZOOM as string | undefined)?.trim() ?? "";
 
-export default function CardAcoesRapidas({ linkReuniao }: CardAcoesRapidasProps) {
+export default function CardAcoesRapidas() {
   const { toast } = useToast();
   const [compartilhando, setCompartilhando] = useState(false);
 
   const compartilhar = async () => {
-    if (!linkReuniao) {
+    if (!LINK_REUNIAO_ZOOM) {
       toast("info", "Link da reunião indisponível no momento.");
       return;
     }
     setCompartilhando(true);
     try {
       if (navigator.share) {
-        await navigator.share({ title: "Reunião", url: linkReuniao });
+        await navigator.share({
+          title: "Reunião",
+          url: LINK_REUNIAO_ZOOM,
+        });
       } else {
-        await navigator.clipboard.writeText(linkReuniao);
+        await navigator.clipboard.writeText(LINK_REUNIAO_ZOOM);
         toast("success", "Link copiado");
       }
     } catch {
@@ -31,7 +34,7 @@ export default function CardAcoesRapidas({ linkReuniao }: CardAcoesRapidasProps)
   };
 
   const botaoBase =
-    "flex h-14 w-full items-center justify-center gap-2.5 rounded-full text-[15px] font-bold text-white transition-all duration-200 ease-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.98] disabled:opacity-60";
+    "flex h-14 w-full items-center justify-center gap-2.5 rounded-full text-[15px] font-bold text-white transition-all duration-200 ease-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.98]";
 
   return (
     <section
@@ -47,15 +50,15 @@ export default function CardAcoesRapidas({ linkReuniao }: CardAcoesRapidasProps)
           Saída de Campo
         </button>
         <a
-          href={linkReuniao ?? undefined}
+          href={LINK_REUNIAO_ZOOM || undefined}
           target="_blank"
           rel="noopener noreferrer"
-          aria-disabled={!linkReuniao}
+          aria-disabled={!LINK_REUNIAO_ZOOM}
           onClick={(e) => {
-            if (!linkReuniao) e.preventDefault();
+            if (!LINK_REUNIAO_ZOOM) e.preventDefault();
           }}
           className={`${botaoBase} bg-brand-vivid hover:bg-blue-500 focus-visible:ring-brand-vivid/50 ${
-            !linkReuniao ? "pointer-events-none opacity-60" : ""
+            !LINK_REUNIAO_ZOOM ? "pointer-events-none opacity-60" : ""
           }`}
         >
           <Video size={20} />

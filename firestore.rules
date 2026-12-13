@@ -25,22 +25,9 @@ service cloud.firestore {
 
     // Módulo Arranjo de Oradores — temas de discursos.
     // Qualquer usuário autenticado (já validado pelo SPA via "usuarios")
-    // pode ler e escrever. Exclusão não é permitida pelo SPA.
+    // pode ler, criar, editar e excluir temas.
     match /temas_discursos/{id} {
-      allow read: if request.auth != null;
-      allow create, update: if request.auth != null;
-      allow delete: if false;
-    }
-
-    // Designações do publicador. Leitura para autenticados; o SPA só pode
-    // atualizar os campos de resposta (status/respondidoEm). Criação e
-    // exclusão acontecem no aplicativo.
-    match /designacoes/{id} {
-      allow read: if request.auth != null;
-      allow update: if request.auth != null
-        && request.resource.data.diff(resource.data).affectedKeys()
-            .hasOnly(['status', 'respondidoEm']);
-      allow create, delete: if false;
+      allow read, write: if request.auth != null;
     }
 
     // Qualquer outra coleção/documento é negado.

@@ -1,5 +1,6 @@
 import {
   collection,
+  deleteDoc,
   doc,
   getDoc,
   onSnapshot,
@@ -115,4 +116,9 @@ export async function alternarBloqueio(tema: Tema): Promise<void> {
     bloqueado: !tema.bloqueado,
     atualizadoEm: serverTimestamp(),
   });
+}
+
+/** Exclui o tema pelo número (ID do documento). */
+export async function excluirTema(numero: number): Promise<void> {
+  await deleteDoc(doc(db, TEMAS_COLLECTION, String(numero)));
 }
