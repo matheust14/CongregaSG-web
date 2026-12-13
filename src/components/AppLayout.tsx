@@ -23,7 +23,7 @@ export default function AppLayout({ children }: AppLayoutProps) {
     <div className="min-h-dvh bg-slate-100">
       <header className="animate-fade-in border-b border-slate-200 bg-white">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
-          <Link to="/home" className="flex items-center gap-3">
+          <Link to="/" className="flex items-center gap-3">
             <img src="/icon.svg" alt="" className="h-9 w-auto rounded-lg" />
             <span className="text-sm font-bold text-slate-900">
               Congregação Sul Guará
@@ -31,7 +31,7 @@ export default function AppLayout({ children }: AppLayoutProps) {
           </Link>
 
           <nav className="flex items-center gap-1">
-            <NavLink to="/home" className={navLinkClass}>
+            <NavLink to="/" end className={navLinkClass}>
               Início
             </NavLink>
             <NavLink to="/temas" className={navLinkClass}>

@@ -7,6 +7,20 @@
   --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", sans-serif;
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Paleta Congregação Sul Guará (app mobile) */
+  --color-page: #f1f3f7;
+  --color-ink: #2d3748;
+  --color-ink-soft: #4a5568;
+  --color-brand: #4a90d9;
+  --color-brand-light: #5496d4;
+  --color-brand-vivid: #4b8bf5;
+  --color-brand-active: #3b82f6;
+  --color-brand-tint: #eaf2fb;
+  --color-accent-orange: #e8a33d;
+  --color-accent-orange-soft: #fdf3e3;
+  --color-danger: #e53e3e;
+  --color-danger-soft: #fdf2f2;
 }
 
 body {

@@ -15,8 +15,10 @@
  * documento em "usuarios/{email}" para o login do SPA.
  */
 
-import admin from "firebase-admin";
-import { existsSync } from "node:fs";
+import { initializeApp, cert } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
+import { getFirestore, Timestamp } from "firebase-admin/firestore";
+import { existsSync, readFileSync } from "node:fs";
 
 const USO =
   "Uso: node scripts/liberarUsuario.js <email> [publicadorId] [nome]";
@@ -27,7 +29,7 @@ function falhar(mensagem) {
 }
 
 function tipoDoValor(valor) {
-  if (valor instanceof admin.firestore.Timestamp) return "timestamp";
+  if (valor instanceof Timestamp) return "timestamp";
   if (Array.isArray(valor)) return "array";
   if (valor === null) return "null";
   return typeof valor;
@@ -63,13 +65,14 @@ async function main() {
   }
 
   try {
-    admin.initializeApp({ credential: admin.credential.cert(keyPath) });
+    const serviceAccount = JSON.parse(readFileSync(keyPath, "utf8"));
+    initializeApp({ credential: cert(serviceAccount) });
   } catch (e) {
     falhar(`Falha ao ler a credencial: ${e.message}`);
   }
 
-  const auth = admin.auth();
-  const db = admin.firestore();
+  const auth = getAuth();
+  const db = getFirestore();
   const ref = db.collection("usuarios").doc(email);
 
   // 4. Verificar se o e-mail existe no Firebase Authentication
@@ -90,7 +93,7 @@ async function main() {
 
   // 5. Criar/atualizar (merge) o documento em "usuarios"
   const snap = await ref.get();
-  const agora = admin.firestore.Timestamp.now();
+  const agora = Timestamp.now();
 
   const dados = {
     email,
