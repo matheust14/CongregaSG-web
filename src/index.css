@@ -65,12 +65,13 @@ input::placeholder {
 
 @media (max-width: 640px) {
   body {
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .font-normal,
-  .font-medium {
-    font-weight: 600 !important;
+  .font-medium,
+  .font-semibold {
+    font-weight: 700 !important;
   }
 }
 
