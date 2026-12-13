@@ -119,7 +119,7 @@ export default function Login() {
                   autoComplete="email"
                   autoFocus
                   enterKeyHint="next"
-                  placeholder="voce@email.com"
+                  placeholder="seu.email@exemplo.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   onBlur={() => setTouched((t) => ({ ...t, email: true }))}
