@@ -39,7 +39,7 @@ export default function HomeHeader({
         aria-label="Abrir menu"
         aria-expanded={aberto}
         aria-controls="menu-lateral"
-        className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[14px] border border-line bg-page text-ink transition-all duration-200 ease-out hover:border-brand-tint hover:bg-brand-tint hover:text-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-[0.96]"
+        className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[14px] text-ink transition-all duration-200 ease-out hover:bg-brand-tint hover:text-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-[0.96]"
       >
         {aberto ? (
           <X size={20} strokeWidth={1.75} className="animate-fade-in" aria-hidden="true" />

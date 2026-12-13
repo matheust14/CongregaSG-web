@@ -200,7 +200,7 @@ export default function SideDrawer({
             type="button"
             onClick={onFechar}
             aria-label="Fechar menu"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-page text-ink-soft transition-colors duration-200 hover:bg-line focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-ink-soft transition-colors duration-200 hover:bg-page focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
           >
             <X size={18} strokeWidth={2} />
           </button>
