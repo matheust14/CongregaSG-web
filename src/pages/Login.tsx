@@ -1,4 +1,4 @@
-import { useState, type FocusEvent, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
@@ -8,7 +8,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SENHA_MIN_CARACTERES = 6;
 
 const inputBase =
-  "peer h-[52px] w-full select-none rounded-[14px] border bg-slate-50 px-4 text-base text-slate-900 placeholder:text-slate-400 transition-all duration-300 ease-smooth hover:border-slate-300 focus:bg-white focus:outline-none sm:text-sm";
+  "peer h-[52px] w-full select-none scroll-mb-28 rounded-[14px] border bg-slate-50 px-4 text-base text-slate-900 placeholder:text-slate-400 transition-all duration-300 ease-smooth hover:border-slate-300 focus:bg-white focus:outline-none sm:text-sm";
 const inputNormal =
   "border-slate-200 focus:border-blue-500 focus:bg-white focus:shadow-[0_10px_28px_-10px_rgba(37,99,235,0.35)] focus:ring-4 focus:ring-blue-500/10";
 const inputInvalid =
@@ -25,12 +25,6 @@ export default function Login() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [touched, setTouched] = useState({ email: false, senha: false });
-
-  const handleFieldFocus = (e: FocusEvent<HTMLInputElement>) => {
-    window.setTimeout(() => {
-      e.target.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 350);
-  };
 
   const validate = () => {
     const next: typeof errors = {};
@@ -73,16 +67,16 @@ export default function Login() {
       : null;
 
   return (
-    <div className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-sky-50 to-blue-50 px-4 py-10">
+    <div className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-sky-50 to-blue-50 px-4 py-6 sm:py-10">
       <div className="animate-blob pointer-events-none absolute -top-32 -left-32 h-80 w-80 rounded-full bg-blue-400/[0.08] blur-3xl" />
       <div className="animate-blob pointer-events-none absolute -right-32 -bottom-32 h-80 w-80 rounded-full bg-indigo-400/[0.08] blur-3xl [animation-delay:-7s] [animation-duration:18s]" />
 
       <div className="relative w-full max-w-md">
-        <div className="animate-card-in mb-10 flex flex-col items-center text-center">
+        <div className="animate-card-in mb-6 flex flex-col items-center text-center sm:mb-10">
           <img
             src="/icon.svg"
             alt="Congregação Sul Guará"
-            className="mb-6 h-20 w-20 rounded-3xl shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5"
+            className="mb-4 h-16 w-16 rounded-3xl shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5 sm:mb-6 sm:h-20 sm:w-20"
           />
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
             Congregação Sul Guará
@@ -93,7 +87,7 @@ export default function Login() {
         </div>
 
         <div className="animate-card-in rounded-[24px] border border-slate-200/70 bg-white/80 p-6 shadow-2xl shadow-slate-900/[0.07] backdrop-blur-xl sm:p-10 [animation-delay:100ms]">
-          <h2 className="mb-8 text-center text-xl font-extrabold tracking-tight text-slate-900">
+          <h2 className="mb-6 text-center text-xl font-extrabold tracking-tight text-slate-900 sm:mb-8">
             Bem-vindo de volta
           </h2>
 
@@ -123,7 +117,6 @@ export default function Login() {
                   placeholder="voce@exemplo.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  onFocus={handleFieldFocus}
                   onBlur={() => setTouched((t) => ({ ...t, email: true }))}
                   aria-invalid={!!emailMsg || undefined}
                   className={`${inputBase} ${emailMsg ? inputInvalid : inputNormal} pl-11`}
@@ -150,7 +143,6 @@ export default function Login() {
                   placeholder="••••••••"
                   value={senha}
                   onChange={(e) => setSenha(e.target.value)}
-                  onFocus={handleFieldFocus}
                   onBlur={() => setTouched((t) => ({ ...t, senha: true }))}
                   aria-invalid={!!errors.senha || undefined}
                   className={`${inputBase} ${errors.senha ? inputInvalid : inputNormal} pr-14 pl-11`}
