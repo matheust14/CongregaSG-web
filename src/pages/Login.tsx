@@ -7,7 +7,7 @@ import { translateAuthError } from "../services/authService";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const inputBase =
-  "peer h-[52px] w-full select-none rounded-[14px] border bg-slate-50 px-4 text-base text-slate-900 placeholder:text-slate-400 transition-all duration-300 ease-out hover:border-slate-300 focus:bg-white focus:outline-none sm:text-sm";
+  "peer h-[52px] w-full select-none rounded-[14px] border bg-slate-50 px-4 text-base text-slate-900 placeholder:text-slate-400 transition-all duration-300 ease-smooth hover:border-slate-300 focus:bg-white focus:outline-none sm:text-sm";
 const inputNormal =
   "border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10";
 const inputInvalid =
@@ -92,7 +92,7 @@ export default function Login() {
                 E-mail
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors duration-200 peer-focus:text-blue-500" />
+                <Mail className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors duration-300 peer-focus:text-blue-500" />
                 <input
                   id="email"
                   type="email"
@@ -116,7 +116,7 @@ export default function Login() {
                 Senha
               </label>
               <div className="relative">
-                <Lock className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors duration-200 peer-focus:text-blue-500" />
+                <Lock className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors duration-300 peer-focus:text-blue-500" />
                 <input
                   id="senha"
                   type={showPassword ? "text" : "password"}
@@ -131,7 +131,7 @@ export default function Login() {
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
-                  className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-[14px] text-slate-400 transition-all duration-200 hover:text-slate-600 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+                  className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-[14px] text-slate-400 transition-all duration-300 ease-smooth hover:text-slate-600 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -150,7 +150,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="animate-fade-in mb-6 flex h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 text-sm font-semibold tracking-wide text-white shadow-lg shadow-blue-600/25 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-600/30 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-lg"
+              className="animate-fade-in mb-6 flex h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 text-sm font-semibold tracking-wide text-white shadow-lg shadow-blue-600/25 transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-600/30 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-lg"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
               {loading ? "Entrando..." : "Entrar"}

@@ -15,7 +15,7 @@ export default function AppLayout({ children }: AppLayoutProps) {
     user?.email;
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 ${
+    `rounded-lg px-3 py-2 text-sm font-medium transition-all duration-300 ease-smooth ${
       isActive ? "bg-blue-50 text-blue-700" : "text-slate-600 hover:-translate-y-px hover:bg-slate-100"
     }`;
 
@@ -41,7 +41,7 @@ export default function AppLayout({ children }: AppLayoutProps) {
             <button
               type="button"
               onClick={() => void logout()}
-              className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 transition-all duration-200 hover:-translate-y-px hover:bg-slate-50 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 active:scale-[0.98]"
+              className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 transition-all duration-300 ease-smooth hover:-translate-y-px hover:bg-slate-50 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 active:scale-[0.99]"
             >
               Sair
             </button>

@@ -12,7 +12,7 @@ export default function Home() {
 
   return (
     <AppLayout>
-      <div className="animate-card-in rounded-3xl bg-white p-8 shadow-sm transition-shadow duration-300 hover:shadow-md">
+      <div className="animate-card-in rounded-3xl bg-white p-8 shadow-sm transition-shadow duration-300 ease-smooth hover:shadow-md">
         <h1 className="text-2xl font-bold text-slate-900">
           Bem-vindo(a), {nome}!
         </h1>
