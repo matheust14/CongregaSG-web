@@ -7,7 +7,7 @@ import { translateAuthError } from "../services/authService";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const inputBase =
-  "peer h-[52px] w-full select-none rounded-[14px] border bg-slate-50 px-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-300 ease-out hover:border-slate-300 focus:bg-white focus:outline-none";
+  "peer h-[52px] w-full select-none rounded-[14px] border bg-slate-50 px-4 text-base text-slate-900 placeholder:text-slate-400 transition-all duration-300 ease-out hover:border-slate-300 focus:bg-white focus:outline-none sm:text-sm";
 const inputNormal =
   "border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10";
 const inputInvalid =
