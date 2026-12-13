@@ -7,11 +7,11 @@ import {
 import { doc, getDoc } from "firebase/firestore";
 import { auth, db } from "../firebase";
 import {
+  MENSAGENS_BLOQUEIO,
   login as loginService,
-  MSG_ACESSO_NEGADO,
   USUARIOS_COLLECTION,
+  motivoBloqueio,
   normalizarEmail,
-  validarAcessoUsuario,
 } from "../services/authService";
 
 interface AuthState {
@@ -49,12 +49,13 @@ export function useAuth(): AuthState {
 
       try {
         const snap = await getDoc(doc(db, USUARIOS_COLLECTION, emailNorm));
+        const motivo = snap.exists() ? motivoBloqueio(snap.data()) : "inexistente";
 
-        if (!snap.exists() || !validarAcessoUsuario(snap.data())) {
+        if (motivo) {
           await firebaseSignOut(auth);
           setUser(null);
           setDadosUsuario(null);
-          setErro(MSG_ACESSO_NEGADO);
+          setErro(MENSAGENS_BLOQUEIO[motivo]);
           setLoading(false);
           return;
         }
@@ -67,7 +68,9 @@ export function useAuth(): AuthState {
         await firebaseSignOut(auth).catch(() => {});
         setUser(null);
         setDadosUsuario(null);
-        setErro(MSG_ACESSO_NEGADO);
+        setErro(
+          "Não foi possível verificar seu cadastro. Verifique sua conexão e tente novamente.",
+        );
       } finally {
         setLoading(false);
       }
