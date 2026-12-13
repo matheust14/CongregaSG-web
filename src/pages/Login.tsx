@@ -78,7 +78,7 @@ export default function Login() {
             alt="Congregação Sul Guará"
             className="mb-6 h-20 w-20 rounded-3xl shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5"
           />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
             Congregação Sul Guará
           </h1>
           <p className="mt-2 text-sm font-medium text-slate-500">
@@ -87,7 +87,7 @@ export default function Login() {
         </div>
 
         <div className="animate-card-in rounded-[24px] border border-slate-200/70 bg-white/80 p-6 shadow-2xl shadow-slate-900/[0.07] backdrop-blur-xl sm:p-10 [animation-delay:100ms]">
-          <h2 className="mb-8 text-center text-xl font-bold tracking-tight text-slate-900">
+          <h2 className="mb-8 text-center text-xl font-extrabold tracking-tight text-slate-900">
             Bem-vindo de volta
           </h2>
 
