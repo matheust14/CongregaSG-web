@@ -130,18 +130,18 @@ export default function Login() {
                   value={senha}
                   onChange={(e) => setSenha(e.target.value)}
                   aria-invalid={!!errors.senha || undefined}
-                  className={`${inputBase} ${errors.senha ? inputInvalid : inputNormal} pr-11 pl-11`}
+                  className={`${inputBase} ${errors.senha ? inputInvalid : inputNormal} pr-14 pl-11`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
-                  className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-[14px] text-slate-400 transition-all duration-300 ease-smooth hover:text-slate-600 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+                  className="absolute inset-y-1.5 right-1.5 flex w-11 items-center justify-center rounded-xl text-slate-400 transition-all duration-300 ease-smooth hover:bg-slate-200/60 hover:text-slate-600 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
                 >
                   {showPassword ? (
-                    <EyeOff className="h-4 w-4" />
+                    <EyeOff className="h-5 w-5" />
                   ) : (
-                    <Eye className="h-4 w-4" />
+                    <Eye className="h-5 w-5" />
                   )}
                 </button>
               </div>
