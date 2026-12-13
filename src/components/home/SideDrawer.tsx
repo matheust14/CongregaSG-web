@@ -1,14 +1,20 @@
-import { useEffect, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type RefObject,
+  type TouchEvent,
+} from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
   Camera,
   ChevronDown,
   ChevronRight,
-  ChevronLeft,
   Home,
   LogOut,
   Mic,
   User,
+  X,
   type LucideIcon,
 } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
@@ -24,6 +30,7 @@ interface ItemMenu {
 interface SideDrawerProps {
   aberto: boolean;
   onFechar: () => void;
+  retornoFocoRef?: RefObject<HTMLButtonElement | null>;
 }
 
 const ITENS: ItemMenu[] = [
@@ -35,12 +42,20 @@ const ITENS: ItemMenu[] = [
   },
 ];
 
-export default function SideDrawer({ aberto, onFechar }: SideDrawerProps) {
+export default function SideDrawer({
+  aberto,
+  onFechar,
+  retornoFocoRef,
+}: SideDrawerProps) {
   const { user, dadosUsuario, logout } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
   const [expandido, setExpandido] = useState<string | null>(null);
+  const painelRef = useRef<HTMLElement>(null);
+  const btnFecharRef = useRef<HTMLButtonElement>(null);
+  const touchStartX = useRef<number | null>(null);
+  const estavaAberto = useRef(false);
 
   const nome =
     (dadosUsuario?.nome as string | undefined) ??
@@ -55,7 +70,26 @@ export default function SideDrawer({ aberto, onFechar }: SideDrawerProps) {
   useEffect(() => {
     if (!aberto) return;
     const aoTeclar = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onFechar();
+      if (e.key === "Escape") {
+        onFechar();
+        return;
+      }
+      // Focus trap: mantém Tab/Shift+Tab dentro do painel
+      if (e.key === "Tab" && painelRef.current) {
+        const focaveis = painelRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        );
+        if (focaveis.length === 0) return;
+        const primeiro = focaveis[0];
+        const ultimo = focaveis[focaveis.length - 1];
+        if (e.shiftKey && document.activeElement === primeiro) {
+          e.preventDefault();
+          ultimo.focus();
+        } else if (!e.shiftKey && document.activeElement === ultimo) {
+          e.preventDefault();
+          primeiro.focus();
+        }
+      }
     };
     document.addEventListener("keydown", aoTeclar);
     document.body.style.overflow = "hidden";
@@ -64,6 +98,28 @@ export default function SideDrawer({ aberto, onFechar }: SideDrawerProps) {
       document.body.style.overflow = "";
     };
   }, [aberto, onFechar]);
+
+  // Foco: ao abrir vai para o botão fechar; ao fechar volta ao hambúrguer
+  useEffect(() => {
+    if (aberto) {
+      estavaAberto.current = true;
+      btnFecharRef.current?.focus();
+    } else if (estavaAberto.current) {
+      estavaAberto.current = false;
+      retornoFocoRef?.current?.focus();
+    }
+  }, [aberto, retornoFocoRef]);
+
+  // Swipe para a esquerda fecha o drawer (mobile)
+  const aoTocarInicio = (e: TouchEvent<HTMLElement>) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+  const aoTocarFim = (e: TouchEvent<HTMLElement>) => {
+    if (touchStartX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (dx < -50) onFechar();
+  };
 
   // Abre o acordeão automaticamente quando já estamos numa rota filha
   useEffect(() => {
@@ -97,9 +153,13 @@ export default function SideDrawer({ aberto, onFechar }: SideDrawerProps) {
 
       {/* Painel */}
       <aside
+        ref={painelRef}
+        id="menu-lateral"
         role="dialog"
         aria-label="Menu"
         aria-hidden={!aberto}
+        onTouchStart={aoTocarInicio}
+        onTouchEnd={aoTocarFim}
         className={`fixed inset-y-0 left-0 z-50 flex w-[340px] max-w-[85vw] flex-col rounded-r-3xl bg-white transition-[transform,box-shadow] duration-[250ms] ease-smooth ${
           aberto
             ? "translate-x-0 shadow-[8px_0_30px_rgba(16,24,40,0.08)]"
@@ -136,12 +196,13 @@ export default function SideDrawer({ aberto, onFechar }: SideDrawerProps) {
             </p>
           </div>
           <button
+            ref={btnFecharRef}
             type="button"
             onClick={onFechar}
             aria-label="Fechar menu"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-ink-soft transition-colors duration-200 hover:bg-page focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-page text-ink-soft transition-colors duration-200 hover:bg-line focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
           >
-            <ChevronLeft size={22} />
+            <X size={18} strokeWidth={2} />
           </button>
         </div>
 
