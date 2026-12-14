@@ -147,13 +147,13 @@ export async function excluirTema(numero: number): Promise<void> {
   await deleteDoc(doc(db, TEMAS_COLLECTION, String(numero)));
 }
 
-/** Restaura um tema excluído (usado pelo "Desfazer"). */
+/** Restaura um tema excluído (usado pelo "Desfazer"), revertendo ao estado original. */
 export async function restaurarTema(tema: Tema): Promise<void> {
   garantirConexao();
   await setDoc(doc(db, TEMAS_COLLECTION, String(tema.numero)), {
     numero: tema.numero,
     tema: tema.tema,
     bloqueado: tema.bloqueado,
-    atualizadoEm: serverTimestamp(),
+    atualizadoEm: tema.atualizadoEm ?? serverTimestamp(),
   });
 }
