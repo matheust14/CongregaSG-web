@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import PrivateRoute from "./components/PrivateRoute";
 import LoadingFallback from "./components/LoadingFallback";
 import OfflineBanner from "./components/OfflineBanner";
+import BottomNav from "./components/home/BottomNav";
 import Login from "./pages/Login";
 import { ToastProvider, useToast } from "./components/Toast";
 
@@ -17,6 +18,8 @@ function rotaProtegida(element: ReactNode) {
   return (
     <PrivateRoute>
       <Suspense fallback={<LoadingFallback />}>{element}</Suspense>
+      <BottomNav />
+      <div aria-hidden="true" className="h-24" />
     </PrivateRoute>
   );
 }

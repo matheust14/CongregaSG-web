@@ -1,6 +1,5 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import HomeHeader from "../components/home/HomeHeader";
-import SideDrawer from "../components/home/SideDrawer";
 import { useAuth } from "../hooks/useAuth";
 import { usePageMeta } from "../hooks/usePageMeta";
 
@@ -21,9 +20,7 @@ function dataPorExtenso(): string {
 
 export default function Home() {
   usePageMeta("Início");
-  const [menuAberto, setMenuAberto] = useState(false);
   const [perfilAberto, setPerfilAberto] = useState(false);
-  const botaoMenuRef = useRef<HTMLButtonElement>(null);
   const { user, dadosUsuario } = useAuth();
 
   const nomeCompleto =
@@ -39,26 +36,12 @@ export default function Home() {
       />
 
       <HomeHeader
-        aberto={menuAberto}
-        onAbrirMenu={() => {
-          setMenuAberto(true);
-          setPerfilAberto(false);
-        }}
-        menuButtonRef={botaoMenuRef}
         perfilAberto={perfilAberto}
-        onAlternarPerfil={() => {
-          setPerfilAberto((v) => !v);
-          setMenuAberto(false);
-        }}
+        onAlternarPerfil={() => setPerfilAberto((v) => !v)}
         onFecharPerfil={() => setPerfilAberto(false)}
       />
-      <SideDrawer
-        aberto={menuAberto}
-        onFechar={() => setMenuAberto(false)}
-        retornoFocoRef={botaoMenuRef}
-      />
 
-      <main className="relative mx-auto flex w-full max-w-[1200px] flex-1 flex-col justify-center px-4 pb-16 pt-24 sm:px-8 sm:pt-28 lg:px-12 lg:py-14">
+      <main className="relative mx-auto flex w-full max-w-[1200px] flex-1 flex-col justify-center px-4 pb-32 pt-24 sm:px-8 sm:pt-28 lg:px-12 lg:py-14">
         <section
           aria-label="Boas-vindas"
           className="mx-auto max-w-3xl rounded-[32px] bg-[linear-gradient(120deg,rgba(234,242,251,0.9),rgba(255,255,255,0.4)_60%,rgba(255,255,255,0))] px-6 py-10 text-center sm:px-10 sm:py-14"
