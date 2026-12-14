@@ -30,6 +30,11 @@ service cloud.firestore {
       allow read, write: if request.auth != null;
     }
 
+    // Verificação de saúde do app (diagnóstico). Uso interno do SPA.
+    match /_healthcheck/{id} {
+      allow read, write: if request.auth != null;
+    }
+
     // Qualquer outra coleção/documento é negado.
     match /{document=**} {
       allow read, write: if false;
