@@ -1,11 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import {
-  FileText,
-  Home,
-  Mic,
-  type LucideIcon,
-} from "lucide-react";
+import { FileText, Home, Mic, type LucideIcon } from "lucide-react";
 
 interface SubItem {
   label: string;
@@ -14,15 +9,21 @@ interface SubItem {
 }
 
 const SUBITENS: SubItem[] = [
-  { label: "Temas de discursos", to: "/arranjo-oradores/temas", Icon: FileText },
+  {
+    label: "Temas de discursos",
+    to: "/arranjo-oradores/temas",
+    Icon: FileText,
+  },
 ];
 
 const classeItem = (ativo: boolean) =>
-  `flex min-w-[76px] flex-col items-center gap-0.5 rounded-2xl px-3 py-1.5 text-[11px] font-semibold transition-[transform,background-color,color] duration-(--dur-base) ease-(--ease-out) ${
+  `flex h-14 w-[76px] flex-col items-center justify-center gap-1 rounded-2xl transition-[transform,background-color,color,box-shadow] duration-(--dur-base) ease-(--ease-out) active:scale-[0.97] ${
     ativo
-      ? "-translate-y-1 bg-brand-tint text-[#2b7bd6]"
-      : "text-ink-faint hover:text-ink-soft"
+      ? "-translate-y-1 bg-brand-tint text-[#2b7bd6] shadow-sm"
+      : "text-ink-faint hover:bg-page hover:text-ink-soft"
   }`;
+
+const classeIcone = "shrink-0";
 
 export default function BottomNav() {
   const location = useLocation();
@@ -63,7 +64,7 @@ export default function BottomNav() {
     >
       <div
         ref={navRef}
-        className="pointer-events-auto relative flex items-center gap-1 rounded-[28px] border border-white/60 bg-white/70 px-2 py-2 shadow-[0_8px_30px_rgba(43,127,212,0.18),0_2px_8px_rgba(16,24,40,0.06)] backdrop-blur-xl"
+        className="pointer-events-auto relative flex items-center gap-1 rounded-[28px] border border-white/60 bg-white/70 p-1.5 shadow-[0_8px_30px_rgba(43,127,212,0.18),0_2px_8px_rgba(16,24,40,0.06)] backdrop-blur-xl"
       >
         <NavLink
           to="/"
@@ -71,48 +72,50 @@ export default function BottomNav() {
           aria-current={emInicio ? "page" : undefined}
           className={classeItem(emInicio)}
         >
-          <Home size={20} strokeWidth={1.75} aria-hidden="true" />
-          Início
+          <Home size={22} strokeWidth={1.75} className={classeIcone} aria-hidden="true" />
+          <span className="text-[11px] font-semibold leading-none">Início</span>
         </NavLink>
 
-        <button
-          type="button"
-          onClick={() => setPainelAberto((v) => !v)}
-          aria-expanded={painelAberto}
-          aria-haspopup="menu"
-          className={classeItem(emArranjo || painelAberto)}
-        >
-          <Mic size={20} strokeWidth={1.75} aria-hidden="true" />
-          Oradores
-        </button>
-
-        {/* Mini painel flutuante acima da barra */}
-        {painelAberto && (
-          <div
-            role="menu"
-            aria-label="Arranjo de Oradores"
-            className="absolute bottom-[calc(100%+12px)] left-1/2 w-max min-w-[200px] -translate-x-1/2 animate-scale-in rounded-2xl border border-white/60 bg-white/85 p-1.5 shadow-[0_12px_40px_rgba(43,127,212,0.20),0_2px_8px_rgba(16,24,40,0.08)] backdrop-blur-xl"
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => setPainelAberto((v) => !v)}
+            aria-expanded={painelAberto}
+            aria-haspopup="menu"
+            className={classeItem(emArranjo || painelAberto)}
           >
-            {SUBITENS.map(({ label, to, Icon }) => (
-              <NavLink
-                key={to}
-                to={to}
-                role="menuitem"
-                onClick={() => setPainelAberto(false)}
-                className={({ isActive }) =>
-                  `flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-sm font-semibold transition-colors duration-(--dur-fast) ${
-                    isActive
-                      ? "bg-brand-tint text-[#2b7bd6]"
-                      : "text-ink-body hover:bg-page"
-                  }`
-                }
-              >
-                <Icon size={17} strokeWidth={1.75} aria-hidden="true" />
-                {label}
-              </NavLink>
-            ))}
-          </div>
-        )}
+            <Mic size={22} strokeWidth={1.75} className={classeIcone} aria-hidden="true" />
+            <span className="text-[11px] font-semibold leading-none">Oradores</span>
+          </button>
+
+          {/* Mini painel flutuante acima do item */}
+          {painelAberto && (
+            <div
+              role="menu"
+              aria-label="Arranjo de Oradores"
+              className="absolute bottom-[calc(100%+10px)] right-0 w-56 max-w-[calc(100vw-2rem)] origin-bottom-right animate-scale-in rounded-2xl border border-white/60 bg-white/90 p-1.5 shadow-[0_12px_40px_rgba(43,127,212,0.20),0_2px_8px_rgba(16,24,40,0.08)] backdrop-blur-xl"
+            >
+              {SUBITENS.map(({ label, to, Icon }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  role="menuitem"
+                  onClick={() => setPainelAberto(false)}
+                  className={({ isActive }) =>
+                    `flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-sm font-semibold transition-colors duration-(--dur-fast) ${
+                      isActive
+                        ? "bg-brand-tint text-[#2b7bd6]"
+                        : "text-ink-body hover:bg-page"
+                    }`
+                  }
+                >
+                  <Icon size={17} strokeWidth={1.75} aria-hidden="true" />
+                  {label}
+                </NavLink>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </nav>
   );
