@@ -124,7 +124,7 @@ export default function TemasDiscursosPage() {
             type="button"
             onClick={aoVoltar}
             aria-label="Voltar"
-            className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[14px] text-ink transition-all duration-200 ease-out hover:bg-brand-tint hover:text-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
+            className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[14px] text-ink transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-brand-tint hover:text-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
           >
             <ArrowLeft size={20} strokeWidth={2} />
           </button>
@@ -144,7 +144,7 @@ export default function TemasDiscursosPage() {
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Buscar por número ou tema..."
             aria-label="Buscar temas"
-            className="h-12 w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-4 text-base text-ink shadow-sm placeholder:text-slate-400 transition-all duration-200 ease-out focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
+            className="h-12 w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-4 text-base text-ink shadow-sm placeholder:text-slate-400 transition-[border-color,box-shadow] duration-200 ease-(--ease-out) focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
           />
         </div>
 
@@ -152,7 +152,7 @@ export default function TemasDiscursosPage() {
         <button
           type="button"
           onClick={() => setModal({ modo: "criar" })}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand text-[15px] font-bold text-white shadow-sm transition-all duration-200 ease-out hover:-translate-y-px hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 focus-visible:ring-offset-2 active:scale-[0.98]"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand text-[15px] font-bold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-(--dur-fast) ease-(--ease-out) hover:-translate-y-px hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 focus-visible:ring-offset-2 active:scale-[0.97]"
         >
           <Plus size={18} />
           Novo tema
@@ -165,7 +165,7 @@ export default function TemasDiscursosPage() {
             <button
               type="button"
               onClick={tentarNovamente}
-              className="mt-4 inline-flex h-10 items-center gap-2 rounded-full border border-red-200 bg-white px-4 text-sm font-semibold text-red-700 transition-all duration-200 ease-out hover:bg-red-50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-danger/35 active:scale-[0.98]"
+              className="mt-4 inline-flex h-10 items-center gap-2 rounded-full border border-red-200 bg-white px-4 text-sm font-semibold text-red-700 transition-[background-color,border-color,color] duration-(--dur-fast) ease-(--ease-out) hover:bg-red-50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-danger/35 active:scale-[0.97]"
             >
               <RefreshCw size={15} />
               Tentar novamente
@@ -231,7 +231,7 @@ export default function TemasDiscursosPage() {
                 <TemaCard
                   key={tema.numero}
                   tema={tema}
-                  atrasoMs={Math.min(idx, 10) * 40}
+                  atrasoMs={Math.min(idx, 10) * 50}
                   desabilitado={acaoPendente === tema.numero}
                   destaque={termoDestaque}
                   flash={flashNumero === tema.numero}

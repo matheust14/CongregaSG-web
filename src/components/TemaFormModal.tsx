@@ -167,7 +167,7 @@ export default function TemaFormModal({
   };
 
   const inputClasse = (invalid: boolean) =>
-    `h-12 w-full rounded-[14px] border px-4 text-base text-slate-900 placeholder:text-slate-400 transition-all duration-300 ease-smooth focus:outline-none sm:text-sm ${
+    `h-12 w-full rounded-[14px] border px-4 text-base text-slate-900 placeholder:text-slate-400 transition-[border-color,background-color,box-shadow] duration-200 ease-(--ease-out) focus:outline-none sm:text-sm ${
       invalid
         ? "border-red-300 bg-slate-50 focus:border-red-400 focus:ring-4 focus:ring-red-100"
         : "border-slate-200 bg-slate-50 hover:border-slate-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
@@ -176,7 +176,7 @@ export default function TemaFormModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className={`absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity duration-200 ${
+        className={`absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity duration-(--dur-base) ease-(--ease-out) ${
           saindo ? "opacity-0" : "opacity-100"
         }`}
         onClick={tentativaFechar}
@@ -186,7 +186,7 @@ export default function TemaFormModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="tema-modal-title"
-        className={`relative w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl transition-all duration-200 ease-out sm:p-8 ${
+        className={`relative w-full max-w-md will-change-transform rounded-3xl bg-white p-6 shadow-2xl transition-[transform,opacity] duration-(--dur-fast) ease-(--ease-out) sm:p-8 ${
           saindo ? "scale-95 opacity-0" : "animate-scale-in"
         }`}
       >
@@ -209,7 +209,7 @@ export default function TemaFormModal({
             onClick={tentativaFechar}
             disabled={salvando}
             aria-label="Fechar"
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition-all duration-300 ease-smooth hover:bg-slate-100 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 active:scale-95 disabled:opacity-50"
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-slate-100 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 active:scale-95 disabled:opacity-50"
           >
             <X className="h-5 w-5" />
           </button>
@@ -312,14 +312,14 @@ export default function TemaFormModal({
               type="button"
               onClick={tentativaFechar}
               disabled={salvando}
-              className="rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 transition-all duration-300 ease-smooth hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 active:scale-[0.98] disabled:opacity-60"
+              className="rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 active:scale-[0.97] disabled:opacity-60"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={salvando}
-              className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-600/25 transition-all duration-300 ease-smooth hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-600/25 transition-[filter,transform] duration-(--dur-fast) ease-(--ease-out) hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {salvando && <Loader2 className="h-4 w-4 animate-spin" />}
               {salvando ? "Salvando..." : modo === "criar" ? "Criar tema" : "Salvar"}

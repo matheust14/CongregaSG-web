@@ -20,6 +20,7 @@ interface ToastItem {
   kind: ToastKind;
   message: string;
   action?: ToastAction;
+  saindo?: boolean;
 }
 
 interface ToastContextValue {
@@ -48,7 +49,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const nextId = useRef(0);
 
   const fechar = useCallback((id: number) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
+    // Fase 1: marca como saindo (fade); fase 2: remove do DOM
+    setToasts((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, saindo: true } : t)),
+    );
+    window.setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 160);
   }, []);
 
   const toast = useCallback(
@@ -71,7 +78,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`animate-fade-in pointer-events-auto flex w-full max-w-sm items-center gap-2 rounded-2xl border px-4 py-3 text-sm font-medium shadow-lg backdrop-blur ${KIND_STYLES[t.kind]}`}
+            className={`pointer-events-auto flex w-full max-w-sm items-center gap-2 rounded-2xl border px-4 py-3 text-sm font-medium shadow-lg backdrop-blur ${KIND_STYLES[t.kind]} ${
+              t.saindo
+                ? "opacity-0 transition-[opacity,transform] duration-150 ease-in"
+                : "animate-toast-in"
+            }`}
           >
             <p className="flex-1">{t.message}</p>
             {t.action && (

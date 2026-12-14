@@ -43,7 +43,7 @@ export default function TemaCard({
     <li
       data-numero={tema.numero}
       style={atrasoMs > 0 ? { animationDelay: `${atrasoMs}ms` } : undefined}
-      className={`flex animate-fade-up items-center gap-3 rounded-2xl border bg-white p-3.5 shadow-sm transition-all duration-500 ${
+      className={`flex animate-fade-up items-center gap-3 rounded-2xl border bg-white p-3.5 shadow-sm transition-[border-color,background-color,box-shadow,opacity] duration-(--dur-base) ease-(--ease-out) ${
         tema.bloqueado ? "border-slate-200 opacity-60" : "border-slate-200"
       } ${flash ? "border-brand/50 bg-brand-tint/70 ring-2 ring-brand/30" : ""}`}
     >
@@ -75,14 +75,14 @@ export default function TemaCard({
         }
         onClick={onToggleBloqueio}
         disabled={desabilitado}
-        className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 disabled:opacity-50 ${
+        className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-(--dur-fast) ease-(--ease-out) focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 disabled:opacity-50 ${
           tema.bloqueado ? "bg-slate-300" : "bg-emerald-500"
         }`}
       >
         <span
           aria-hidden="true"
-          className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all duration-200 ${
-            tema.bloqueado ? "left-0.5" : "left-[22px]"
+          className={`absolute left-0.5 top-0.5 h-6 w-6 rounded-full bg-white shadow transition-transform duration-(--dur-fast) ease-(--ease-spring) ${
+            tema.bloqueado ? "translate-x-0" : "translate-x-5"
           }`}
         />
       </button>
@@ -93,7 +93,7 @@ export default function TemaCard({
           onClick={onEditar}
           disabled={desabilitado}
           aria-label={`Editar tema ${tema.numero}`}
-          className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-slate-100 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-active/40 active:scale-95 disabled:opacity-50"
+          className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition-[color,background-color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-slate-100 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-active/40 active:scale-[0.96] disabled:opacity-50"
         >
           <Pencil size={17} />
         </button>
@@ -102,7 +102,7 @@ export default function TemaCard({
           onClick={onExcluir}
           disabled={desabilitado}
           aria-label={`Excluir tema ${tema.numero}`}
-          className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-red-50 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/40 active:scale-95 disabled:opacity-50"
+          className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition-[color,background-color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-red-50 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/40 active:scale-[0.96] disabled:opacity-50"
         >
           <Trash2 size={17} />
         </button>

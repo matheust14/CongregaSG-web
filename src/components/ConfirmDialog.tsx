@@ -53,7 +53,7 @@ export default function ConfirmDialog({
       <div
         aria-hidden="true"
         onClick={() => fechar(onCancelar)}
-        className={`absolute inset-0 bg-slate-900/50 transition-opacity duration-200 ${
+        className={`absolute inset-0 bg-slate-900/50 transition-opacity duration-(--dur-base) ease-(--ease-out) ${
           saindo ? "opacity-0" : "opacity-100"
         }`}
       />
@@ -61,7 +61,7 @@ export default function ConfirmDialog({
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="confirm-titulo"
-        className={`relative w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl transition-all duration-200 ease-out ${
+        className={`relative w-full max-w-sm will-change-transform rounded-3xl bg-white p-6 shadow-2xl transition-[transform,opacity] duration-(--dur-fast) ease-(--ease-out) ${
           saindo ? "scale-95 opacity-0" : "animate-scale-in"
         }`}
       >
@@ -82,7 +82,7 @@ export default function ConfirmDialog({
             type="button"
             onClick={() => fechar(onConfirmar)}
             disabled={processando}
-            className="flex items-center gap-2 rounded-full bg-danger px-5 py-2.5 text-sm font-bold text-white transition-all hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/50 active:scale-[0.98] disabled:opacity-60"
+            className="flex items-center gap-2 rounded-full bg-danger px-5 py-2.5 text-sm font-bold text-white transition-[background-color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/50 active:scale-[0.97] disabled:opacity-60"
           >
             {processando && <Loader2 size={15} className="animate-spin" />}
             {textoConfirmar}

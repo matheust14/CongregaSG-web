@@ -167,7 +167,7 @@ export default function SideDrawer({
   const emRotaArranjo = location.pathname.startsWith("/arranjo-oradores");
 
   const classesItem =
-    "relative flex min-h-14 w-full items-center gap-3.5 rounded-[14px] px-4 text-left text-[15px] font-semibold transition-all duration-150 ease-out";
+    "relative flex min-h-14 w-full items-center gap-3.5 rounded-[14px] px-4 text-left text-[15px] font-semibold transition-colors duration-(--dur-fast) ease-(--ease-out)";
 
   return (
     <>
@@ -175,7 +175,7 @@ export default function SideDrawer({
       <div
         aria-hidden="true"
         onClick={onFechar}
-        className={`fixed inset-0 z-40 bg-slate-950/45 backdrop-blur-[2px] transition-opacity duration-[250ms] ease-out ${
+        className={`fixed inset-0 z-40 bg-slate-950/45 backdrop-blur-[2px] transition-opacity duration-(--dur-slow) ease-(--ease-out) ${
           aberto ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
@@ -189,7 +189,7 @@ export default function SideDrawer({
         aria-hidden={!aberto}
         onTouchStart={aoTocarInicio}
         onTouchEnd={aoTocarFim}
-        className={`fixed inset-y-0 left-0 z-50 flex w-[340px] max-w-[85vw] flex-col rounded-r-3xl bg-white transition-[transform,box-shadow] duration-300 ease-smooth ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-[340px] max-w-[85vw] flex-col rounded-r-3xl bg-white will-change-transform transition-[transform,box-shadow] duration-(--dur-slow) ease-(--ease-out) ${
           aberto
             ? "translate-x-0 shadow-[8px_0_30px_rgba(16,24,40,0.08)]"
             : "-translate-x-full shadow-none"
@@ -207,7 +207,7 @@ export default function SideDrawer({
               type="button"
               onClick={() => inputFotoRef.current?.click()}
               aria-label="Alterar foto de perfil"
-              className="block h-full w-full overflow-hidden rounded-full bg-[linear-gradient(135deg,#3B9BE8,#1E6FC0)] transition-transform duration-200 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+              className="block h-full w-full overflow-hidden rounded-full bg-[linear-gradient(135deg,#3B9BE8,#1E6FC0)] transition-transform duration-(--dur-fast) focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
             >
               {fotoUrl ? (
                 <img
@@ -225,7 +225,7 @@ export default function SideDrawer({
               type="button"
               onClick={() => inputFotoRef.current?.click()}
               aria-label="Alterar foto de perfil"
-              className="absolute -bottom-0.5 -right-0.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-white text-brand shadow-sm transition-transform duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+              className="absolute -bottom-0.5 -right-0.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-white text-brand shadow-sm transition-transform duration-(--dur-fast) hover:scale-110 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
             >
               <Camera size={12} strokeWidth={2} />
             </button>
@@ -251,7 +251,7 @@ export default function SideDrawer({
             type="button"
             onClick={onFechar}
             aria-label="Fechar menu"
-            className="absolute right-3 top-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#6B7280] transition-colors duration-200 hover:bg-[#F3F4F6] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
+            className="absolute right-3 top-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#6B7280] transition-colors duration-(--dur-fast) hover:bg-[#F3F4F6] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
           >
             <X size={18} strokeWidth={2} />
           </button>
@@ -264,7 +264,7 @@ export default function SideDrawer({
         >
           {ITENS.map((item, idx) => {
             const atraso = { animationDelay: `${Math.min(idx, 8) * 40}ms` };
-            const anim = aberto ? "animate-fade-up" : "";
+            const anim = aberto ? "animate-slide-left" : "";
             if (item.children) {
               const abertoAcordeao = expandido === item.label;
               return (
@@ -282,12 +282,12 @@ export default function SideDrawer({
                         : "text-ink-body hover:bg-page active:bg-line/60"
                     }`}
                   >
-                    {emRotaArranjo && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute left-0 top-1/2 h-7 w-[3px] -translate-y-1/2 rounded-full bg-brand"
-                      />
-                    )}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-0 top-1/2 h-7 w-[3px] -translate-y-1/2 rounded-full bg-brand transition-[opacity,scale] duration-[280ms] ease-(--ease-out) ${
+                        emRotaArranjo ? "scale-y-100 opacity-100" : "scale-y-50 opacity-0"
+                      }`}
+                    />
                     <item.Icon
                       size={22}
                       strokeWidth={1.75}
@@ -297,7 +297,7 @@ export default function SideDrawer({
                     <ChevronDown
                       size={18}
                       strokeWidth={2}
-                      className={`text-ink-faint transition-transform duration-300 ease-smooth ${
+                      className={`text-ink-faint transition-transform duration-(--dur-base) ease-(--ease-in-out) ${
                         abertoAcordeao ? "rotate-180" : ""
                       }`}
                     />
@@ -305,7 +305,7 @@ export default function SideDrawer({
 
                   {/* Acordeão com animação de altura */}
                   <div
-                    className={`grid transition-all duration-300 ease-smooth ${
+                    className={`grid transition-[grid-template-rows,opacity] duration-(--dur-base) ease-(--ease-in-out) ${
                       abertoAcordeao
                         ? "grid-rows-[1fr] opacity-100"
                         : "grid-rows-[0fr] opacity-0"
@@ -319,7 +319,7 @@ export default function SideDrawer({
                             to={filho.to}
                             onClick={onFechar}
                             className={({ isActive }) =>
-                              `relative flex min-h-11 items-center rounded-lg px-3 text-sm transition-colors duration-200 ${
+                              `relative flex min-h-11 items-center rounded-lg px-3 text-sm transition-colors duration-(--dur-fast) ${
                                 isActive
                                   ? "bg-brand-tint font-semibold text-brand-hover"
                                   : "font-medium text-ink-body hover:bg-page"
@@ -353,12 +353,12 @@ export default function SideDrawer({
               >
                 {({ isActive }) => (
                   <>
-                    {isActive && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute left-0 top-1/2 h-7 w-[3px] -translate-y-1/2 rounded-full bg-brand"
-                      />
-                    )}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-0 top-1/2 h-7 w-[3px] -translate-y-1/2 rounded-full bg-brand transition-[opacity,scale] duration-[280ms] ease-(--ease-out) ${
+                        isActive ? "scale-y-100 opacity-100" : "scale-y-50 opacity-0"
+                      }`}
+                    />
                     <item.Icon
                       size={22}
                       strokeWidth={1.75}
@@ -384,7 +384,7 @@ export default function SideDrawer({
           <button
             type="button"
             onClick={() => setConfirmarSair(true)}
-            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[14px] border border-danger-line bg-danger-soft px-4 text-[15px] font-semibold text-danger transition-all duration-200 ease-out hover:bg-danger-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-danger/35 active:scale-[0.98]"
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[14px] border border-danger-line bg-danger-soft px-4 text-[15px] font-semibold text-danger transition-[background-color,border-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-danger-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-danger/35 active:scale-[0.97]"
           >
             <LogOut size={18} />
             Sair

@@ -45,7 +45,7 @@ export default function DiagnosticoPage() {
               type="button"
               onClick={() => navigate("/")}
               aria-label="Voltar"
-              className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[14px] text-ink transition-all duration-200 ease-out hover:bg-brand-tint hover:text-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
+              className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[14px] text-ink transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-brand-tint hover:text-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
             >
               <ArrowLeft size={20} strokeWidth={2} />
             </button>
@@ -73,7 +73,7 @@ export default function DiagnosticoPage() {
             type="button"
             onClick={() => navigate("/")}
             aria-label="Voltar"
-            className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[14px] text-ink transition-all duration-200 ease-out hover:bg-brand-tint hover:text-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
+            className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[14px] text-ink transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-brand-tint hover:text-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
           >
             <ArrowLeft size={20} strokeWidth={2} />
           </button>
@@ -88,7 +88,7 @@ export default function DiagnosticoPage() {
           type="button"
           onClick={() => void executar()}
           disabled={executando}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand text-[15px] font-bold text-white shadow-sm transition-all duration-200 ease-out hover:-translate-y-px hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 focus-visible:ring-offset-2 active:scale-[0.98] disabled:opacity-60"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand text-[15px] font-bold text-white shadow-sm transition-[background-color,transform] duration-(--dur-fast) ease-(--ease-out) hover:-translate-y-px hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 focus-visible:ring-offset-2 active:scale-[0.97] disabled:opacity-60"
         >
           {executando ? (
             <Loader2 size={17} className="animate-spin" />
@@ -111,7 +111,7 @@ export default function DiagnosticoPage() {
               <li
                 key={r.etapa}
                 className="animate-fade-up flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
-                style={{ animationDelay: `${i * 60}ms` }}
+                style={{ animationDelay: `${i * 50}ms` }}
               >
                 {r.ok ? (
                   <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-emerald-500" />
