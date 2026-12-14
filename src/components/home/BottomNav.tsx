@@ -17,7 +17,7 @@ const SUBITENS: SubItem[] = [
 ];
 
 const classeItem = (ativo: boolean) =>
-  `flex h-14 w-[76px] flex-col items-center justify-center gap-1 rounded-2xl transition-[transform,background-color,color,box-shadow] duration-(--dur-base) ease-(--ease-out) active:scale-[0.97] ${
+  `flex h-14 w-[76px] flex-col items-center justify-center gap-1 rounded-2xl transition-[transform,translate,background-color,color,box-shadow] duration-(--dur-base) ease-(--ease-out) active:scale-[0.97] ${
     ativo
       ? "-translate-y-1 bg-brand-tint text-[#2b7bd6] shadow-sm"
       : "text-ink-faint hover:bg-page hover:text-ink-soft"
@@ -49,8 +49,11 @@ export default function BottomNav() {
     ultimoY.current = window.scrollY;
     const aoRolar = () => {
       const y = window.scrollY;
+      const delta = y - ultimoY.current;
+      // Threshold de 6px evita que micro-movimentos fiquem alternando a barra
       if (y <= 24) setVisivel(true);
-      else setVisivel(y < ultimoY.current);
+      else if (delta > 6) setVisivel(false);
+      else if (delta < -6) setVisivel(true);
       ultimoY.current = y;
     };
     window.addEventListener("scroll", aoRolar, { passive: true });
@@ -92,7 +95,7 @@ export default function BottomNav() {
       />
       <nav
         aria-label="Navegação principal"
-        className={`pointer-events-none fixed inset-x-0 bottom-[calc(16px+env(safe-area-inset-bottom))] z-40 flex justify-center px-4 transition-[transform,opacity] duration-(--dur-base) ease-(--ease-out) ${
+        className={`pointer-events-none fixed inset-x-0 bottom-[calc(16px+env(safe-area-inset-bottom))] z-40 flex justify-center px-4 transition-[transform,translate,opacity] duration-(--dur-slow) ease-(--ease-out) ${
           visivel
             ? "translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-24 opacity-0"
