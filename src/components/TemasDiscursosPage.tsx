@@ -44,7 +44,7 @@ export default function TemasDiscursosPage() {
     toggleBloqueio,
   } = useTemas();
 
-  const [aba, setAba] = useState<"cadastrar" | "temas">("temas");
+  const [aba, setAba] = useState<"cadastrar" | "temas">("cadastrar");
   const [editando, setEditando] = useState<Tema | null>(null);
   const [excluindo, setExcluindo] = useState<Tema | null>(null);
   const [acaoPendente, setAcaoPendente] = useState<number | null>(null);
