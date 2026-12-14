@@ -116,9 +116,9 @@ export default function TemasDiscursosPage() {
   const termoDestaque = termoBusca.trim();
 
   return (
-    <div className="animate-fade-up min-h-dvh bg-page">
+    <div className="animate-fade-up min-h-dvh bg-page md:min-h-full">
       {/* Header */}
-      <header className="fixed inset-x-0 top-0 z-30 border-b border-line bg-white/80 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-30 border-b border-line bg-white/80 backdrop-blur-md md:hidden">
         <div className="relative mx-auto flex h-16 max-w-md items-center justify-center px-4">
           <button
             type="button"
@@ -134,7 +134,7 @@ export default function TemasDiscursosPage() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-md flex-col gap-4 px-4 pb-10 pt-24">
+      <main className="mx-auto flex w-full max-w-md flex-col gap-4 px-4 pb-10 pt-24 md:max-w-3xl md:px-8 md:pt-10">
         {/* Busca */}
         <div className="relative">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
