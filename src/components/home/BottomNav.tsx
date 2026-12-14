@@ -45,14 +45,18 @@ export default function BottomNav() {
         ? "inicio"
         : null;
 
-  // Esconde ao rolar para baixo e reexibe ao rolar para cima
+  // Esconde ao rolar para baixo e reexibe ao rolar para cima.
+  // Só em páginas com rolagem suficiente (a Início quase não rola).
   useEffect(() => {
     ultimoY.current = window.scrollY;
     const aoRolar = () => {
+      const doc = document.documentElement;
+      const scrollavel =
+        doc.scrollHeight > window.innerHeight + 160;
       const y = window.scrollY;
       const delta = y - ultimoY.current;
       // Threshold de 6px evita que micro-movimentos fiquem alternando a barra
-      if (y <= 24) setVisivel(true);
+      if (!scrollavel || y <= 24) setVisivel(true);
       else if (delta > 6) setVisivel(false);
       else if (delta < -6) setVisivel(true);
       ultimoY.current = y;
@@ -60,6 +64,12 @@ export default function BottomNav() {
     window.addEventListener("scroll", aoRolar, { passive: true });
     return () => window.removeEventListener("scroll", aoRolar);
   }, []);
+
+  // Ao trocar de página, volta ao topo lógico da barra
+  useEffect(() => {
+    ultimoY.current = window.scrollY;
+    setVisivel(true);
+  }, [location.pathname]);
 
   // Fecha o mini painel ao navegar
   useEffect(() => {
