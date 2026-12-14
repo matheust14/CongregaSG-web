@@ -1,0 +1,1759 @@
+{
+  "temas_discursos": {
+    "1": {
+      "numero": 1,
+      "tema": "Você conhece bem a Deus?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:48.129Z"
+      }
+    },
+    "2": {
+      "numero": 2,
+      "tema": "Você vai sobreviver aos últimos dias?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:48.224Z"
+      }
+    },
+    "3": {
+      "numero": 3,
+      "tema": "Você está avançando com a organização unida de Jeová?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-08-08T01:26:09.302Z"
+      }
+    },
+    "4": {
+      "numero": 4,
+      "tema": "Que provas temos de que Deus existe?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:48.457Z"
+      }
+    },
+    "5": {
+      "numero": 5,
+      "tema": "Você pode ter uma família feliz!",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:48.563Z"
+      }
+    },
+    "6": {
+      "numero": 6,
+      "tema": "O dilúvio dos dias de Noé e você",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:48.642Z"
+      }
+    },
+    "7": {
+      "numero": 7,
+      "tema": "Imite a misericórdia de Jeová",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:48.737Z"
+      }
+    },
+    "8": {
+      "numero": 8,
+      "tema": "Viva para fazer a vontade de Deus",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:48.869Z"
+      }
+    },
+    "9": {
+      "numero": 9,
+      "tema": "Escute e faça o que a Bíblia diz",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:48.960Z"
+      }
+    },
+    "10": {
+      "numero": 10,
+      "tema": "Seja honesto em tudo",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:49.066Z"
+      }
+    },
+    "11": {
+      "numero": 11,
+      "tema": "Imite a Jesus e não faça parte do mundo",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:49.137Z"
+      }
+    },
+    "12": {
+      "numero": 12,
+      "tema": "Deus quer que você respeite quem tem autoridade",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:49.217Z"
+      }
+    },
+    "13": {
+      "numero": 13,
+      "tema": "Qual o ponto de vista de Deus sobre o sexo e o casamento?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:49.298Z"
+      }
+    },
+    "14": {
+      "numero": 14,
+      "tema": "Um povo puro e limpo honra a Jeová",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:49.381Z"
+      }
+    },
+    "15": {
+      "numero": 15,
+      "tema": "‘Faça o bem a todos’",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:49.464Z"
+      }
+    },
+    "16": {
+      "numero": 16,
+      "tema": "Seja cada vez mais amigo de Jeová",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:49.541Z"
+      }
+    },
+    "17": {
+      "numero": 17,
+      "tema": "Glorifique a Deus com tudo o que você tem",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:49.631Z"
+      }
+    },
+    "18": {
+      "numero": 18,
+      "tema": "Faça de Jeová a sua fortaleza",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:49.714Z"
+      }
+    },
+    "19": {
+      "numero": 19,
+      "tema": "Como você pode saber seu futuro?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:49.799Z"
+      }
+    },
+    "20": {
+      "numero": 20,
+      "tema": "Chegou o tempo de Deus governar o mundo?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:49.898Z"
+      }
+    },
+    "21": {
+      "numero": 21,
+      "tema": "Dê valor ao seu lugar no Reino de Deus",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:49.975Z"
+      }
+    },
+    "22": {
+      "numero": 22,
+      "tema": "Você está usando bem o que Jeová lhe dá?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:50.070Z"
+      }
+    },
+    "23": {
+      "numero": 23,
+      "tema": "A vida tem objetivo",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:50.147Z"
+      }
+    },
+    "24": {
+      "numero": 24,
+      "tema": "Você encontrou “uma pérola de grande valor”?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:50.282Z"
+      }
+    },
+    "25": {
+      "numero": 25,
+      "tema": "Lute contra o espírito do mundo",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:50.354Z"
+      }
+    },
+    "26": {
+      "numero": 26,
+      "tema": "Você é importante para Deus?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:50.446Z"
+      }
+    },
+    "27": {
+      "numero": 27,
+      "tema": "Como construir um casamento feliz",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:50.524Z"
+      }
+    },
+    "28": {
+      "numero": 28,
+      "tema": "Mostre respeito e amor no seu casamento",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:50.597Z"
+      }
+    },
+    "29": {
+      "numero": 29,
+      "tema": "As responsabilidades e recompensas de ter filhos",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:50.692Z"
+      }
+    },
+    "30": {
+      "numero": 30,
+      "tema": "Como melhorar a comunicação na família",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:50.778Z"
+      }
+    },
+    "31": {
+      "numero": 31,
+      "tema": "Você tem consciência da sua necessidade espiritual?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:50.859Z"
+      }
+    },
+    "32": {
+      "numero": 32,
+      "tema": "Como lidar com as ansiedades da vida",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:50.957Z"
+      }
+    },
+    "33": {
+      "numero": 33,
+      "tema": "Quando vai existir verdadeira justiça?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:51.072Z"
+      }
+    },
+    "34": {
+      "numero": 34,
+      "tema": "Você vai ser marcado para sobreviver?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:51.140Z"
+      }
+    },
+    "35": {
+      "numero": 35,
+      "tema": "É possível viver para sempre? O que você precisa fazer?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:51.207Z"
+      }
+    },
+    "36": {
+      "numero": 36,
+      "tema": "Será que a vida é só isso?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:51.285Z"
+      }
+    },
+    "37": {
+      "numero": 37,
+      "tema": "Obedecer a Deus é mesmo a melhor coisa a fazer?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:51.360Z"
+      }
+    },
+    "38": {
+      "numero": 38,
+      "tema": "Como você pode sobreviver ao fim do mundo?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:51.433Z"
+      }
+    },
+    "39": {
+      "numero": 39,
+      "tema": "Jesus Cristo vence o mundo — Como e quando?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:51.509Z"
+      }
+    },
+    "40": {
+      "numero": 40,
+      "tema": "O que vai acontecer em breve?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:51.581Z"
+      }
+    },
+    "41": {
+      "numero": 41,
+      "tema": "Fiquem parados e vejam como Jeová os salvará",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:51.659Z"
+      }
+    },
+    "42": {
+      "numero": 42,
+      "tema": "O amor pode vencer o ódio?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:51.748Z"
+      }
+    },
+    "43": {
+      "numero": 43,
+      "tema": "Tudo o que Deus nos pede é para o nosso bem",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:51.829Z"
+      }
+    },
+    "44": {
+      "numero": 44,
+      "tema": "Como os ensinos de Jesus podem ajudar você?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:51.904Z"
+      }
+    },
+    "45": {
+      "numero": 45,
+      "tema": "Continue andando no caminho que leva à vida",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:51.976Z"
+      }
+    },
+    "46": {
+      "numero": 46,
+      "tema": "Fortaleça sua confiança em Jeová",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:52.059Z"
+      }
+    },
+    "47": {
+      "numero": 47,
+      "tema": "‘Tenha fé nas boas novas’",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:52.133Z"
+      }
+    },
+    "48": {
+      "numero": 48,
+      "tema": "Seja leal a Deus mesmo quando for testado",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:52.216Z"
+      }
+    },
+    "49": {
+      "numero": 49,
+      "tema": "Será que um dia a Terra vai ser limpa?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:52.295Z"
+      }
+    },
+    "50": {
+      "numero": 50,
+      "tema": "Como sempre tomar as melhores decisões",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:52.386Z"
+      }
+    },
+    "51": {
+      "numero": 51,
+      "tema": "Será que a verdade da Bíblia está mudando a sua vida?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:52.475Z"
+      }
+    },
+    "52": {
+      "numero": 52,
+      "tema": "Quem é o seu Deus?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:52.562Z"
+      }
+    },
+    "53": {
+      "numero": 53,
+      "tema": "Você pensa como Deus?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:52.637Z"
+      }
+    },
+    "54": {
+      "numero": 54,
+      "tema": "Fortaleça sua fé em Deus e em suas promessas",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:52.713Z"
+      }
+    },
+    "55": {
+      "numero": 55,
+      "tema": "Você está fazendo um bom nome perante Deus?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:52.786Z"
+      }
+    },
+    "56": {
+      "numero": 56,
+      "tema": "Existe um líder em quem você pode confiar?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:52.861Z"
+      }
+    },
+    "57": {
+      "numero": 57,
+      "tema": "Como suportar perseguição",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:52.938Z"
+      }
+    },
+    "58": {
+      "numero": 58,
+      "tema": "Quem são os verdadeiros seguidores de Cristo?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:53.016Z"
+      }
+    },
+    "59": {
+      "numero": 59,
+      "tema": "Ceifará o que semear",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:53.091Z"
+      }
+    },
+    "60": {
+      "numero": 60,
+      "tema": "Você tem um objetivo na vida?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:53.163Z"
+      }
+    },
+    "61": {
+      "numero": 61,
+      "tema": "Nas promessas de quem você confia?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:53.287Z"
+      }
+    },
+    "62": {
+      "numero": 62,
+      "tema": "Onde encontrar uma esperança real para o futuro?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:53.359Z"
+      }
+    },
+    "63": {
+      "numero": 63,
+      "tema": "É possível encontrar a verdade?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:53.452Z"
+      }
+    },
+    "64": {
+      "numero": 64,
+      "tema": "Você ama os prazeres ou a Deus?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:53.544Z"
+      }
+    },
+    "65": {
+      "numero": 65,
+      "tema": "Como podemos ser pacíficos num mundo cheio de ódio",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:53.624Z"
+      }
+    },
+    "66": {
+      "numero": 66,
+      "tema": "Você também vai participar na colheita?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:53.705Z"
+      }
+    },
+    "67": {
+      "numero": 67,
+      "tema": "Medite na Bíblia e nas criações de Jeová",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:53.792Z"
+      }
+    },
+    "68": {
+      "numero": 68,
+      "tema": "‘Continuem a perdoar uns aos outros liberalmente’",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:53.870Z"
+      }
+    },
+    "69": {
+      "numero": 69,
+      "tema": "Por que mostrar amor abnegado?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:53.945Z"
+      }
+    },
+    "70": {
+      "numero": 70,
+      "tema": "Por que Deus merece sua confiança?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:54.035Z"
+      }
+    },
+    "71": {
+      "numero": 71,
+      "tema": "‘Mantenha-se desperto’ — Por que e como?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:54.123Z"
+      }
+    },
+    "72": {
+      "numero": 72,
+      "tema": "O amor identifica os cristãos verdadeiros",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:54.209Z"
+      }
+    },
+    "73": {
+      "numero": 73,
+      "tema": "Você tem “um coração sábio”?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:54.285Z"
+      }
+    },
+    "74": {
+      "numero": 74,
+      "tema": "Os olhos de Jeová estão em todo lugar",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:54.362Z"
+      }
+    },
+    "75": {
+      "numero": 75,
+      "tema": "Mostre que você apoia o direito de Jeová governar",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:54.444Z"
+      }
+    },
+    "76": {
+      "numero": 76,
+      "tema": "Princípios bíblicos — Podem nos ajudar a lidar com os problemas atuais?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:54.527Z"
+      }
+    },
+    "77": {
+      "numero": 77,
+      "tema": "“Sempre mostrem hospitalidade”",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:54.606Z"
+      }
+    },
+    "78": {
+      "numero": 78,
+      "tema": "Sirva a Jeová com um coração alegre",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:54.757Z"
+      }
+    },
+    "79": {
+      "numero": 79,
+      "tema": "Você vai escolher ser amigo de Deus?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:54.830Z"
+      }
+    },
+    "80": {
+      "numero": 80,
+      "tema": "Você baseia sua esperança na ciência ou na Bíblia?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:54.921Z"
+      }
+    },
+    "81": {
+      "numero": 81,
+      "tema": "Quem está qualificado para fazer discípulos?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:55.001Z"
+      }
+    },
+    "82": {
+      "numero": 82,
+      "tema": "Jeová e Cristo fazem parte de uma trindade?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:55.082Z"
+      }
+    },
+    "83": {
+      "numero": 83,
+      "tema": "Será que os cristãos precisam obedecer aos Dez Mandamentos?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:55.168Z"
+      }
+    },
+    "84": {
+      "numero": 84,
+      "tema": "Escapará do destino deste mundo?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:55.243Z"
+      }
+    },
+    "85": {
+      "numero": 85,
+      "tema": "Boas notícias num mundo violento",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:55.321Z"
+      }
+    },
+    "86": {
+      "numero": 86,
+      "tema": "Como orar a Deus e ser ouvido por ele?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:55.403Z"
+      }
+    },
+    "87": {
+      "numero": 87,
+      "tema": "Qual é a sua relação com Deus?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:55.500Z"
+      }
+    },
+    "88": {
+      "numero": 88,
+      "tema": "Por que viver de acordo com os padrões da Bíblia?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:55.585Z"
+      }
+    },
+    "89": {
+      "numero": 89,
+      "tema": "Quem tem sede da verdade, venha!",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:55.665Z"
+      }
+    },
+    "90": {
+      "numero": 90,
+      "tema": "Faça o máximo para alcançar a verdadeira vida!",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:55.743Z"
+      }
+    },
+    "91": {
+      "numero": 91,
+      "tema": "A presença do Messias e seu domínio",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:55.817Z"
+      }
+    },
+    "92": {
+      "numero": 92,
+      "tema": "O papel da religião nos assuntos do mundo",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:55.890Z"
+      }
+    },
+    "93": {
+      "numero": 93,
+      "tema": "Desastres naturais — Quando vão acabar?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:55.972Z"
+      }
+    },
+    "94": {
+      "numero": 94,
+      "tema": "A religião verdadeira atende às necessidades da sociedade humana",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:56.049Z"
+      }
+    },
+    "95": {
+      "numero": 95,
+      "tema": "Não seja enganado pelo ocultismo!",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:56.134Z"
+      }
+    },
+    "96": {
+      "numero": 96,
+      "tema": "O que vai acontecer com as religiões?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:56.225Z"
+      }
+    },
+    "97": {
+      "numero": 97,
+      "tema": "Permaneçamos inculpes em meio a uma geração pervertida",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:56.305Z"
+      }
+    },
+    "98": {
+      "numero": 98,
+      "tema": "“A cena deste mundo está mudando”",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:56.378Z"
+      }
+    },
+    "99": {
+      "numero": 99,
+      "tema": "Por que podemos confiar no que a Bíblia diz?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:56.460Z"
+      }
+    },
+    "100": {
+      "numero": 100,
+      "tema": "Como fazer amizades fortes e verdadeiras",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:56.547Z"
+      }
+    },
+    "101": {
+      "numero": 101,
+      "tema": "Jeová é o “Grandioso Criador”",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:56.626Z"
+      }
+    },
+    "102": {
+      "numero": 102,
+      "tema": "Preste atenção à “palavra profética”",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:56.707Z"
+      }
+    },
+    "103": {
+      "numero": 103,
+      "tema": "Como você pode ter a verdadeira alegria?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:56.789Z"
+      }
+    },
+    "104": {
+      "numero": 104,
+      "tema": "Pais, vocês estão construindo com materiais à prova de fogo?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:56.867Z"
+      }
+    },
+    "105": {
+      "numero": 105,
+      "tema": "Somos consolados em todas as nossas tribulações",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:56.949Z"
+      }
+    },
+    "106": {
+      "numero": 106,
+      "tema": "Arruinar a terra provocará retribuição divina",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:57.033Z"
+      }
+    },
+    "107": {
+      "numero": 107,
+      "tema": "Você está treinando bem a sua consciência?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:57.119Z"
+      }
+    },
+    "108": {
+      "numero": 108,
+      "tema": "Você pode encarar o futuro com confiança!",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:57.199Z"
+      }
+    },
+    "109": {
+      "numero": 109,
+      "tema": "O Reino de Deus está próximo",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:57.283Z"
+      }
+    },
+    "110": {
+      "numero": 110,
+      "tema": "Deus vem primeiro na vida familiar bem-sucedida",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:57.360Z"
+      }
+    },
+    "111": {
+      "numero": 111,
+      "tema": "É possível que a humanidade seja completamente curada?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:57.449Z"
+      }
+    },
+    "112": {
+      "numero": 112,
+      "tema": "Como mostrar amor num mundo egoísta",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:57.529Z"
+      }
+    },
+    "113": {
+      "numero": 113,
+      "tema": "Jovens - Como vocês podem ter uma vida feliz?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:57.671Z"
+      }
+    },
+    "114": {
+      "numero": 114,
+      "tema": "Apreço pelas maravilhas da criação de Deus",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:57.741Z"
+      }
+    },
+    "115": {
+      "numero": 115,
+      "tema": "Não caia nas armadilhas de Satanás",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:57.838Z"
+      }
+    },
+    "116": {
+      "numero": 116,
+      "tema": "Escolha sabiamente com quem irá associar-se!",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:57.911Z"
+      }
+    },
+    "117": {
+      "numero": 117,
+      "tema": "Como vencer o mal com o bem",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:57.986Z"
+      }
+    },
+    "118": {
+      "numero": 118,
+      "tema": "Olhemos os jovens do ponto de vista de Jeová",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:58.066Z"
+      }
+    },
+    "119": {
+      "numero": 119,
+      "tema": "Por que é benéfico que os cristãos vivam separados do mundo",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:58.140Z"
+      }
+    },
+    "120": {
+      "numero": 120,
+      "tema": "Por que se submeter à regência de Deus agora",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:58.227Z"
+      }
+    },
+    "121": {
+      "numero": 121,
+      "tema": "Uma família mundial que será salva da destruição",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:58.315Z"
+      }
+    },
+    "122": {
+      "numero": 122,
+      "tema": "Paz global — de onde virá?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:58.399Z"
+      }
+    },
+    "123": {
+      "numero": 123,
+      "tema": "Por que os cristãos têm de ser diferentes",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:58.473Z"
+      }
+    },
+    "124": {
+      "numero": 124,
+      "tema": "Razões para crer que a Bíblia é de autoria divina",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:58.549Z"
+      }
+    },
+    "125": {
+      "numero": 125,
+      "tema": "Por que a humanidade precisa de resgate",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:58.625Z"
+      }
+    },
+    "126": {
+      "numero": 126,
+      "tema": "Quem se salvará?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:58.701Z"
+      }
+    },
+    "127": {
+      "numero": 127,
+      "tema": "O que acontece quando morremos?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:58.778Z"
+      }
+    },
+    "128": {
+      "numero": 128,
+      "tema": "É o inferno um lugar de tormento ardente?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:58.851Z"
+      }
+    },
+    "129": {
+      "numero": 129,
+      "tema": "O que a Bíblia diz sobre a Trindade?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:58.972Z"
+      }
+    },
+    "130": {
+      "numero": 130,
+      "tema": "A terra permanecerá para sempre",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:59.060Z"
+      }
+    },
+    "131": {
+      "numero": 131,
+      "tema": "Tome posição contra o Diabo!",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:59.148Z"
+      }
+    },
+    "132": {
+      "numero": 132,
+      "tema": "Ressurreição — A vitória sobre a morte!",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:59.232Z"
+      }
+    },
+    "133": {
+      "numero": 133,
+      "tema": "Tem importância o que cremos sobre a nossa origem?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:59.306Z"
+      }
+    },
+    "134": {
+      "numero": 134,
+      "tema": "Será que os cristãos precisam guardar o sábado?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:59.378Z"
+      }
+    },
+    "135": {
+      "numero": 135,
+      "tema": "A santidade da vida e do sangue",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:59.458Z"
+      }
+    },
+    "136": {
+      "numero": 136,
+      "tema": "Será que Deus aprova o uso de imagens na adoração?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:59.535Z"
+      }
+    },
+    "137": {
+      "numero": 137,
+      "tema": "Ocorreram realmente os milagres da Bíblia?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:59.610Z"
+      }
+    },
+    "138": {
+      "numero": 138,
+      "tema": "Viva com bom juízo num mundo depravado",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:59.699Z"
+      }
+    },
+    "139": {
+      "numero": 139,
+      "tema": "Sabedoria divina num mundo científico",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:59.779Z"
+      }
+    },
+    "140": {
+      "numero": 140,
+      "tema": "Quem é realmente Jesus Cristo?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:59.861Z"
+      }
+    },
+    "141": {
+      "numero": 141,
+      "tema": "Quando terão fim os gemidos da criação humana?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:22:59.937Z"
+      }
+    },
+    "142": {
+      "numero": 142,
+      "tema": "Por que refugiar-se em Jeová",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:00.013Z"
+      }
+    },
+    "143": {
+      "numero": 143,
+      "tema": "Confie no Deus de todo consolo",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:00.089Z"
+      }
+    },
+    "144": {
+      "numero": 144,
+      "tema": "Uma congregação leal sob a liderança de Cristo",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:00.163Z"
+      }
+    },
+    "145": {
+      "numero": 145,
+      "tema": "Quem é semelhante a Jeová, nosso Deus?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:00.238Z"
+      }
+    },
+    "146": {
+      "numero": 146,
+      "tema": "Use a educação para louvar a Jeová",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:00.318Z"
+      }
+    },
+    "147": {
+      "numero": 147,
+      "tema": "Confie que Jeová tem o poder para nos salvar",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:00.396Z"
+      }
+    },
+    "148": {
+      "numero": 148,
+      "tema": "Você tem o mesmo conceito de Deus sobre a vida?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:00.521Z"
+      }
+    },
+    "149": {
+      "numero": 149,
+      "tema": "O que significa “andar com Deus”?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:00.590Z"
+      }
+    },
+    "150": {
+      "numero": 150,
+      "tema": "Este mundo está condenado à destruição?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:00.685Z"
+      }
+    },
+    "151": {
+      "numero": 151,
+      "tema": "Jeová é “uma altura protetora” para seu povo",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:00.762Z"
+      }
+    },
+    "152": {
+      "numero": 152,
+      "tema": "Armagedom — por que e quando?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:00.837Z"
+      }
+    },
+    "153": {
+      "numero": 153,
+      "tema": "Tenha bem em mente o “atemorizante dia”!",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:00.916Z"
+      }
+    },
+    "154": {
+      "numero": 154,
+      "tema": "O governo humano é pesado na balança",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:00.989Z"
+      }
+    },
+    "155": {
+      "numero": 155,
+      "tema": "Chegou a hora do julgamento de Babilônia?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:01.063Z"
+      }
+    },
+    "156": {
+      "numero": 156,
+      "tema": "O Dia do Juízo — tempo de temor ou de esperança?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:01.138Z"
+      }
+    },
+    "157": {
+      "numero": 157,
+      "tema": "Como os verdadeiros cristãos adornam o ensino divino",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:01.223Z"
+      }
+    },
+    "158": {
+      "numero": 158,
+      "tema": "Seja corajoso e confie em Jeová",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:01.311Z"
+      }
+    },
+    "159": {
+      "numero": 159,
+      "tema": "Como encontrar segurança num mundo perigoso",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:01.386Z"
+      }
+    },
+    "160": {
+      "numero": 160,
+      "tema": "Mantenha a identidade cristã!",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:01.460Z"
+      }
+    },
+    "161": {
+      "numero": 161,
+      "tema": "Por que Jesus sofreu e morreu?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:01.541Z"
+      }
+    },
+    "162": {
+      "numero": 162,
+      "tema": "Seja liberto deste mundo em escuridão",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:01.621Z"
+      }
+    },
+    "163": {
+      "numero": 163,
+      "tema": "Por que temer o Deus verdadeiro?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:01.700Z"
+      }
+    },
+    "164": {
+      "numero": 164,
+      "tema": "Será que Deus ainda está no controle?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:01.781Z"
+      }
+    },
+    "165": {
+      "numero": 165,
+      "tema": "Os valores de quem você preza?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:01.856Z"
+      }
+    },
+    "166": {
+      "numero": 166,
+      "tema": "Verdadeira fé — O que é e como mostrar",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:01.960Z"
+      }
+    },
+    "167": {
+      "numero": 167,
+      "tema": "Ajamos sabiamente num mundo insensato",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:02.046Z"
+      }
+    },
+    "168": {
+      "numero": 168,
+      "tema": "Você pode sentir-se seguro neste mundo atribulado!",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:02.136Z"
+      }
+    },
+    "169": {
+      "numero": 169,
+      "tema": "Por que ser orientado pela Bíblia?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:02.212Z"
+      }
+    },
+    "170": {
+      "numero": 170,
+      "tema": "Quem está qualificado para governar a humanidade?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:02.284Z"
+      }
+    },
+    "171": {
+      "numero": 171,
+      "tema": "Poderá viver em paz agora — e para sempre!",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:02.362Z"
+      }
+    },
+    "172": {
+      "numero": 172,
+      "tema": "Que reputação você tem perante Deus?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:02.433Z"
+      }
+    },
+    "173": {
+      "numero": 173,
+      "tema": "Existe uma religião verdadeira do ponto de vista de Deus?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:02.533Z"
+      }
+    },
+    "174": {
+      "numero": 174,
+      "tema": "Quem se qualificará para entrar no novo mundo de Deus?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:02.607Z"
+      }
+    },
+    "175": {
+      "numero": 175,
+      "tema": "O que prova que a Bíblia é autêntica?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:02.697Z"
+      }
+    },
+    "176": {
+      "numero": 176,
+      "tema": "Quando haverá verdadeira paz e segurança?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:02.783Z"
+      }
+    },
+    "177": {
+      "numero": 177,
+      "tema": "Onde encontrar ajuda em tempos de aflição?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:02.853Z"
+      }
+    },
+    "178": {
+      "numero": 178,
+      "tema": "Ande no caminho da integridade",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:02.932Z"
+      }
+    },
+    "179": {
+      "numero": 179,
+      "tema": "Rejeite as fantasias do mundo, empenhe-se pelas realidades do reino",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:03.010Z"
+      }
+    },
+    "180": {
+      "numero": 180,
+      "tema": "A Ressurreição — Por que essa esperança deve ser real para você",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:03.096Z"
+      }
+    },
+    "181": {
+      "numero": 181,
+      "tema": "Já é mais tarde do que você imagina?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:03.176Z"
+      }
+    },
+    "182": {
+      "numero": 182,
+      "tema": "O que o Reino de Deus está fazendo por nós agora?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:03.264Z"
+      }
+    },
+    "183": {
+      "numero": 183,
+      "tema": "Desvie seus olhos do que é fútil",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:03.336Z"
+      }
+    },
+    "184": {
+      "numero": 184,
+      "tema": "A morte é o fim de tudo?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:03.419Z"
+      }
+    },
+    "185": {
+      "numero": 185,
+      "tema": "Será que a verdade influencia sua vida?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:03.514Z"
+      }
+    },
+    "186": {
+      "numero": 186,
+      "tema": "Sirva em união com o povo feliz de Deus",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:03.603Z"
+      }
+    },
+    "187": {
+      "numero": 187,
+      "tema": "Por que um Deus amoroso permite a maldade?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:03.674Z"
+      }
+    },
+    "188": {
+      "numero": 188,
+      "tema": "Você confia em Jeová?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:03.763Z"
+      }
+    },
+    "189": {
+      "numero": 189,
+      "tema": "Ande com Deus e receba bênçãos para sempre",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:03.834Z"
+      }
+    },
+    "190": {
+      "numero": 190,
+      "tema": "Como se cumprirá a promessa de perfeita felicidade familiar",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:03.915Z"
+      }
+    },
+    "191": {
+      "numero": 191,
+      "tema": "Como o amor e a fé vencem o mundo",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:03.996Z"
+      }
+    },
+    "192": {
+      "numero": 192,
+      "tema": "Você está no caminho para a vida eterna?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:04.155Z"
+      }
+    },
+    "193": {
+      "numero": 193,
+      "tema": "Os problemas de hoje logo serão coisa do passado",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:04.226Z"
+      }
+    },
+    "194": {
+      "numero": 194,
+      "tema": "Como a sabedoria de Deus nos ajuda",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-06-25T11:23:04.299Z"
+      }
+    },
+    "428": {
+      "numero": 428,
+      "tema": "Como a Bíblia pode ajudar você?",
+      "bloqueado": false,
+      "atualizadoEm": {
+        "__tipo": "Timestamp",
+        "valor": "2026-08-08T01:25:32.110Z"
+      }
+    }
+  }
+}

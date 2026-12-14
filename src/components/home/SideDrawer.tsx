@@ -2,6 +2,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type ChangeEvent,
   type RefObject,
   type TouchEvent,
 } from "react";
@@ -13,7 +14,6 @@ import {
   Home,
   LogOut,
   Mic,
-  User,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -69,8 +69,10 @@ export default function SideDrawer({
     }
   };
   const [confirmarSair, setConfirmarSair] = useState(false);
+  const [fotoLocal, setFotoLocal] = useState<string | null>(null);
   const painelRef = useRef<HTMLElement>(null);
   const btnFecharRef = useRef<HTMLButtonElement>(null);
+  const inputFotoRef = useRef<HTMLInputElement>(null);
   const touchStartX = useRef<number | null>(null);
   const estavaAberto = useRef(false);
 
@@ -81,8 +83,17 @@ export default function SideDrawer({
     "";
   const email =
     (dadosUsuario?.email as string | undefined) ?? user?.email ?? "";
-  const fotoUrl =
+  const fotoUrlBase =
     user?.photoURL ?? (dadosUsuario?.fotoUrl as string | undefined) ?? null;
+  const fotoUrl = fotoLocal ?? fotoUrlBase;
+  const inicial = nome.trim().charAt(0).toUpperCase() || "?";
+
+  const aoEscolherFoto = (e: ChangeEvent<HTMLInputElement>) => {
+    const arquivo = e.target.files?.[0];
+    e.target.value = "";
+    if (!arquivo || !arquivo.type.startsWith("image/")) return;
+    setFotoLocal(URL.createObjectURL(arquivo));
+  };
 
   useEffect(() => {
     if (!aberto) return;
@@ -184,47 +195,67 @@ export default function SideDrawer({
             : "-translate-x-full shadow-none"
         }`}
       >
-        {/* Topo: fechar + perfil */}
-        <div className="flex items-start justify-between px-5 pb-4 pt-5">
-          <div className="flex flex-col items-center gap-2">
-            <div className="relative">
-              <div className="flex h-[88px] w-[88px] items-center justify-center overflow-hidden rounded-full border-2 border-brand bg-brand-tint shadow-md">
-                {fotoUrl ? (
-                  <img
-                    src={fotoUrl}
-                    alt=""
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <User size={36} className="text-brand" />
-                )}
-              </div>
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-0.5 -right-0.5 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-brand text-white shadow-sm transition-transform duration-200 hover:scale-105"
-              >
-                <Camera size={13} />
-              </span>
-            </div>
-            <p className="max-w-[220px] truncate text-center text-lg font-bold tracking-tight text-ink">
+        {/* Topo: perfil + fechar */}
+        <div
+          className={`relative flex items-center gap-3.5 border-b border-[#E5E7EB] pb-4 pl-7 pr-5 pt-[calc(20px+env(safe-area-inset-top))] ${
+            aberto ? "animate-fade-up" : ""
+          }`}
+        >
+          {/* Avatar com halo + badge de câmera */}
+          <div className="relative h-[68px] w-[68px] shrink-0 rounded-full bg-white p-[2px] shadow-[0_4px_12px_rgba(43,127,212,0.25)] ring-2 ring-[#9CC8EE]">
+            <button
+              type="button"
+              onClick={() => inputFotoRef.current?.click()}
+              aria-label="Alterar foto de perfil"
+              className="block h-full w-full overflow-hidden rounded-full bg-[linear-gradient(135deg,#3B9BE8,#1E6FC0)] transition-transform duration-200 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+            >
+              {fotoUrl ? (
+                <img
+                  src={fotoUrl}
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <span className="flex h-full w-full items-center justify-center text-[26px] font-semibold text-white">
+                  {inicial}
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => inputFotoRef.current?.click()}
+              aria-label="Alterar foto de perfil"
+              className="absolute -bottom-0.5 -right-0.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-white text-brand shadow-sm transition-transform duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+            >
+              <Camera size={12} strokeWidth={2} />
+            </button>
+          </div>
+          <input
+            ref={inputFotoRef}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={aoEscolherFoto}
+          />
+
+          {/* Nome + e-mail */}
+          <div className="flex min-w-0 flex-1 flex-col gap-[2px] pr-9">
+            <p className="truncate text-base font-semibold text-ink">
               {nome}
             </p>
-            <p className="max-w-[220px] truncate text-center text-[13px] text-ink-soft">
-              {email}
-            </p>
+            <p className="truncate text-[13px] text-[#6B7280]">{email}</p>
           </div>
+
           <button
             ref={btnFecharRef}
             type="button"
             onClick={onFechar}
             aria-label="Fechar menu"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-ink-soft transition-colors duration-200 hover:bg-page focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
+            className="absolute right-3 top-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#6B7280] transition-colors duration-200 hover:bg-[#F3F4F6] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
           >
             <X size={18} strokeWidth={2} />
           </button>
         </div>
-
-        <div className="mx-5 border-t border-line" />
 
         {/* Itens */}
         <nav
