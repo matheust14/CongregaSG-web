@@ -11,6 +11,7 @@ const TemasDiscursosPage = lazy(
   () => import("./components/TemasDiscursosPage"),
 );
 const DiagnosticoPage = lazy(() => import("./pages/DiagnosticoPage"));
+const ConfiguracoesPage = lazy(() => import("./pages/ConfiguracoesPage"));
 
 function rotaProtegida(element: ReactNode) {
   return (
@@ -43,6 +44,10 @@ export default function App() {
           <Route
             path="/diagnostico"
             element={rotaProtegida(<DiagnosticoPage />)}
+          />
+          <Route
+            path="/configuracoes"
+            element={rotaProtegida(<ConfiguracoesPage />)}
           />
           <Route path="*" element={<PaginaNaoEncontrada />} />
         </Routes>

@@ -7,6 +7,7 @@ import { usePageMeta } from "../hooks/usePageMeta";
 export default function Home() {
   usePageMeta("Início");
   const [menuAberto, setMenuAberto] = useState(false);
+  const [perfilAberto, setPerfilAberto] = useState(false);
   const botaoMenuRef = useRef<HTMLButtonElement>(null);
 
   return (
@@ -19,8 +20,17 @@ export default function Home() {
 
       <HomeHeader
         aberto={menuAberto}
-        onAbrirMenu={() => setMenuAberto(true)}
+        onAbrirMenu={() => {
+          setMenuAberto(true);
+          setPerfilAberto(false);
+        }}
         menuButtonRef={botaoMenuRef}
+        perfilAberto={perfilAberto}
+        onAlternarPerfil={() => {
+          setPerfilAberto((v) => !v);
+          setMenuAberto(false);
+        }}
+        onFecharPerfil={() => setPerfilAberto(false)}
       />
       <SideDrawer
         aberto={menuAberto}
