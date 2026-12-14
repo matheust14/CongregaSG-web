@@ -42,11 +42,24 @@
   --color-danger-hover: #fbe4e4;
 }
 
+html {
+  min-height: 100%;
+  background-color: var(--color-page);
+  background-attachment: fixed;
+}
+
 body {
+  min-height: 100%;
+  background-color: var(--color-page);
+  background-attachment: fixed;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   touch-action: manipulation;
+}
+
+#root {
+  min-height: 100%;
 }
 
 @keyframes card-in {
