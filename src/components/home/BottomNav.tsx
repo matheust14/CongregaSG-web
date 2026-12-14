@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { FileText, Home, Mic, type LucideIcon } from "lucide-react";
 
 interface SubItem {
@@ -17,7 +17,7 @@ const SUBITENS: SubItem[] = [
 ];
 
 const classeItem = (ativo: boolean) =>
-  `flex h-14 w-[76px] flex-col items-center justify-center gap-1 rounded-2xl transition-[transform,translate,background-color,color,box-shadow] duration-(--dur-base) ease-(--ease-out) active:scale-[0.97] ${
+  `flex h-14 w-[76px] flex-col items-center justify-center gap-1 rounded-2xl transition-[transform,translate,scale,background-color,color,box-shadow] duration-(--dur-base) ease-(--ease-out) active:scale-[0.97] ${
     ativo
       ? "-translate-y-1 bg-brand-tint text-[#2b7bd6] shadow-sm"
       : "text-ink-faint hover:bg-page hover:text-ink-soft"
@@ -27,6 +27,7 @@ const classeIcone = "shrink-0";
 
 export default function BottomNav() {
   const location = useLocation();
+  const navigate = useNavigate();
   const [painelAberto, setPainelAberto] = useState(false);
   const [visivel, setVisivel] = useState(true);
   const navRef = useRef<HTMLDivElement>(null);
@@ -83,6 +84,18 @@ export default function BottomNav() {
       document.removeEventListener("keydown", aoTeclar);
     };
   }, [painelAberto]);
+
+  // Ícone da seção atual, exibido como indicador quando a barra se esconde
+  const iconeAtual =
+    itemAtivo === "inicio" ? Home : itemAtivo === "oradores" ? Mic : null;
+  const destinoAtual =
+    itemAtivo === "inicio"
+      ? "/"
+      : itemAtivo === "oradores"
+        ? "/arranjo-oradores/temas"
+        : null;
+  const rotuloAtual =
+    itemAtivo === "inicio" ? "Início" : itemAtivo === "oradores" ? "Oradores" : "";
 
   return (
     <>
@@ -157,6 +170,29 @@ export default function BottomNav() {
         </div>
       </div>
       </nav>
+
+      {/* Indicador flutuante: aparece no lugar da barra ao rolar para baixo */}
+      {iconeAtual && destinoAtual && (
+        <button
+          type="button"
+          onClick={() => {
+            setPainelAberto(false);
+            navigate(destinoAtual);
+          }}
+          aria-label={`Ir para ${rotuloAtual}`}
+          className={`fixed bottom-[calc(16px+env(safe-area-inset-bottom))] left-1/2 z-40 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full border border-white/60 bg-white/70 text-[#2b7bd6] shadow-[0_8px_30px_rgba(43,127,212,0.18),0_2px_8px_rgba(16,24,40,0.06)] backdrop-blur-xl transition-[transform,translate,scale,opacity] duration-(--dur-slow) ease-(--ease-out) ${
+            visivel
+              ? "pointer-events-none translate-y-2 scale-90 opacity-0"
+              : "translate-y-0 scale-100 opacity-100"
+          }`}
+        >
+          {iconeAtual === Home ? (
+            <Home size={22} strokeWidth={1.75} aria-hidden="true" />
+          ) : (
+            <Mic size={22} strokeWidth={1.75} aria-hidden="true" />
+          )}
+        </button>
+      )}
     </>
   );
 }
