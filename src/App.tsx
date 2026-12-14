@@ -3,7 +3,6 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import PrivateRoute from "./components/PrivateRoute";
 import LoadingFallback from "./components/LoadingFallback";
 import OfflineBanner from "./components/OfflineBanner";
-import AppShell from "./components/layout/AppShell";
 import Login from "./pages/Login";
 import { ToastProvider, useToast } from "./components/Toast";
 
@@ -16,9 +15,7 @@ const DiagnosticoPage = lazy(() => import("./pages/DiagnosticoPage"));
 function rotaProtegida(element: ReactNode) {
   return (
     <PrivateRoute>
-      <AppShell>
-        <Suspense fallback={<LoadingFallback />}>{element}</Suspense>
-      </AppShell>
+      <Suspense fallback={<LoadingFallback />}>{element}</Suspense>
     </PrivateRoute>
   );
 }

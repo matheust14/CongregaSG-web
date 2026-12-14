@@ -38,8 +38,8 @@ export default function DiagnosticoPage() {
 
   if (!ehAdmin(dadosUsuario?.perfilId)) {
     return (
-      <div className="min-h-dvh bg-page md:min-h-full">
-        <header className="fixed inset-x-0 top-0 z-30 border-b border-line bg-white/80 backdrop-blur-md md:hidden">
+      <div className="min-h-dvh bg-page">
+        <header className="fixed inset-x-0 top-0 z-30 border-b border-line bg-white/80 backdrop-blur-md">
           <div className="relative mx-auto flex h-16 max-w-md items-center justify-center px-4">
             <button
               type="button"
@@ -54,7 +54,7 @@ export default function DiagnosticoPage() {
             </h1>
           </div>
         </header>
-        <main className="mx-auto flex min-h-dvh w-full md:min-h-0 max-w-md flex-col items-center justify-center gap-3 px-6 pt-16 text-center md:pt-10">
+        <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center gap-3 px-6 pt-16 text-center">
           <XCircle size={36} className="text-slate-300" />
           <p className="text-base font-bold text-ink">Acesso restrito</p>
           <p className="text-sm text-slate-500">
@@ -66,8 +66,8 @@ export default function DiagnosticoPage() {
   }
 
   return (
-    <div className="min-h-dvh bg-page md:min-h-full">
-      <header className="fixed inset-x-0 top-0 z-30 border-b border-line bg-white/80 backdrop-blur-md md:hidden">
+    <div className="min-h-dvh bg-page">
+      <header className="fixed inset-x-0 top-0 z-30 border-b border-line bg-white/80 backdrop-blur-md">
         <div className="relative mx-auto flex h-16 max-w-md items-center justify-center px-4">
           <button
             type="button"
@@ -83,7 +83,7 @@ export default function DiagnosticoPage() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-md flex-col gap-4 px-4 pb-10 pt-24 md:pt-10">
+      <main className="mx-auto flex w-full max-w-md flex-col gap-4 px-4 pb-10 pt-24">
         <button
           type="button"
           onClick={() => void executar()}
