@@ -180,7 +180,7 @@ export default function BottomNav() {
             navigate(destinoAtual);
           }}
           aria-label={`Ir para ${rotuloAtual}`}
-          className={`fixed bottom-[calc(16px+env(safe-area-inset-bottom))] left-[max(12px,env(safe-area-inset-left))] z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-white/70 text-[#2b7bd6] shadow-[0_8px_30px_rgba(43,127,212,0.18),0_2px_8px_rgba(16,24,40,0.06)] backdrop-blur-xl transition-[transform,translate,scale,opacity] duration-(--dur-slow) ease-(--ease-out) ${
+          className={`fixed bottom-[calc(16px+env(safe-area-inset-bottom))] left-[max(16px,calc(50%-640px))] z-40 flex flex-col items-center justify-center gap-1 rounded-3xl border border-white/60 bg-white/70 px-4 py-2 text-[#2b7bd6] shadow-[0_8px_30px_rgba(43,127,212,0.18),0_2px_8px_rgba(16,24,40,0.06)] backdrop-blur-xl transition-[transform,translate,scale,opacity] duration-(--dur-slow) ease-(--ease-out) ${
             visivel
               ? "pointer-events-none translate-y-2 scale-90 opacity-0"
               : "translate-y-0 scale-100 opacity-100"
@@ -191,6 +191,9 @@ export default function BottomNav() {
           ) : (
             <Mic size={22} strokeWidth={1.75} aria-hidden="true" />
           )}
+          <span className="text-[11px] font-semibold leading-none text-[#2b7bd6]">
+            {rotuloAtual}
+          </span>
         </button>
       )}
     </>
