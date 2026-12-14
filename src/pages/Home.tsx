@@ -31,7 +31,7 @@ export default function Home() {
   const primeiroNome = nomeCompleto.trim().split(/\s+/)[0] ?? "";
 
   return (
-    <div className="animate-fade-up relative min-h-dvh bg-page">
+    <div className="animate-fade-up relative flex min-h-dvh flex-col bg-page">
       {/* Gradiente radial sutil no topo */}
       <div
         aria-hidden="true"
@@ -58,7 +58,7 @@ export default function Home() {
         retornoFocoRef={botaoMenuRef}
       />
 
-      <main className="relative mx-auto w-full max-w-[1200px] px-4 pb-16 pt-24 sm:px-8 sm:pt-28 lg:px-12 lg:py-14">
+      <main className="relative mx-auto flex w-full max-w-[1200px] flex-1 flex-col justify-center px-4 pb-16 pt-24 sm:px-8 sm:pt-28 lg:px-12 lg:py-14">
         <section
           aria-label="Boas-vindas"
           className="mx-auto max-w-3xl rounded-[32px] bg-[linear-gradient(120deg,rgba(234,242,251,0.9),rgba(255,255,255,0.4)_60%,rgba(255,255,255,0))] px-6 py-10 text-center sm:px-10 sm:py-14"
