@@ -68,8 +68,8 @@ export default function HomeHeader({
         </div>
       </div>
 
-      <div className="mx-auto flex h-16 max-w-[520px] items-center justify-center px-4">
-        <h1 className="text-xl font-semibold tracking-tight text-ink focus:outline-none">
+      <div className="flex h-16 items-center px-4">
+        <h1 className="truncate text-lg font-semibold tracking-tight text-ink focus:outline-none sm:text-xl">
           Congregação Sul Guará
         </h1>
       </div>

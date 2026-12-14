@@ -1,4 +1,10 @@
-import { useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -11,9 +17,11 @@ import {
 import { useTemas } from "../hooks/useTemas";
 import { usePageMeta } from "../hooks/usePageMeta";
 import {
+  criarTema,
   excluirTema,
   mensagemErroFirestore,
   restaurarTema,
+  TemaExistenteError,
 } from "../services/temasService";
 import { useToast } from "./Toast";
 import TemaCard from "./TemaCard";
@@ -36,19 +44,77 @@ export default function TemasDiscursosPage() {
     toggleBloqueio,
   } = useTemas();
 
-  const [aba, setAba] = useState<"temas">("temas");
-  const [modal, setModal] = useState<
-    { modo: "criar" } | { modo: "editar"; tema: Tema } | null
-  >(null);
+  const [aba, setAba] = useState<"cadastrar" | "temas">("temas");
+  const [editando, setEditando] = useState<Tema | null>(null);
   const [excluindo, setExcluindo] = useState<Tema | null>(null);
   const [acaoPendente, setAcaoPendente] = useState<number | null>(null);
   const [flashNumero, setFlashNumero] = useState<number | null>(null);
   const flashTimer = useRef<number | null>(null);
 
+  // Formulário da aba "Cadastrar temas"
+  const [numeroNovo, setNumeroNovo] = useState("");
+  const [textoNovo, setTextoNovo] = useState("");
+  const [errosNovo, setErrosNovo] = useState<{ numero?: string; tema?: string }>(
+    {},
+  );
+  const [erroGeralNovo, setErroGeralNovo] = useState<string | null>(null);
+  const [cadastrando, setCadastrando] = useState(false);
+
   const proximoNumero = useMemo(() => {
     if (!temas || temas.length === 0) return 1;
     return Math.max(...temas.map((t) => t.numero)) + 1;
   }, [temas]);
+
+  // Pré-preenche o número com o próximo disponível ao abrir a aba
+  useEffect(() => {
+    if (aba === "cadastrar" && temas !== null) {
+      setNumeroNovo(String(proximoNumero));
+      setTextoNovo("");
+      setErrosNovo({});
+      setErroGeralNovo(null);
+    }
+  }, [aba, temas, proximoNumero]);
+
+  const validarNovo = () => {
+    const next: { numero?: string; tema?: string } = {};
+    const n = Number(numeroNovo);
+    if (!numeroNovo.trim() || !Number.isInteger(n) || n <= 0) {
+      next.numero = "Informe um número inteiro positivo.";
+    }
+    const t = textoNovo.trim();
+    if (!t) next.tema = "Informe o tema do discurso.";
+    else if (t.length > 200)
+      next.tema = "O tema deve ter no máximo 200 caracteres.";
+    return next;
+  };
+
+  const handleCadastrar = async (e: FormEvent) => {
+    e.preventDefault();
+    setErroGeralNovo(null);
+    const next = validarNovo();
+    setErrosNovo(next);
+    if (Object.keys(next).length > 0) return;
+
+    setCadastrando(true);
+    const n = Number(numeroNovo);
+    try {
+      await criarTema(n, textoNovo.trim());
+      toast("success", "Tema cadastrado com sucesso.");
+      setTextoNovo("");
+      setNumeroNovo(String(Math.max(proximoNumero, n + 1)));
+      setFlashNumero(n);
+      if (flashTimer.current) window.clearTimeout(flashTimer.current);
+      flashTimer.current = window.setTimeout(() => setFlashNumero(null), 1600);
+    } catch (err) {
+      if (err instanceof TemaExistenteError) {
+        setErrosNovo((prev) => ({ ...prev, numero: err.message }));
+      } else {
+        setErroGeralNovo(mensagemErroFirestore(err));
+      }
+    } finally {
+      setCadastrando(false);
+    }
+  };
 
   const aoVoltar = () => {
     // history.back() com fallback para "/"
@@ -139,9 +205,23 @@ export default function TemasDiscursosPage() {
         {/* Abas */}
         <div
           role="tablist"
-          aria-label="Seções de Arranjo de Oradores"
+          aria-label="Seções de Temas de discursos"
           className="flex gap-1 rounded-full border border-line bg-white/70 p-1 shadow-sm backdrop-blur"
         >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={aba === "cadastrar"}
+            onClick={() => setAba("cadastrar")}
+            className={`flex h-10 flex-1 items-center justify-center gap-2 rounded-full text-sm font-semibold transition-[background-color,color,box-shadow] duration-(--dur-fast) ease-(--ease-out) ${
+              aba === "cadastrar"
+                ? "bg-white text-brand shadow-sm"
+                : "text-ink-soft hover:text-ink"
+            }`}
+          >
+            <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
+            Cadastrar temas
+          </button>
           <button
             type="button"
             role="tab"
@@ -158,30 +238,128 @@ export default function TemasDiscursosPage() {
           </button>
         </div>
 
-        {/* Busca */}
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-          <input
-            type="search"
-            value={busca}
-            onChange={(e) => setBusca(e.target.value)}
-            placeholder="Buscar por número ou tema..."
-            aria-label="Buscar temas"
-            className="h-12 w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-4 text-base text-ink shadow-sm placeholder:text-slate-400 transition-[border-color,box-shadow] duration-200 ease-(--ease-out) focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
-          />
-        </div>
+        {aba === "cadastrar" ? (
+          /* Aba: cadastrar novo tema */
+          <section
+            role="tabpanel"
+            aria-label="Cadastrar temas"
+            className="animate-fade-up rounded-3xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)] sm:p-6"
+          >
+            <h2 className="text-base font-bold text-ink">Novo tema</h2>
+            <p className="mt-1 text-sm text-ink-soft">
+              Cadastre um novo tema de discurso.
+            </p>
 
-        {/* Botão novo tema */}
-        <button
-          type="button"
-          onClick={() => setModal({ modo: "criar" })}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand text-[15px] font-bold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-(--dur-fast) ease-(--ease-out) hover:-translate-y-px hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 focus-visible:ring-offset-2 active:scale-[0.97]"
-        >
-          <Plus size={18} />
-          Novo tema
-        </button>
+            {erroGeralNovo && (
+              <p
+                role="alert"
+                className="animate-fade-in mt-4 rounded-2xl border border-red-100 bg-red-50/80 px-4 py-3 text-sm font-medium text-red-700"
+              >
+                {erroGeralNovo}
+              </p>
+            )}
 
-        {/* Estados e listagem */}
+            <form onSubmit={handleCadastrar} noValidate className="mt-5">
+              <div className="mb-4">
+                <label
+                  htmlFor="tema-numero-novo"
+                  className="mb-2 block text-sm font-semibold text-ink"
+                >
+                  Número
+                </label>
+                <input
+                  id="tema-numero-novo"
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  step={1}
+                  disabled={cadastrando}
+                  value={numeroNovo}
+                  onChange={(e) => setNumeroNovo(e.target.value)}
+                  aria-invalid={!!errosNovo.numero || undefined}
+                  className={`h-12 w-full rounded-[14px] border px-4 text-base text-ink transition-[border-color,background-color,box-shadow] duration-200 ease-(--ease-out) focus:outline-none sm:text-sm ${
+                    errosNovo.numero
+                      ? "border-red-300 bg-slate-50 focus:border-red-400 focus:ring-4 focus:ring-red-100"
+                      : "border-slate-200 bg-slate-50 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10"
+                  } disabled:cursor-not-allowed disabled:opacity-60`}
+                />
+                {errosNovo.numero && (
+                  <p
+                    role="alert"
+                    aria-live="polite"
+                    className="animate-fade-in mt-1.5 text-sm font-medium text-red-600"
+                  >
+                    {errosNovo.numero}
+                  </p>
+                )}
+              </div>
+
+              <div className="mb-5">
+                <label
+                  htmlFor="tema-texto-novo"
+                  className="mb-2 block text-sm font-semibold text-ink"
+                >
+                  Tema do discurso
+                </label>
+                <textarea
+                  id="tema-texto-novo"
+                  rows={3}
+                  maxLength={220}
+                  disabled={cadastrando}
+                  value={textoNovo}
+                  onChange={(e) => setTextoNovo(e.target.value)}
+                  placeholder="Ex.: O amor de Deus"
+                  aria-invalid={!!errosNovo.tema || undefined}
+                  className={`h-auto min-h-[96px] w-full resize-y rounded-[14px] border px-4 py-3 text-base text-ink transition-[border-color,background-color,box-shadow] duration-200 ease-(--ease-out) focus:outline-none sm:text-sm ${
+                    errosNovo.tema
+                      ? "border-red-300 bg-slate-50 focus:border-red-400 focus:ring-4 focus:ring-red-100"
+                      : "border-slate-200 bg-slate-50 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10"
+                  } disabled:cursor-not-allowed disabled:opacity-60`}
+                />
+                <div className="mt-1 flex items-center justify-between">
+                  {errosNovo.tema ? (
+                    <p
+                      role="alert"
+                      aria-live="polite"
+                      className="animate-fade-in text-sm font-medium text-red-600"
+                    >
+                      {errosNovo.tema}
+                    </p>
+                  ) : (
+                    <span />
+                  )}
+                  <span className="text-xs font-medium text-slate-400">
+                    {textoNovo.length}/200
+                  </span>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={cadastrando}
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand text-[15px] font-bold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-(--dur-fast) ease-(--ease-out) hover:-translate-y-px hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 focus-visible:ring-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <Plus size={18} />
+                {cadastrando ? "Cadastrando..." : "Cadastrar tema"}
+              </button>
+            </form>
+          </section>
+        ) : (
+          <>
+            {/* Busca */}
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <input
+                type="search"
+                value={busca}
+                onChange={(e) => setBusca(e.target.value)}
+                placeholder="Buscar por número ou tema..."
+                aria-label="Buscar temas"
+                className="h-12 w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-4 text-base text-ink shadow-sm placeholder:text-slate-400 transition-[border-color,box-shadow] duration-200 ease-(--ease-out) focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
+              />
+            </div>
+
+            {/* Estados e listagem */}
         {erroLeitura ? (
           <div className="flex flex-col items-center rounded-3xl border border-red-100 bg-red-50/60 px-6 py-10 text-center">
             <p className="text-sm font-medium text-red-700">{erroLeitura}</p>
@@ -233,11 +411,11 @@ export default function TemasDiscursosPage() {
                 </p>
                 <button
                   type="button"
-                  onClick={() => setModal({ modo: "criar" })}
+                  onClick={() => setAba("cadastrar")}
                   className="mt-4 inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-bold text-white transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
                 >
                   <Plus size={16} />
-                  Novo tema
+                  Cadastrar tema
                 </button>
               </>
             )}
@@ -258,7 +436,7 @@ export default function TemasDiscursosPage() {
                   desabilitado={acaoPendente === tema.numero}
                   destaque={termoDestaque}
                   flash={flashNumero === tema.numero}
-                  onEditar={() => setModal({ modo: "editar", tema })}
+                  onEditar={() => setEditando(tema)}
                   onExcluir={() => setExcluindo(tema)}
                   onToggleBloqueio={() => void handleToggle(tema)}
                 />
@@ -266,14 +444,16 @@ export default function TemasDiscursosPage() {
             </ul>
           </>
         )}
+          </>
+        )}
       </main>
 
       <TemaFormModal
-        aberto={modal !== null}
-        modo={modal?.modo ?? "criar"}
-        tema={modal?.modo === "editar" ? modal.tema : null}
+        aberto={editando !== null}
+        modo="editar"
+        tema={editando}
         proximoNumero={proximoNumero}
-        onFechar={() => setModal(null)}
+        onFechar={() => setEditando(null)}
         onSalvo={handleSalvo}
       />
 
