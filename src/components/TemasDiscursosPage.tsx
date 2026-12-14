@@ -36,6 +36,7 @@ export default function TemasDiscursosPage() {
     toggleBloqueio,
   } = useTemas();
 
+  const [aba, setAba] = useState<"temas">("temas");
   const [modal, setModal] = useState<
     { modo: "criar" } | { modo: "editar"; tema: Tema } | null
   >(null);
@@ -135,6 +136,28 @@ export default function TemasDiscursosPage() {
       </header>
 
       <main className="mx-auto flex w-full max-w-md flex-col gap-4 px-4 pb-10 pt-24">
+        {/* Abas */}
+        <div
+          role="tablist"
+          aria-label="Seções de Arranjo de Oradores"
+          className="flex gap-1 rounded-full border border-line bg-white/70 p-1 shadow-sm backdrop-blur"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={aba === "temas"}
+            onClick={() => setAba("temas")}
+            className={`flex h-10 flex-1 items-center justify-center gap-2 rounded-full text-sm font-semibold transition-[background-color,color,box-shadow] duration-(--dur-fast) ease-(--ease-out) ${
+              aba === "temas"
+                ? "bg-white text-brand shadow-sm"
+                : "text-ink-soft hover:text-ink"
+            }`}
+          >
+            <FileText size={16} strokeWidth={1.75} aria-hidden="true" />
+            Temas
+          </button>
+        </div>
+
         {/* Busca */}
         <div className="relative">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
