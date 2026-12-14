@@ -33,6 +33,15 @@ export default function BottomNav() {
   const emInicio = location.pathname === "/";
   const emArranjo = location.pathname.startsWith("/arranjo-oradores");
 
+  // Um único item ativo por vez: submenu aberto > rota atual
+  const itemAtivo: "inicio" | "oradores" | null = painelAberto
+    ? "oradores"
+    : emArranjo
+      ? "oradores"
+      : emInicio
+        ? "inicio"
+        : null;
+
   // Fecha o mini painel ao navegar
   useEffect(() => {
     setPainelAberto(false);
@@ -69,8 +78,8 @@ export default function BottomNav() {
         <NavLink
           to="/"
           end
-          aria-current={emInicio ? "page" : undefined}
-          className={classeItem(emInicio)}
+          aria-current={itemAtivo === "inicio" ? "page" : undefined}
+          className={classeItem(itemAtivo === "inicio")}
         >
           <Home size={22} strokeWidth={1.75} className={classeIcone} aria-hidden="true" />
           <span className="text-[11px] font-semibold leading-none">Início</span>
@@ -82,7 +91,7 @@ export default function BottomNav() {
             onClick={() => setPainelAberto((v) => !v)}
             aria-expanded={painelAberto}
             aria-haspopup="menu"
-            className={classeItem(emArranjo || painelAberto)}
+            className={classeItem(itemAtivo === "oradores")}
           >
             <Mic size={22} strokeWidth={1.75} className={classeIcone} aria-hidden="true" />
             <span className="text-[11px] font-semibold leading-none">Oradores</span>
