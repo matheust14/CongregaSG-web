@@ -77,9 +77,26 @@ export function useTemas(): UseTemasResult {
     setTemas(null);
     setErroLeitura(null);
     const unsub = assinarTemas(
-      (dados) => setTemas(dados),
+      (dados) => {
+      if (dados.length === 0) {
+        console.warn(
+          "temas_discursos retornou 0 documentos. Verifique se a coleção existe no Firestore e se as regras permitem leitura para usuários autenticados.",
+        );
+      }
+      setTemas(dados);
+    },
       (erro) => {
         console.error("Erro ao ler temas_discursos:", erro);
+        const code =
+          typeof erro === "object" && erro !== null && "code" in erro
+            ? String((erro as { code: unknown }).code)
+            : "";
+        if (code === "permission-denied") {
+          console.error(
+            "Regra do Firestore bloqueando leitura de temas_discursos. " +
+              "Libere 'allow read' para usuários autenticados nessa coleção.",
+          );
+        }
         setErroLeitura(mensagemErroFirestore(erro));
       },
     );

@@ -222,9 +222,9 @@ export default function TemasDiscursosPage() {
         ) : (
           <>
             <p className="px-1 text-xs font-medium text-slate-500" aria-live="polite">
-              {filtrados.length}{" "}
-              {filtrados.length === 1 ? "tema" : "temas"}
-              {buscando ? " encontrados" : ""}
+              {buscando
+                ? `${filtrados.length} de ${temas.length} ${temas.length === 1 ? "tema" : "temas"}`
+                : `${temas.length} ${temas.length === 1 ? "tema" : "temas"}`}
             </p>
             <ul className="flex flex-col gap-2.5">
               {filtrados.map((tema, idx) => (
