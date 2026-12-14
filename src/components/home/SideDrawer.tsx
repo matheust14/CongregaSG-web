@@ -2,24 +2,18 @@ import {
   useEffect,
   useRef,
   useState,
-  type ChangeEvent,
   type RefObject,
   type TouchEvent,
 } from "react";
-import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import {
-  Camera,
   ChevronDown,
   ChevronRight,
   Home,
-  LogOut,
   Mic,
   X,
   type LucideIcon,
 } from "lucide-react";
-import { useAuth } from "../../hooks/useAuth";
-import { useToast } from "../Toast";
-import ConfirmDialog from "../ConfirmDialog";
 
 interface ItemMenu {
   label: string;
@@ -48,9 +42,6 @@ export default function SideDrawer({
   onFechar,
   retornoFocoRef,
 }: SideDrawerProps) {
-  const { user, dadosUsuario, logout } = useAuth();
-  const { toast } = useToast();
-  const navigate = useNavigate();
   const location = useLocation();
   const [expandido, setExpandidoState] = useState<string | null>(() => {
     try {
@@ -68,32 +59,10 @@ export default function SideDrawer({
       /* storage indisponível */
     }
   };
-  const [confirmarSair, setConfirmarSair] = useState(false);
-  const [fotoLocal, setFotoLocal] = useState<string | null>(null);
   const painelRef = useRef<HTMLElement>(null);
   const btnFecharRef = useRef<HTMLButtonElement>(null);
-  const inputFotoRef = useRef<HTMLInputElement>(null);
   const touchStartX = useRef<number | null>(null);
   const estavaAberto = useRef(false);
-
-  const nome =
-    (dadosUsuario?.nome as string | undefined) ??
-    user?.displayName ??
-    user?.email ??
-    "";
-  const email =
-    (dadosUsuario?.email as string | undefined) ?? user?.email ?? "";
-  const fotoUrlBase =
-    user?.photoURL ?? (dadosUsuario?.fotoUrl as string | undefined) ?? null;
-  const fotoUrl = fotoLocal ?? fotoUrlBase;
-  const inicial = nome.trim().charAt(0).toUpperCase() || "?";
-
-  const aoEscolherFoto = (e: ChangeEvent<HTMLInputElement>) => {
-    const arquivo = e.target.files?.[0];
-    e.target.value = "";
-    if (!arquivo || !arquivo.type.startsWith("image/")) return;
-    setFotoLocal(URL.createObjectURL(arquivo));
-  };
 
   useEffect(() => {
     if (!aberto) return;
@@ -156,14 +125,6 @@ export default function SideDrawer({
     }
   }, [location.pathname]);
 
-  const handleSair = async () => {
-    setConfirmarSair(false);
-    onFechar();
-    await logout();
-    toast("info", "Sessão encerrada.");
-    navigate("/login");
-  };
-
   const emRotaArranjo = location.pathname.startsWith("/arranjo-oradores");
 
   const classesItem =
@@ -195,63 +156,18 @@ export default function SideDrawer({
             : "-translate-x-full shadow-none"
         }`}
       >
-        {/* Topo: perfil + fechar */}
+        {/* Topo: fechar */}
         <div
-          className={`relative flex items-center gap-3.5 border-b border-[#E5E7EB] pb-4 pl-7 pr-5 pt-[calc(20px+env(safe-area-inset-top))] ${
+          className={`flex items-center justify-end border-b border-[#E5E7EB] px-3 pb-3 pt-[calc(12px+env(safe-area-inset-top))] ${
             aberto ? "animate-fade-up" : ""
           }`}
         >
-          {/* Avatar com halo + badge de câmera */}
-          <div className="relative h-[68px] w-[68px] shrink-0 rounded-full bg-white p-[2px] shadow-[0_4px_12px_rgba(43,127,212,0.25)] ring-2 ring-[#9CC8EE]">
-            <button
-              type="button"
-              onClick={() => inputFotoRef.current?.click()}
-              aria-label="Alterar foto de perfil"
-              className="block h-full w-full overflow-hidden rounded-full bg-[linear-gradient(135deg,#3B9BE8,#1E6FC0)] transition-transform duration-(--dur-fast) focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
-            >
-              {fotoUrl ? (
-                <img
-                  src={fotoUrl}
-                  alt=""
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <span className="flex h-full w-full items-center justify-center text-[26px] font-semibold text-white">
-                  {inicial}
-                </span>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => inputFotoRef.current?.click()}
-              aria-label="Alterar foto de perfil"
-              className="absolute -bottom-0.5 -right-0.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-white text-brand shadow-sm transition-transform duration-(--dur-fast) hover:scale-110 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
-            >
-              <Camera size={12} strokeWidth={2} />
-            </button>
-          </div>
-          <input
-            ref={inputFotoRef}
-            type="file"
-            accept="image/*"
-            className="hidden"
-            onChange={aoEscolherFoto}
-          />
-
-          {/* Nome + e-mail */}
-          <div className="flex min-w-0 flex-1 flex-col gap-[2px] pr-9">
-            <p className="truncate text-base font-semibold text-ink">
-              {nome}
-            </p>
-            <p className="truncate text-[13px] text-[#6B7280]">{email}</p>
-          </div>
-
           <button
             ref={btnFecharRef}
             type="button"
             onClick={onFechar}
             aria-label="Fechar menu"
-            className="absolute right-3 top-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#6B7280] transition-colors duration-(--dur-fast) hover:bg-[#F3F4F6] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#6B7280] transition-colors duration-(--dur-fast) hover:bg-[#F3F4F6] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
           >
             <X size={18} strokeWidth={2} />
           </button>
@@ -378,28 +294,7 @@ export default function SideDrawer({
             );
           })}
         </nav>
-
-        {/* Rodapé: Sair */}
-        <div className="border-t border-line p-4">
-          <button
-            type="button"
-            onClick={() => setConfirmarSair(true)}
-            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[14px] border border-danger-line bg-danger-soft px-4 text-[15px] font-semibold text-danger transition-[background-color,border-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-danger-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-danger/35 active:scale-[0.97]"
-          >
-            <LogOut size={18} />
-            Sair
-          </button>
-        </div>
       </aside>
-
-      <ConfirmDialog
-        aberto={confirmarSair}
-        titulo="Deseja sair?"
-        mensagem="Sua sessão será encerrada neste dispositivo."
-        textoConfirmar="Sair"
-        onConfirmar={() => void handleSair()}
-        onCancelar={() => setConfirmarSair(false)}
-      />
     </>
   );
 }
