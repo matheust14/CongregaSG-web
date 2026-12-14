@@ -17,7 +17,7 @@ export default function CardBoasVindas() {
   return (
     <section
       aria-label="Boas-vindas"
-      className="animate-card-in rounded-[24px] border border-line bg-white px-8 py-8 text-center shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)]"
+      className="animate-card-in rounded-[24px] border border-line bg-white px-8 py-8 text-center shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)] transition-all duration-200 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-[0_2px_4px_rgba(16,24,40,0.05),0_16px_40px_rgba(16,24,40,0.10)]"
     >
       {primeiroNome && (
         <p className="mb-1 text-sm font-medium text-brand">

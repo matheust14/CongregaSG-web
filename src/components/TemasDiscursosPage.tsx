@@ -116,7 +116,7 @@ export default function TemasDiscursosPage() {
   const termoDestaque = termoBusca.trim();
 
   return (
-    <div className="min-h-dvh bg-page">
+    <div className="animate-fade-up min-h-dvh bg-page">
       {/* Header */}
       <header className="fixed inset-x-0 top-0 z-30 border-b border-line bg-white/80 backdrop-blur-md">
         <div className="relative mx-auto flex h-16 max-w-md items-center justify-center px-4">
@@ -176,7 +176,7 @@ export default function TemasDiscursosPage() {
             {Array.from({ length: 6 }).map((_, i) => (
               <li
                 key={i}
-                className="h-[74px] animate-pulse rounded-2xl border border-slate-200 bg-white shadow-sm"
+                className="shimmer h-[74px] rounded-2xl border border-slate-200 bg-white shadow-sm"
               />
             ))}
           </ul>
@@ -227,10 +227,11 @@ export default function TemasDiscursosPage() {
               {buscando ? " encontrados" : ""}
             </p>
             <ul className="flex flex-col gap-2.5">
-              {filtrados.map((tema) => (
+              {filtrados.map((tema, idx) => (
                 <TemaCard
                   key={tema.numero}
                   tema={tema}
+                  atrasoMs={Math.min(idx, 10) * 40}
                   desabilitado={acaoPendente === tema.numero}
                   destaque={termoDestaque}
                   flash={flashNumero === tema.numero}

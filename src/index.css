@@ -27,6 +27,11 @@
   --color-danger-soft: #fdf2f2;
   --color-danger-line: #fbd5d5;
   --color-danger-hover: #fbe4e4;
+
+  /* Motion tokens */
+  --animate-fade-up: fade-up 250ms var(--ease-smooth) backwards;
+  --animate-scale-in: scale-in 400ms var(--ease-smooth) backwards;
+  --animate-float: float 4s ease-in-out infinite;
 }
 
 body {
@@ -66,8 +71,68 @@ body {
   }
 }
 
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
 .animate-card-in {
-  animation: card-in 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: card-in 350ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Skeleton com shimmer discreto (só transform/opacity-friendly) */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  animation: shimmer 1.6s ease-in-out infinite;
 }
 
 .animate-blob {

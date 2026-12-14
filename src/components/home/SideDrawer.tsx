@@ -156,7 +156,7 @@ export default function SideDrawer({
   const emRotaArranjo = location.pathname.startsWith("/arranjo-oradores");
 
   const classesItem =
-    "relative flex min-h-14 w-full items-center gap-3.5 rounded-[14px] px-4 text-left text-[15px] font-semibold transition-all duration-200 ease-out";
+    "relative flex min-h-14 w-full items-center gap-3.5 rounded-[14px] px-4 text-left text-[15px] font-semibold transition-all duration-150 ease-out";
 
   return (
     <>
@@ -178,7 +178,7 @@ export default function SideDrawer({
         aria-hidden={!aberto}
         onTouchStart={aoTocarInicio}
         onTouchEnd={aoTocarFim}
-        className={`fixed inset-y-0 left-0 z-50 flex w-[340px] max-w-[85vw] flex-col rounded-r-3xl bg-white transition-[transform,box-shadow] duration-[250ms] ease-smooth ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-[340px] max-w-[85vw] flex-col rounded-r-3xl bg-white transition-[transform,box-shadow] duration-300 ease-smooth ${
           aberto
             ? "translate-x-0 shadow-[8px_0_30px_rgba(16,24,40,0.08)]"
             : "-translate-x-full shadow-none"
@@ -231,7 +231,9 @@ export default function SideDrawer({
           className="mt-3 flex-1 overflow-y-auto px-3 pb-4"
           aria-label="Menu lateral"
         >
-          {ITENS.map((item) => {
+          {ITENS.map((item, idx) => {
+            const atraso = { animationDelay: `${Math.min(idx, 8) * 40}ms` };
+            const anim = aberto ? "animate-fade-up" : "";
             if (item.children) {
               const abertoAcordeao = expandido === item.label;
               return (
@@ -242,7 +244,8 @@ export default function SideDrawer({
                       setExpandido(abertoAcordeao ? null : item.label)
                     }
                     aria-expanded={abertoAcordeao}
-                    className={`${classesItem} ${
+                    style={atraso}
+                    className={`${classesItem} ${anim} ${
                       emRotaArranjo
                         ? "bg-brand-tint text-brand-hover"
                         : "text-ink-body hover:bg-page active:bg-line/60"
@@ -308,8 +311,9 @@ export default function SideDrawer({
                 to={item.to!}
                 end
                 onClick={onFechar}
+                style={atraso}
                 className={({ isActive }) =>
-                  `${classesItem} mb-1 ${
+                  `${classesItem} ${anim} mb-1 ${
                     isActive
                       ? "bg-brand-tint text-brand-hover"
                       : "text-ink-body hover:bg-page active:bg-line/60"

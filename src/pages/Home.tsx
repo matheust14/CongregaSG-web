@@ -10,7 +10,7 @@ export default function Home() {
   const botaoMenuRef = useRef<HTMLButtonElement>(null);
 
   return (
-    <div className="relative flex min-h-dvh flex-col bg-page">
+    <div className="animate-fade-up relative flex min-h-dvh flex-col bg-page">
       {/* Gradiente radial sutil no topo */}
       <div
         aria-hidden="true"

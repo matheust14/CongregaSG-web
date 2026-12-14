@@ -8,7 +8,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SENHA_MIN_CARACTERES = 6;
 
 const inputBase =
-  "peer h-[52px] w-full select-none scroll-mb-28 rounded-[14px] border bg-slate-50 px-4 text-base text-slate-900 placeholder:text-slate-400 transition-all duration-300 ease-smooth hover:border-slate-300 focus:bg-white focus:outline-none sm:text-sm";
+  "peer h-[52px] w-full select-none scroll-mb-28 rounded-[14px] border bg-slate-50 px-4 text-base text-slate-900 placeholder:text-slate-400 transition-all duration-150 ease-smooth hover:border-slate-300 focus:bg-white focus:outline-none sm:text-sm";
 const inputNormal =
   "border-slate-200 focus:border-blue-500 focus:bg-white focus:shadow-[0_10px_28px_-10px_rgba(37,99,235,0.35)] focus:ring-4 focus:ring-blue-500/10";
 const inputInvalid =
@@ -84,7 +84,7 @@ export default function Login() {
           <img
             src="/icon.svg"
             alt="Congregação Sul Guará"
-            className="mb-4 h-16 w-16 rounded-3xl shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5 sm:mb-6 sm:h-20 sm:w-20"
+            className="animate-float mb-4 h-16 w-16 rounded-3xl shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5 sm:mb-6 sm:h-20 sm:w-20"
           />
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
             Congregação Sul Guará
@@ -94,7 +94,7 @@ export default function Login() {
           </p>
         </div>
 
-        <div className="animate-card-in rounded-[24px] border border-slate-200/70 bg-white/80 p-6 shadow-2xl shadow-slate-900/[0.07] backdrop-blur-xl sm:p-10 [animation-delay:100ms]">
+        <div className="animate-scale-in rounded-[24px] border border-slate-200/70 bg-white/80 p-6 shadow-2xl shadow-slate-900/[0.07] backdrop-blur-xl sm:p-10">
           <h2 className="mb-6 text-center text-xl font-extrabold tracking-tight text-slate-900 sm:mb-8">
             Bem-vindo de volta
           </h2>
@@ -103,7 +103,7 @@ export default function Login() {
             <p
               role="alert"
               aria-live="polite"
-              className="animate-fade-in mb-5 rounded-2xl border border-red-100 bg-red-50/80 px-4 py-3 text-sm font-medium text-red-700"
+              className="animate-fade-up mb-5 rounded-2xl border border-red-100 bg-red-50/80 px-4 py-3 text-sm font-medium text-red-700"
             >
               {generalError}
             </p>
@@ -131,7 +131,7 @@ export default function Login() {
                 />
               </div>
               {emailMsg && (
-                <p role="alert" aria-live="polite" className="animate-fade-in mt-1.5 text-sm font-medium text-red-600">
+                <p role="alert" aria-live="polite" className="animate-fade-up mt-1.5 text-sm font-medium text-red-600">
                   {emailMsg}
                 </p>
               )}
@@ -169,12 +169,12 @@ export default function Login() {
                 </button>
               </div>
               {errors.senha && (
-                <p role="alert" aria-live="polite" className="animate-fade-in mt-1.5 text-sm font-medium text-red-600">
+                <p role="alert" aria-live="polite" className="animate-fade-up mt-1.5 text-sm font-medium text-red-600">
                   {errors.senha}
                 </p>
               )}
               {senhaCurtaMsg && (
-                <p aria-live="polite" className="animate-fade-in mt-1.5 text-sm font-medium text-amber-600">
+                <p aria-live="polite" className="animate-fade-up mt-1.5 text-sm font-medium text-amber-600">
                   {senhaCurtaMsg}
                 </p>
               )}
@@ -183,9 +183,13 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading || !podeTentar}
-              className="animate-fade-in mb-6 flex h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 text-sm font-semibold tracking-wide text-white shadow-lg shadow-blue-600/25 transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-600/30 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-lg"
+              className="animate-fade-in mb-6 flex h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 text-sm font-semibold tracking-wide text-white shadow-lg shadow-blue-600/25 transition-all duration-300 ease-smooth hover:-translate-y-px hover:shadow-xl hover:shadow-blue-600/30 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-lg"
             >
-              {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+              {loading && (
+                <span className="animate-fade-in">
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                </span>
+              )}
               {loading ? "Entrando..." : "Entrar"}
             </button>
           </form>

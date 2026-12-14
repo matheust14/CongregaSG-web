@@ -38,6 +38,7 @@ export default function TemaFormModal({
   const [erroGeral, setErroGeral] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
   const [confirmarFechar, setConfirmarFechar] = useState(false);
+  const [saindo, setSaindo] = useState(false);
   const [touched, setTouched] = useState({ numero: false, tema: false });
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const inputNumeroRef = useRef<HTMLInputElement>(null);
@@ -49,6 +50,7 @@ export default function TemaFormModal({
     setErroGeral(null);
     setSalvando(false);
     setConfirmarFechar(false);
+    setSaindo(false);
     setTouched({ numero: false, tema: false });
     setSubmitAttempted(false);
     if (modo === "editar" && tema) {
@@ -99,10 +101,20 @@ export default function TemaFormModal({
     }
   };
 
+  // Fecha com animação de saída (fade + scale) antes de desmontar
+  const fechar = () => {
+    if (saindo) return;
+    setSaindo(true);
+    window.setTimeout(() => {
+      setSaindo(false);
+      onFechar();
+    }, 180);
+  };
+
   const tentativaFechar = () => {
     if (salvando) return;
     if (sujo) setConfirmarFechar(true);
-    else onFechar();
+    else fechar();
   };
 
   useEffect(() => {
@@ -142,7 +154,7 @@ export default function TemaFormModal({
         toast("success", "Tema salvo com sucesso.");
         onSalvo?.(n);
       }
-      onFechar();
+      fechar();
     } catch (err) {
       if (err instanceof TemaExistenteError) {
         setErrors((prev) => ({ ...prev, numero: err.message }));
@@ -164,7 +176,9 @@ export default function TemaFormModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
+        className={`absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity duration-200 ${
+          saindo ? "opacity-0" : "opacity-100"
+        }`}
         onClick={tentativaFechar}
         aria-hidden="true"
       />
@@ -172,7 +186,9 @@ export default function TemaFormModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="tema-modal-title"
-        className="animate-card-in relative w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl sm:p-8"
+        className={`relative w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl transition-all duration-200 ease-out sm:p-8 ${
+          saindo ? "scale-95 opacity-0" : "animate-scale-in"
+        }`}
       >
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
@@ -319,7 +335,7 @@ export default function TemaFormModal({
         textoConfirmar="Descartar"
         onConfirmar={() => {
           setConfirmarFechar(false);
-          onFechar();
+          fechar();
         }}
         onCancelar={() => setConfirmarFechar(false)}
       />

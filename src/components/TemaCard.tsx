@@ -6,6 +6,8 @@ interface TemaCardProps {
   desabilitado: boolean;
   destaque?: string;
   flash?: boolean;
+  /** Atraso em ms para a animação de entrada em cascata. */
+  atrasoMs?: number;
   onEditar: () => void;
   onExcluir: () => void;
   onToggleBloqueio: () => void;
@@ -32,6 +34,7 @@ export default function TemaCard({
   desabilitado,
   destaque,
   flash,
+  atrasoMs = 0,
   onEditar,
   onExcluir,
   onToggleBloqueio,
@@ -39,7 +42,8 @@ export default function TemaCard({
   return (
     <li
       data-numero={tema.numero}
-      className={`flex items-center gap-3 rounded-2xl border bg-white p-3.5 shadow-sm transition-all duration-500 ${
+      style={atrasoMs > 0 ? { animationDelay: `${atrasoMs}ms` } : undefined}
+      className={`flex animate-fade-up items-center gap-3 rounded-2xl border bg-white p-3.5 shadow-sm transition-all duration-500 ${
         tema.bloqueado ? "border-slate-200 opacity-60" : "border-slate-200"
       } ${flash ? "border-brand/50 bg-brand-tint/70 ring-2 ring-brand/30" : ""}`}
     >

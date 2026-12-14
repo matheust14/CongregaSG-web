@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 
 interface ConfirmDialogProps {
@@ -20,29 +20,50 @@ export default function ConfirmDialog({
   onConfirmar,
   onCancelar,
 }: ConfirmDialogProps) {
+  const [saindo, setSaindo] = useState(false);
+
+  useEffect(() => {
+    if (aberto) setSaindo(false);
+  }, [aberto]);
+
   useEffect(() => {
     if (!aberto) return;
     const aoTeclar = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !processando) onCancelar();
+      if (e.key === "Escape" && !processando && !saindo) fechar(onCancelar);
     };
     document.addEventListener("keydown", aoTeclar);
     return () => document.removeEventListener("keydown", aoTeclar);
-  }, [aberto, processando, onCancelar]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aberto, processando, saindo]);
 
   if (!aberto) return null;
+
+  // Anima a saída (fade + scale) antes de avisar o pai
+  const fechar = (cb: () => void) => {
+    if (saindo || processando) return;
+    setSaindo(true);
+    window.setTimeout(() => {
+      setSaindo(false);
+      cb();
+    }, 160);
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
         aria-hidden="true"
-        onClick={() => !processando && onCancelar()}
-        className="absolute inset-0 bg-slate-900/50"
+        onClick={() => fechar(onCancelar)}
+        className={`absolute inset-0 bg-slate-900/50 transition-opacity duration-200 ${
+          saindo ? "opacity-0" : "opacity-100"
+        }`}
       />
       <div
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="confirm-titulo"
-        className="animate-card-in relative w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl"
+        className={`relative w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl transition-all duration-200 ease-out ${
+          saindo ? "scale-95 opacity-0" : "animate-scale-in"
+        }`}
       >
         <h2 id="confirm-titulo" className="text-lg font-bold text-ink">
           {titulo}
@@ -51,7 +72,7 @@ export default function ConfirmDialog({
         <div className="mt-6 flex justify-end gap-2.5">
           <button
             type="button"
-            onClick={onCancelar}
+            onClick={() => fechar(onCancelar)}
             disabled={processando}
             className="rounded-full px-5 py-2.5 text-sm font-semibold text-ink-soft transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-active/40 disabled:opacity-50"
           >
@@ -59,7 +80,7 @@ export default function ConfirmDialog({
           </button>
           <button
             type="button"
-            onClick={onConfirmar}
+            onClick={() => fechar(onConfirmar)}
             disabled={processando}
             className="flex items-center gap-2 rounded-full bg-danger px-5 py-2.5 text-sm font-bold text-white transition-all hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/50 active:scale-[0.98] disabled:opacity-60"
           >
