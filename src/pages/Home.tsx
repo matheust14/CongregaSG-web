@@ -76,13 +76,6 @@ export default function Home() {
             >
               Seja bem-vindo{primeiroNome ? `, ${primeiroNome}` : ""}!
             </h1>
-            <p
-              className="animate-fade-up mt-4 max-w-[60ch] text-[clamp(1rem,0.9rem+0.5vw,1.25rem)] leading-relaxed text-ink-soft"
-              style={{ animationDelay: "180ms" }}
-            >
-              Gerencie o arranjo de oradores e os temas de discursos da
-              congregação em um só lugar.
-            </p>
           </div>
         </section>
       </main>
