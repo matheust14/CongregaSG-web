@@ -123,6 +123,17 @@ export default function TemasDiscursosPage() {
     else navigate("/");
   };
 
+  const desfazerToggle = async (tema: Tema) => {
+    try {
+      // alternarBloqueio grava !tema.bloqueado — passar o flag invertido
+      // faz o servidor gravar o valor original (reverte a ação).
+      await toggleBloqueio({ ...tema, bloqueado: !tema.bloqueado });
+      toast("info", "Alteração desfeita.");
+    } catch (e) {
+      toast("error", mensagemErroFirestore(e));
+    }
+  };
+
   const handleToggle = async (tema: Tema) => {
     setAcaoPendente(tema.numero);
     try {
@@ -130,6 +141,12 @@ export default function TemasDiscursosPage() {
       toast(
         "success",
         tema.bloqueado ? "Tema desbloqueado." : "Tema bloqueado.",
+        {
+          action: {
+            label: "Desfazer",
+            onClick: () => void desfazerToggle(tema),
+          },
+        },
       );
     } catch (e) {
       toast("error", mensagemErroFirestore(e));
@@ -201,7 +218,7 @@ export default function TemasDiscursosPage() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-md flex-col gap-4 px-4 pb-10 pt-24">
+      <main className="mx-auto flex w-full max-w-md flex-col gap-4 px-4 pb-[140px] pt-24">
         {/* Abas */}
         <div
           role="tablist"

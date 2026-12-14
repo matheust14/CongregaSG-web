@@ -28,7 +28,9 @@ const classeIcone = "shrink-0";
 export default function BottomNav() {
   const location = useLocation();
   const [painelAberto, setPainelAberto] = useState(false);
+  const [visivel, setVisivel] = useState(true);
   const navRef = useRef<HTMLDivElement>(null);
+  const ultimoY = useRef(0);
 
   const emInicio = location.pathname === "/";
   const emArranjo = location.pathname.startsWith("/arranjo-oradores");
@@ -41,6 +43,19 @@ export default function BottomNav() {
       : emInicio
         ? "inicio"
         : null;
+
+  // Esconde ao rolar para baixo e reexibe ao rolar para cima
+  useEffect(() => {
+    ultimoY.current = window.scrollY;
+    const aoRolar = () => {
+      const y = window.scrollY;
+      if (y <= 24) setVisivel(true);
+      else setVisivel(y < ultimoY.current);
+      ultimoY.current = y;
+    };
+    window.addEventListener("scroll", aoRolar, { passive: true });
+    return () => window.removeEventListener("scroll", aoRolar);
+  }, []);
 
   // Fecha o mini painel ao navegar
   useEffect(() => {
@@ -67,14 +82,26 @@ export default function BottomNav() {
   }, [painelAberto]);
 
   return (
-    <nav
-      aria-label="Navegação principal"
-      className="pointer-events-none fixed inset-x-0 bottom-[calc(16px+env(safe-area-inset-bottom))] z-40 flex justify-center px-4"
-    >
+    <>
+      {/* Camada de proteção: bloqueia toques acidentais na faixa inferior */}
       <div
-        ref={navRef}
-        className="pointer-events-auto relative flex items-center gap-1 rounded-[28px] border border-white/60 bg-white/70 p-1.5 shadow-[0_8px_30px_rgba(43,127,212,0.18),0_2px_8px_rgba(16,24,40,0.06)] backdrop-blur-xl"
+        aria-hidden="true"
+        className={`pointer-events-auto fixed inset-x-0 bottom-0 z-30 h-[150px] bg-gradient-to-t from-page to-transparent transition-opacity duration-(--dur-base) ease-(--ease-out) ${
+          visivel ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
+      <nav
+        aria-label="Navegação principal"
+        className={`pointer-events-none fixed inset-x-0 bottom-[calc(16px+env(safe-area-inset-bottom))] z-40 flex justify-center px-4 transition-[transform,opacity] duration-(--dur-base) ease-(--ease-out) ${
+          visivel
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none -translate-y-24 opacity-0"
+        }`}
       >
+        <div
+          ref={navRef}
+          className={`${visivel ? "pointer-events-auto" : ""} relative flex items-center gap-1 rounded-[28px] border border-white/60 bg-white/70 p-1.5 shadow-[0_8px_30px_rgba(43,127,212,0.18),0_2px_8px_rgba(16,24,40,0.06)] backdrop-blur-xl`}
+        >
         <NavLink
           to="/"
           end
@@ -126,6 +153,7 @@ export default function BottomNav() {
           )}
         </div>
       </div>
-    </nav>
+      </nav>
+    </>
   );
 }
