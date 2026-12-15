@@ -312,17 +312,17 @@ textarea,
   font-size: 16px;
   font-weight: 700;
   color: #fff;
-  background: linear-gradient(90deg, #1d4ed8, #2563eb, #3b82f6);
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+  background: var(--color-brand);
+  box-shadow: 0 8px 20px rgba(74, 144, 217, 0.28);
   cursor: pointer;
   transition:
     transform 150ms ease-out,
-    filter 150ms ease-out,
+    background-color 150ms ease-out,
     opacity 150ms ease-out;
 }
 
 .sheet-confirm:hover {
-  filter: brightness(1.08);
+  background: var(--color-brand-hover);
 }
 
 .sheet-confirm:active {

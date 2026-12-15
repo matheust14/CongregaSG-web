@@ -303,7 +303,7 @@ export default function TemaFormModal({
             <button
               type="submit"
               disabled={salvando}
-              className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-600/25 transition-[filter,transform] duration-(--dur-fast) ease-(--ease-out) hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/25 transition-[background-color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {salvando && <Loader2 className="h-4 w-4 animate-spin" />}
               {salvando ? "Salvando..." : modo === "criar" ? "Criar tema" : "Salvar"}
