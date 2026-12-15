@@ -112,7 +112,7 @@ export default function ProfileMenu({
         >
           {/* Cabeçalho do perfil */}
           <div className="flex items-center gap-3 px-1 pb-3">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[linear-gradient(135deg,#3B9BE8,#1E6FC0)] text-base font-semibold text-white">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[linear-gradient(135deg,#3B9BE8,#1E6FC0)] text-base font-semibold text-white">
               {loading ? (
                 <span className="h-full w-full animate-pulse bg-white/30" />
               ) : fotoUrl ? (
@@ -125,7 +125,7 @@ export default function ProfileMenu({
               <p className="break-words text-[15px] font-bold leading-snug text-ink">
                 {nome}
               </p>
-              <p className="break-all text-xs leading-snug text-ink-soft">
+              <p className="break-words text-xs leading-snug text-ink-soft">
                 {email}
               </p>
             </div>

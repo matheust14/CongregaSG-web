@@ -38,12 +38,12 @@ export default function HomeHeader({
             aria-label="Abrir menu do perfil"
             aria-haspopup="menu"
             aria-expanded={perfilAberto}
-            className="flex h-10 items-center gap-1 rounded-2xl py-1 pl-1 pr-1.5 transition-colors duration-(--dur-fast) ease-(--ease-out) hover:bg-page focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+            className="flex h-10 items-center gap-1 rounded-xl py-1 pl-1 pr-1.5 transition-colors duration-(--dur-fast) ease-(--ease-out) hover:bg-page focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
           >
             {loading ? (
-              <span className="h-9 w-9 animate-pulse rounded-2xl bg-slate-200" />
+              <span className="h-9 w-9 animate-pulse rounded-xl bg-slate-200" />
             ) : (
-              <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#3B9BE8,#1E6FC0)] text-sm font-semibold text-white">
+              <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-[linear-gradient(135deg,#3B9BE8,#1E6FC0)] text-sm font-semibold text-white">
                 {fotoUrl ? (
                   <img src={fotoUrl} alt="" className="h-full w-full object-cover" />
                 ) : (
