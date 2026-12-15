@@ -40,7 +40,7 @@ export default function DiagnosticoPage() {
     return (
       <div className="min-h-dvh bg-page">
         <header className="fixed inset-x-0 top-0 z-30 border-b border-line bg-white/80 backdrop-blur-md">
-          <div className="mx-auto flex h-16 w-full max-w-md items-center gap-3 px-4">
+          <div className="flex h-16 w-full items-center gap-3 px-4">
             <button
               type="button"
               onClick={() => navigate("/")}
@@ -68,7 +68,7 @@ export default function DiagnosticoPage() {
   return (
     <div className="min-h-dvh bg-page">
       <header className="fixed inset-x-0 top-0 z-30 border-b border-line bg-white/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 w-full max-w-md items-center gap-3 px-4">
+        <div className="flex h-16 w-full items-center gap-3 px-4">
           <button
             type="button"
             onClick={() => navigate("/")}
