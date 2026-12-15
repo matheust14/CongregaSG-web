@@ -1,55 +1,11 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // O SPA só pode acessar o próprio documento em "usuarios",
-    // cujo ID é o e-mail normalizado (minúsculo) do usuário autenticado.
-    function isOwnerDoc(email) {
-      return request.auth != null
-        && request.auth.token.email != null
-        && email == request.auth.token.email.lower();
-    }
-
-    match /usuarios/{email} {
-      // Leitura: apenas o próprio documento (sem listagem da coleção).
-      allow get: if isOwnerDoc(email);
-      allow list: if false;
-
-      // Escrita: apenas o campo "ultimoAcesso" do próprio documento.
-      // Nenhum outro campo pode ser criado, alterado ou removido pelo SPA.
-      allow update: if isOwnerDoc(email)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ultimoAcesso']);
-
-      allow create, delete: if false;
-    }
-
-    // Módulo Arranjo de Oradores — temas de discursos.
-    // Qualquer usuário autenticado (já validado pelo SPA via "usuarios")
-    // pode ler, criar, editar e excluir temas.
-    match /temas_discursos/{id} {
-      allow read, write: if request.auth != null;
-    }
-
-    // Módulo Arranjo de Oradores — oradores locais.
-    // Qualquer usuário autenticado pode ler/escrever.
-    match /oradores_locais/{id} {
-      allow read, write: if request.auth != null;
-    }
-
-    // Publicadores: o SPA apenas lê (cadastro/edição fica fora do app).
-    match /publicadores/{id} {
-      allow read: if request.auth != null;
-      allow write: if false;
-    }
-
-    // Verificação de saúde do app (diagnóstico). Uso interno do SPA.
-    match /_healthcheck/{id} {
-      allow read, write: if request.auth != null;
-    }
-
-    // Qualquer outra coleção/documento é negado.
+    // Permite leitura e escrita apenas para usuários autenticados
     match /{document=**} {
-      allow read, write: if false;
+      allow read, write: if request.auth != null;
     }
   }
 }
