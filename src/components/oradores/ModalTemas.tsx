@@ -91,7 +91,7 @@ export default function ModalTemas({
       aberto={aberto}
       onFechar={onFechar}
       rotulo="Selecionar temas"
-      className="max-w-md overflow-hidden p-0"
+      className="max-w-[560px] p-0"
     >
       {/* Cabeçalho fixo: título + contador + busca */}
       <div className="shrink-0 px-5 pb-3 pt-1">

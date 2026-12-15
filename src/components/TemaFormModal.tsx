@@ -173,7 +173,7 @@ export default function TemaFormModal({
       rotulo={modo === "criar" ? "Novo tema" : "Editar tema"}
       className="max-w-md p-6 sm:p-8"
     >
-        <div className="mb-6 flex items-start justify-between gap-4">
+        <div className="mb-6 flex shrink-0 items-start justify-between gap-4">
           <div>
             <h2
               id="tema-modal-title"
@@ -198,6 +198,7 @@ export default function TemaFormModal({
           </button>
         </div>
 
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
         {erroGeral && (
           <p
             role="alert"
@@ -309,6 +310,7 @@ export default function TemaFormModal({
             </button>
           </div>
         </form>
+        </div>
     </BottomSheet>
 
       <ConfirmDialog

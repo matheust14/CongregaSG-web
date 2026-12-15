@@ -82,7 +82,7 @@ export default function BottomSheet({
         role={role}
         aria-modal="true"
         aria-label={rotulo}
-        className={`relative flex max-h-[85dvh] w-full flex-col overflow-y-auto rounded-t-[28px] bg-white shadow-2xl ${className}`}
+        className={`relative flex max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-[28px] bg-white shadow-2xl ${className}`}
         style={{
           transform: visivel ? "translateY(0)" : "translateY(100%)",
           opacity: visivel ? 1 : 0,
