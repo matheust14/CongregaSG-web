@@ -138,10 +138,12 @@ export default function TemasDiscursosPage() {
     setAcaoPendente(tema.numero);
     try {
       await toggleBloqueio(tema);
+      const bloqueadoAgora = !tema.bloqueado;
       toast(
-        "success",
-        tema.bloqueado ? "Tema desbloqueado." : "Tema bloqueado.",
+        bloqueadoAgora ? "warning" : "success",
+        bloqueadoAgora ? "Tema bloqueado." : "Tema desbloqueado.",
         {
+          icone: bloqueadoAgora ? "lock" : "unlock",
           action: {
             label: "Desfazer",
             onClick: () => void desfazerToggle(tema),
