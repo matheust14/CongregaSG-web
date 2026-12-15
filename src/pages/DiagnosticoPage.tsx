@@ -40,12 +40,12 @@ export default function DiagnosticoPage() {
     return (
       <div className="min-h-dvh bg-page">
         <header className="fixed inset-x-0 top-0 z-30 border-b border-line bg-white/80 backdrop-blur-md">
-          <div className="flex h-16 w-full max-w-md items-center gap-3 px-4">
+          <div className="relative mx-auto flex h-16 max-w-md items-center justify-center px-4">
             <button
               type="button"
               onClick={() => navigate("/")}
               aria-label="Voltar"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] text-ink transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-brand-tint hover:text-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
+              className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[14px] text-ink transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-brand-tint hover:text-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
             >
               <ArrowLeft size={20} strokeWidth={2} />
             </button>
@@ -54,7 +54,7 @@ export default function DiagnosticoPage() {
             </h1>
           </div>
         </header>
-        <main className="flex min-h-dvh w-full max-w-md flex-col items-start justify-center gap-3 px-6 pt-16 text-left">
+        <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center gap-3 px-6 pt-16 text-center">
           <XCircle size={36} className="text-slate-300" />
           <p className="text-base font-bold text-ink">Acesso restrito</p>
           <p className="text-sm text-slate-500">
@@ -68,12 +68,12 @@ export default function DiagnosticoPage() {
   return (
     <div className="min-h-dvh bg-page">
       <header className="fixed inset-x-0 top-0 z-30 border-b border-line bg-white/80 backdrop-blur-md">
-        <div className="flex h-16 w-full max-w-md items-center gap-3 px-4">
+        <div className="relative mx-auto flex h-16 max-w-md items-center justify-center px-4">
           <button
             type="button"
             onClick={() => navigate("/")}
             aria-label="Voltar"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] text-ink transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-brand-tint hover:text-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
+            className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[14px] text-ink transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-brand-tint hover:text-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
           >
             <ArrowLeft size={20} strokeWidth={2} />
           </button>
@@ -83,7 +83,7 @@ export default function DiagnosticoPage() {
         </div>
       </header>
 
-      <main className="flex w-full max-w-md flex-col gap-4 px-4 pb-10 pt-24">
+      <main className="mx-auto flex w-full max-w-md flex-col gap-4 px-4 pb-10 pt-24">
         <button
           type="button"
           onClick={() => void executar()}
@@ -99,7 +99,7 @@ export default function DiagnosticoPage() {
         </button>
 
         {resultados === null ? (
-          <div className="flex flex-col items-start gap-3 rounded-3xl border border-slate-200 bg-white px-6 py-10 text-left shadow-sm">
+          <div className="flex flex-col items-center gap-3 rounded-3xl border border-slate-200 bg-white px-6 py-10 text-center shadow-sm">
             <Loader2 size={28} className="animate-spin text-brand" />
             <p className="text-sm text-slate-500">
               Executando verificação de saúde...
