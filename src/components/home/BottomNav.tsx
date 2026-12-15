@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
-import { FileText, Home, Mic, type LucideIcon } from "lucide-react";
+import { FileText, Home, Mic, Users, type LucideIcon } from "lucide-react";
 
 interface SubItem {
   label: string;
@@ -13,6 +13,11 @@ const SUBITENS: SubItem[] = [
     label: "Temas de discursos",
     to: "/arranjo-oradores/temas",
     Icon: FileText,
+  },
+  {
+    label: "Oradores locais",
+    to: "/arranjo-oradores/oradores",
+    Icon: Users,
   },
 ];
 

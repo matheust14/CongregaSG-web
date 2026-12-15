@@ -30,6 +30,18 @@ service cloud.firestore {
       allow read, write: if request.auth != null;
     }
 
+    // Módulo Arranjo de Oradores — oradores locais.
+    // Qualquer usuário autenticado pode ler/escrever.
+    match /oradores_locais/{id} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Publicadores: o SPA apenas lê (cadastro/edição fica fora do app).
+    match /publicadores/{id} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
     // Verificação de saúde do app (diagnóstico). Uso interno do SPA.
     match /_healthcheck/{id} {
       allow read, write: if request.auth != null;
