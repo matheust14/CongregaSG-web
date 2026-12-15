@@ -7,6 +7,7 @@ import {
   mensagemErroFirestore,
 } from "../services/temasService";
 import { useToast } from "./Toast";
+import BottomSheet from "./BottomSheet";
 import ConfirmDialog from "./ConfirmDialog";
 import type { Tema } from "../types/tema";
 
@@ -38,7 +39,6 @@ export default function TemaFormModal({
   const [erroGeral, setErroGeral] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
   const [confirmarFechar, setConfirmarFechar] = useState(false);
-  const [saindo, setSaindo] = useState(false);
   const [touched, setTouched] = useState({ numero: false, tema: false });
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const inputNumeroRef = useRef<HTMLInputElement>(null);
@@ -50,7 +50,6 @@ export default function TemaFormModal({
     setErroGeral(null);
     setSalvando(false);
     setConfirmarFechar(false);
-    setSaindo(false);
     setTouched({ numero: false, tema: false });
     setSubmitAttempted(false);
     if (modo === "editar" && tema) {
@@ -101,14 +100,9 @@ export default function TemaFormModal({
     }
   };
 
-  // Fecha com animação de saída (fade + scale) antes de desmontar
+  // O BottomSheet cuida da animação de saída
   const fechar = () => {
-    if (saindo) return;
-    setSaindo(true);
-    window.setTimeout(() => {
-      setSaindo(false);
-      onFechar();
-    }, 180);
+    onFechar();
   };
 
   const tentativaFechar = () => {
@@ -130,8 +124,6 @@ export default function TemaFormModal({
     return () => window.removeEventListener("keydown", onKey, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [aberto, salvando, sujo, confirmarFechar]);
-
-  if (!aberto) return null;
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -174,22 +166,13 @@ export default function TemaFormModal({
     }`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div
-        className={`absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity duration-(--dur-base) ease-(--ease-out) ${
-          saindo ? "opacity-0" : "opacity-100"
-        }`}
-        onClick={tentativaFechar}
-        aria-hidden="true"
-      />
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="tema-modal-title"
-        className={`relative w-full max-w-md will-change-transform rounded-3xl bg-white p-6 shadow-2xl transition-[transform,opacity] duration-(--dur-fast) ease-(--ease-out) sm:p-8 ${
-          saindo ? "scale-95 opacity-0" : "animate-scale-in"
-        }`}
-      >
+    <>
+    <BottomSheet
+      aberto={aberto}
+      onFechar={tentativaFechar}
+      rotulo={modo === "criar" ? "Novo tema" : "Editar tema"}
+      className="max-w-md p-6 sm:p-8"
+    >
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
             <h2
@@ -326,7 +309,7 @@ export default function TemaFormModal({
             </button>
           </div>
         </form>
-      </div>
+    </BottomSheet>
 
       <ConfirmDialog
         aberto={confirmarFechar}
@@ -339,6 +322,6 @@ export default function TemaFormModal({
         }}
         onCancelar={() => setConfirmarFechar(false)}
       />
-    </div>
+    </>
   );
 }

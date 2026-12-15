@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Loader2 } from "lucide-react";
+import BottomSheet from "./BottomSheet";
 
 interface ConfirmDialogProps {
   aberto: boolean;
@@ -20,52 +21,31 @@ export default function ConfirmDialog({
   onConfirmar,
   onCancelar,
 }: ConfirmDialogProps) {
-  const [saindo, setSaindo] = useState(false);
-
-  useEffect(() => {
-    if (aberto) setSaindo(false);
-  }, [aberto]);
-
   useEffect(() => {
     if (!aberto) return;
     const aoTeclar = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !processando && !saindo) fechar(onCancelar);
+      if (e.key === "Escape" && !processando) fechar(onCancelar);
     };
     document.addEventListener("keydown", aoTeclar);
     return () => document.removeEventListener("keydown", aoTeclar);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [aberto, processando, saindo]);
+  }, [aberto, processando]);
 
-  if (!aberto) return null;
-
-  // Anima a saída (fade + scale) antes de avisar o pai
+  // O BottomSheet cuida da animação de saída; aqui só respeitamos o "processando"
   const fechar = (cb: () => void) => {
-    if (saindo || processando) return;
-    setSaindo(true);
-    window.setTimeout(() => {
-      setSaindo(false);
-      cb();
-    }, 160);
+    if (processando) return;
+    cb();
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div
-        aria-hidden="true"
-        onClick={() => fechar(onCancelar)}
-        className={`absolute inset-0 bg-slate-900/50 transition-opacity duration-(--dur-base) ease-(--ease-out) ${
-          saindo ? "opacity-0" : "opacity-100"
-        }`}
-      />
-      <div
-        role="alertdialog"
-        aria-modal="true"
-        aria-labelledby="confirm-titulo"
-        className={`relative w-full max-w-sm will-change-transform rounded-3xl bg-white p-6 shadow-2xl transition-[transform,opacity] duration-(--dur-fast) ease-(--ease-out) ${
-          saindo ? "scale-95 opacity-0" : "animate-scale-in"
-        }`}
-      >
-        <h2 id="confirm-titulo" className="text-lg font-bold text-ink">
+    <BottomSheet
+      aberto={aberto}
+      onFechar={() => fechar(onCancelar)}
+      rotulo={titulo}
+      role="alertdialog"
+      className="max-w-sm p-6"
+    >
+        <h2 className="text-lg font-bold text-ink">
           {titulo}
         </h2>
         <p className="mt-2 text-sm text-slate-600">{mensagem}</p>
@@ -88,7 +68,6 @@ export default function ConfirmDialog({
             {textoConfirmar}
           </button>
         </div>
-      </div>
-    </div>
+    </BottomSheet>
   );
 }

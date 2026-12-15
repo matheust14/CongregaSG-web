@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Check, FileText, Search, SearchX, X } from "lucide-react";
+import BottomSheet from "../BottomSheet";
 import { normalizarTexto } from "../../utils/normalizarTexto";
 import type { Tema } from "../../types/tema";
 
@@ -66,22 +67,14 @@ export default function ModalTemas({
     onFechar();
   };
 
-  if (!aberto) return null;
-
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
-      <div
-        className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
-        onClick={onFechar}
-        aria-hidden="true"
-      />
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Selecionar temas"
-        className="relative flex max-h-[80dvh] w-full max-w-md flex-col rounded-t-3xl bg-white p-5 shadow-2xl animate-scale-in sm:rounded-3xl"
-      >
-        <div className="mb-4 flex items-center justify-between gap-3">
+    <BottomSheet
+      aberto={aberto}
+      onFechar={onFechar}
+      rotulo="Selecionar temas"
+      className="max-w-md p-5"
+    >
+        <div className="mb-4 flex shrink-0 items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-extrabold tracking-tight text-ink">
               Selecionar temas
@@ -100,7 +93,7 @@ export default function ModalTemas({
           </button>
         </div>
 
-        <div className="relative mb-3">
+        <div className="relative mb-3 shrink-0">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             type="search"
@@ -113,7 +106,7 @@ export default function ModalTemas({
           />
         </div>
 
-        <ul className="flex-1 overflow-y-auto">
+        <ul className="min-h-0 flex-1 overflow-y-auto">
           {filtrados.length === 0 ? (
             <li className="flex flex-col items-center px-6 py-10 text-center">
               <SearchX size={32} className="mb-2 text-slate-300" />
@@ -170,7 +163,6 @@ export default function ModalTemas({
           <FileText size={17} />
           Concluir ({sel.size})
         </button>
-      </div>
-    </div>
+    </BottomSheet>
   );
 }
