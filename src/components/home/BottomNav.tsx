@@ -172,7 +172,7 @@ export default function BottomNav() {
                     `flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-sm font-semibold transition-colors duration-(--dur-fast) ${
                       isActive
                         ? "bg-brand-tint text-[#2b7bd6]"
-                        : "text-ink-body hover:bg-page"
+                        : "text-ink-body hover:bg-brand-tint hover:text-[#2b7bd6]"
                     }`
                   }
                 >
