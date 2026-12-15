@@ -25,6 +25,7 @@ import {
 } from "../services/temasService";
 import { useToast } from "./Toast";
 import TemaCard from "./TemaCard";
+import TemaDetalheSheet from "./TemaDetalheSheet";
 import TemaFormModal from "./TemaFormModal";
 import ConfirmDialog from "./ConfirmDialog";
 import type { Tema } from "../types/tema";
@@ -47,6 +48,7 @@ export default function TemasDiscursosPage() {
   const [aba, setAba] = useState<"cadastrar" | "temas">("cadastrar");
   const [editando, setEditando] = useState<Tema | null>(null);
   const [excluindo, setExcluindo] = useState<Tema | null>(null);
+  const [detalhe, setDetalhe] = useState<Tema | null>(null);
   const [acaoPendente, setAcaoPendente] = useState<number | null>(null);
   const [flashNumero, setFlashNumero] = useState<number | null>(null);
   const flashTimer = useRef<number | null>(null);
@@ -458,6 +460,7 @@ export default function TemasDiscursosPage() {
                   onEditar={() => setEditando(tema)}
                   onExcluir={() => setExcluindo(tema)}
                   onToggleBloqueio={() => void handleToggle(tema)}
+                  onAbrir={() => setDetalhe(tema)}
                 />
               ))}
             </ul>
@@ -466,6 +469,12 @@ export default function TemasDiscursosPage() {
           </>
         )}
       </main>
+
+      <TemaDetalheSheet
+        aberto={detalhe !== null}
+        tema={detalhe}
+        onFechar={() => setDetalhe(null)}
+      />
 
       <TemaFormModal
         aberto={editando !== null}
