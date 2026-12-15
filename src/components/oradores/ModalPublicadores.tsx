@@ -43,7 +43,7 @@ export default function ModalPublicadores({
       aberto={aberto}
       onFechar={onFechar}
       rotulo="Selecionar irmão"
-      className="max-w-md p-5"
+      className="max-w-[560px] p-5"
     >
         <div className="mb-4 flex shrink-0 items-center justify-between gap-3">
           <div>
@@ -79,7 +79,7 @@ export default function ModalPublicadores({
 
         <ul className="min-h-0 flex-1 overflow-y-auto">
           {filtrados.length === 0 ? (
-            <li className="flex flex-col items-center px-6 py-10 text-center">
+            <li className="flex min-h-full flex-col items-center justify-center px-6 py-10 text-center">
               <SearchX size={32} className="mb-2 text-slate-300" />
               <p className="text-sm font-semibold text-ink">
                 Nenhum publicador encontrado

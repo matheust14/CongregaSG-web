@@ -43,7 +43,7 @@ export default function ConfirmDialog({
       onFechar={() => fechar(onCancelar)}
       rotulo={titulo}
       role="alertdialog"
-      className="max-w-sm p-6"
+      className="max-w-sm justify-center p-6"
     >
         <h2 className="text-lg font-bold text-ink">
           {titulo}

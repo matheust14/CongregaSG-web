@@ -251,8 +251,10 @@ textarea,
   flex-direction: column;
   width: 100%;
   max-width: 560px;
-  height: auto;
-  max-height: 90dvh;
+  height: 85vh;
+  height: 85dvh;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
   background: #fff;
   border-radius: 28px 28px 0 0;
   overflow: hidden;

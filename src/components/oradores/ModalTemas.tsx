@@ -193,7 +193,7 @@ export default function ModalTemas({
             className="scrollbar-fina"
           >
             {filtrados.length === 0 ? (
-              <li className="flex flex-col items-center px-6 py-10 text-center">
+              <li className="flex min-h-full flex-col items-center justify-center px-6 py-10 text-center">
                 <SearchX size={32} className="mb-2 text-slate-300" />
                 <p className="text-sm font-semibold text-ink">
                   Nenhum tema encontrado
