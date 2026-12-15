@@ -10,3 +10,7 @@ dist
 serviceAccount*.json
 adminsdk-*.json
 *-firebase-adminsdk-*.json
+
+# Exports de dados pessoais — nunca versionar
+publicadores.json
+oradores_locais.json
