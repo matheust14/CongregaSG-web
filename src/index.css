@@ -224,6 +224,107 @@ body {
   background: #9fb0cc;
 }
 
+/* ===== Bottom sheet "Selecionar temas" ===== */
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  max-height: 90dvh;
+  background: #fff;
+  border-radius: 28px 28px 0 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.sheet-grip {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: #d5dbe6;
+  margin: 0 auto 10px;
+  flex: 0 0 auto;
+}
+
+.sheet-header {
+  flex: 0 0 auto;
+  padding: 0 24px 8px;
+}
+
+.sheet-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet-list > ul {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 24px;
+}
+
+.sheet-footer {
+  flex: 0 0 auto;
+  position: static;
+  background: #fff;
+  border-top: 1px solid #eef1f5;
+  padding: 14px 24px calc(20px + env(safe-area-inset-bottom));
+}
+
+.sheet-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 56px;
+  border: none;
+  border-radius: 18px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(90deg, #1d4ed8, #2563eb, #3b82f6);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+  cursor: pointer;
+  transition:
+    transform 150ms ease-out,
+    filter 150ms ease-out,
+    opacity 150ms ease-out;
+}
+
+.sheet-confirm:hover {
+  filter: brightness(1.08);
+}
+
+.sheet-confirm:active {
+  transform: scale(0.98);
+}
+
+.sheet-confirm:focus-visible {
+  outline: 3px solid rgba(59, 130, 246, 0.4);
+  outline-offset: 2px;
+}
+
+.sheet-confirm.is-empty {
+  opacity: 0.6;
+}
+
 input::placeholder {
   user-select: none;
   -webkit-user-select: none;
