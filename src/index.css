@@ -201,6 +201,29 @@ body {
   animation: dropdown-in 180ms var(--ease-out) backwards;
 }
 
+/* Scrollbar fina e discreta */
+.scrollbar-fina {
+  scrollbar-width: thin;
+  scrollbar-color: #b9c6dd transparent;
+}
+
+.scrollbar-fina::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollbar-fina::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-fina::-webkit-scrollbar-thumb {
+  background: #b9c6dd;
+  border-radius: 999px;
+}
+
+.scrollbar-fina::-webkit-scrollbar-thumb:hover {
+  background: #9fb0cc;
+}
+
 input::placeholder {
   user-select: none;
   -webkit-user-select: none;
