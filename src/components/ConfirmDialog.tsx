@@ -49,12 +49,12 @@ export default function ConfirmDialog({
           {titulo}
         </h2>
         <p className="mt-2 text-sm text-slate-600">{mensagem}</p>
-        <div className="mt-6 flex justify-end gap-2.5">
+        <div className="mt-6 flex gap-2.5">
           <button
             type="button"
             onClick={() => fechar(onCancelar)}
             disabled={processando}
-            className="rounded-full px-5 py-2.5 text-sm font-semibold text-ink-soft transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-active/40 disabled:opacity-50"
+            className="flex-1 rounded-full px-5 py-2.5 text-center text-sm font-semibold text-ink-soft transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-active/40 disabled:opacity-50"
           >
             Cancelar
           </button>
@@ -62,7 +62,7 @@ export default function ConfirmDialog({
             type="button"
             onClick={() => fechar(onConfirmar)}
             disabled={processando}
-            className="flex items-center gap-2 rounded-full bg-danger px-5 py-2.5 text-sm font-bold text-white transition-[background-color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/50 active:scale-[0.97] disabled:opacity-60"
+            className="flex flex-1 items-center justify-center gap-2 rounded-full bg-danger px-5 py-2.5 text-sm font-bold text-white transition-[background-color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/50 active:scale-[0.97] disabled:opacity-60"
           >
             {processando && <Loader2 size={15} className="animate-spin" />}
             {textoConfirmar}

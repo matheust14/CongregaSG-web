@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 interface BottomSheetProps {
   aberto: boolean;
@@ -63,7 +64,10 @@ export default function BottomSheet({
 
   if (!montado) return null;
 
-  return (
+  // Portal para o body: garante position:fixed relativo à viewport mesmo
+  // quando o modal é renderizado dentro de header/menu com backdrop-filter,
+  // transform ou overflow.
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center">
       <div
         aria-hidden="true"
@@ -96,6 +100,7 @@ export default function BottomSheet({
           style={{ height: "env(safe-area-inset-bottom)" }}
         />
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
