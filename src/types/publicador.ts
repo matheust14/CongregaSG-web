@@ -9,13 +9,14 @@ export interface Publicador {
   restritoPartes?: boolean;
 }
 
-/** true quando o campo sexo indica masculino (tolera variações de caixa). */
+/** true quando o campo sexo indica masculino (tolera "M", "Masculino", variações de caixa). */
 export function ehMasculino(p: Publicador): boolean {
-  return String(p.sexo ?? "")
+  const s = String(p.sexo ?? "")
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .includes("masc");
+    .trim()
+    .toLowerCase();
+  return s === "m" || s.includes("masc");
 }
 
 /** Normaliza o campo tipo (string ou array) para lista maiúscula sem espaços. */
