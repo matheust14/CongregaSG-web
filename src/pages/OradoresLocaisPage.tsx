@@ -217,12 +217,12 @@ export default function OradoresLocaisPage() {
     <div className="animate-fade-up min-h-dvh bg-page">
       {/* Header */}
       <header className="fixed inset-x-0 top-0 z-30 border-b border-line bg-white/80 backdrop-blur-md">
-        <div className="relative mx-auto flex h-16 max-w-md items-center justify-center px-4">
+        <div className="flex h-16 w-full max-w-md items-center gap-3 px-4">
           <button
             type="button"
             onClick={aoVoltar}
             aria-label="Voltar"
-            className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[14px] text-ink transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-brand-tint hover:text-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] text-ink transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-brand-tint hover:text-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
           >
             <ArrowLeft size={20} strokeWidth={2} />
           </button>
@@ -232,7 +232,7 @@ export default function OradoresLocaisPage() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-md flex-col gap-4 px-4 pb-[140px] pt-24">
+      <main className="flex w-full max-w-md flex-col gap-4 px-4 pb-[140px] pt-24">
         {/* Abas */}
         <div
           role="tablist"
@@ -264,7 +264,7 @@ export default function OradoresLocaisPage() {
         </div>
 
         {erroCarga && (
-          <div className="flex flex-col items-center rounded-3xl border border-red-100 bg-red-50/60 px-6 py-10 text-center">
+          <div className="flex flex-col items-start rounded-3xl border border-red-100 bg-red-50/60 px-6 py-10 text-left">
             <p className="text-sm font-medium text-red-700">{erroCarga}</p>
             <button
               type="button"
@@ -366,7 +366,7 @@ export default function OradoresLocaisPage() {
                   ))}
                 </ul>
               ) : (
-                <p className="mt-3 rounded-2xl border border-dashed border-line px-4 py-3 text-center text-xs font-medium text-ink-faint">
+                <p className="mt-3 rounded-2xl border border-dashed border-line px-4 py-3 text-left text-xs font-medium text-ink-faint">
                   Nenhum tema selecionado.
                 </p>
               )}
@@ -430,7 +430,7 @@ export default function OradoresLocaisPage() {
                 ))}
               </ul>
             ) : oradores.length === 0 ? (
-              <div className="flex flex-col items-center rounded-3xl border border-slate-200 bg-white px-6 py-12 text-center shadow-sm">
+              <div className="flex flex-col items-start rounded-3xl border border-slate-200 bg-white px-6 py-12 text-left shadow-sm">
                 <Users size={36} className="mb-3 text-slate-300" />
                 <h2 className="text-base font-bold text-ink">
                   Nenhum orador cadastrado
