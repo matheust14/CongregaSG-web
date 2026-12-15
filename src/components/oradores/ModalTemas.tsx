@@ -134,7 +134,9 @@ export default function ModalTemas({
         aria-label="Selecionar temas"
         onClick={(e) => e.stopPropagation()}
         style={{
-          transform: visivel ? "translateY(0)" : "translateY(100%)",
+          transform: visivel
+            ? "translateY(0) scale(1)"
+            : "translateY(102%) scale(0.985)",
           opacity: visivel ? 1 : 0,
           transition: `transform ${dur}ms ${EASE}, opacity ${dur}ms ease-out`,
         }}

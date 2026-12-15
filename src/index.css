@@ -259,6 +259,7 @@ textarea,
   border-radius: 28px 28px 0 0;
   overflow: hidden;
   position: relative;
+  will-change: transform;
 }
 
 .sheet-grip {

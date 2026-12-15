@@ -82,9 +82,11 @@ export default function BottomSheet({
         role={role}
         aria-modal="true"
         aria-label={rotulo}
-        className={`relative flex h-[85vh] w-full flex-col overflow-hidden rounded-t-[28px] bg-white shadow-2xl supports-[height:85dvh]:h-[85dvh] max-h-[calc(100vh-48px)] supports-[height:85dvh]:max-h-[calc(100dvh-48px)] ${className}`}
+        className={`relative flex h-[85vh] w-full flex-col overflow-hidden rounded-t-[28px] bg-white shadow-2xl will-change-transform supports-[height:85dvh]:h-[85dvh] max-h-[calc(100vh-48px)] supports-[height:85dvh]:max-h-[calc(100dvh-48px)] ${className}`}
         style={{
-          transform: visivel ? "translateY(0)" : "translateY(100%)",
+          transform: visivel
+            ? "translateY(0) scale(1)"
+            : "translateY(102%) scale(0.985)",
           opacity: visivel ? 1 : 0,
           transition: `transform ${dur}ms ${EASE}, opacity ${dur}ms ease-out`,
         }}
