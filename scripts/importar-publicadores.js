@@ -114,7 +114,7 @@ function extrairEntradas(bruto) {
 
   if (Array.isArray(mapa)) {
     return mapa.map((item, i) => {
-      const id = String(item?.id ?? item?._id ?? item?.publicadorId ?? `").trim();
+      const id = String(item?.id ?? item?._id ?? item?.publicadorId ?? "").trim();
       return [id || `auto-${i + 1}`, item];
     });
   }
