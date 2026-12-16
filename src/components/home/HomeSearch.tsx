@@ -90,7 +90,7 @@ export default function HomeSearch() {
   }, [termo, oradores, temas]);
 
   const total = resultados.oradores.length + resultados.temas.length;
-  const mostrarPainel = aberto && busca.trim().length > 0;
+  const mostrarPainel = aberto;
 
   const irPara = (rota: string) => {
     setAberto(false);
@@ -149,7 +149,17 @@ export default function HomeSearch() {
 
                 {/* Resultados */}
                 <div className="scrollbar-fina max-h-[55dvh] overflow-y-auto p-2">
-                  {total === 0 ? (
+                  {!termo ? (
+                    <div className="flex flex-col items-center px-6 py-8 text-center">
+                      <Search size={30} className="mb-2 text-slate-300" />
+                      <p className="text-sm font-semibold text-ink">
+                        Pesquisar oradores e temas
+                      </p>
+                      <p className="mt-1 text-xs text-ink-soft">
+                        Digite um nome ou número para buscar.
+                      </p>
+                    </div>
+                  ) : total === 0 ? (
                     <div className="flex flex-col items-center px-6 py-8 text-center">
                       <SearchX size={30} className="mb-2 text-slate-300" />
                       <p className="text-sm font-semibold text-ink">
