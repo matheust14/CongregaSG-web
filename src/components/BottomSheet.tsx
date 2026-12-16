@@ -1,5 +1,6 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { useFocusTrap } from "../hooks/useFocusTrap";
 
 interface BottomSheetProps {
   aberto: boolean;
@@ -31,7 +32,12 @@ export default function BottomSheet({
 }: BottomSheetProps) {
   const [montado, setMontado] = useState(aberto);
   const [visivel, setVisivel] = useState(false);
+  const painelRef = useRef<HTMLDivElement>(null);
   const dur = duracaoMs();
+
+  // Navegação por teclado: Tab cicla nos botões/campos do sheet,
+  // Enter aciona o elemento focado, Esc fecha.
+  useFocusTrap(painelRef, montado, onFechar);
 
   // Entrada/saída animadas: monta fora da tela e desliza para dentro;
   // ao fechar, desliza para fora antes de desmontar.
@@ -79,10 +85,12 @@ export default function BottomSheet({
         }}
       />
       <div
+        ref={painelRef}
         role={role}
         aria-modal="true"
         aria-label={rotulo}
-        className={`relative flex h-[85vh] w-full flex-col overflow-hidden rounded-t-[28px] bg-white shadow-2xl will-change-transform supports-[height:85dvh]:h-[85dvh] max-h-[calc(100vh-48px)] supports-[height:85dvh]:max-h-[calc(100dvh-48px)] ${className}`}
+        tabIndex={-1}
+        className={`relative flex h-[85vh] w-full flex-col overflow-hidden rounded-t-[28px] bg-white shadow-2xl will-change-transform supports-[height:85dvh]:h-[85dvh] max-h-[calc(100vh-48px)] supports-[height:85dvh]:max-h-[calc(100dvh-48px)] focus:outline-none ${className}`}
         style={{
           transform: visivel
             ? "translateY(0) scale(1)"

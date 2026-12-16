@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Check, FileText, Search, SearchX, X } from "lucide-react";
 import { normalizarTexto } from "../../utils/normalizarTexto";
+import { useFocusTrap } from "../../hooks/useFocusTrap";
 import type { Tema } from "../../types/tema";
 
 interface ModalTemasProps {
@@ -29,6 +30,7 @@ export default function ModalTemas({
   const [busca, setBusca] = useState("");
   const [sel, setSel] = useState<Set<number>>(new Set());
   const listaRef = useRef<HTMLUListElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
   const [fade, setFade] = useState({ topo: false, base: false });
   const [montado, setMontado] = useState(aberto);
   const [visivel, setVisivel] = useState(false);
@@ -41,14 +43,9 @@ export default function ModalTemas({
     }
   }, [aberto, selecionados]);
 
-  useEffect(() => {
-    if (!aberto) return;
-    const aoTeclar = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onFechar();
-    };
-    document.addEventListener("keydown", aoTeclar);
-    return () => document.removeEventListener("keydown", aoTeclar);
-  }, [aberto, onFechar]);
+  // Navegação por teclado: Tab cicla nos itens/botões do sheet,
+  // Enter marca/desmarca ou aciona, Esc fecha. Também foca a busca ao abrir.
+  useFocusTrap(sheetRef, montado, onFechar);
 
   // Montagem/saída animada: entra deslizando de baixo, sai descendo
   useEffect(() => {
@@ -128,10 +125,12 @@ export default function ModalTemas({
   return createPortal(
     <div className="sheet-overlay" onClick={onFechar}>
       <div
+        ref={sheetRef}
         className="sheet"
         role="dialog"
         aria-modal="true"
         aria-label="Selecionar temas"
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         style={{
           transform: visivel
