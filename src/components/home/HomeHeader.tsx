@@ -69,7 +69,7 @@ export default function HomeHeader({
         </div>
       </div>
 
-      <div className="flex h-16 items-center justify-between gap-2 px-4">
+      <div className="flex h-16 items-center gap-1 px-4">
         <h1 className="truncate text-lg font-semibold tracking-tight text-ink focus:outline-none sm:text-xl">
           Congregação Sul Guará
         </h1>
