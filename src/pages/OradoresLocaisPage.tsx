@@ -8,6 +8,7 @@ import {
   Pencil,
   Plus,
   RefreshCw,
+  Search,
   Trash2,
   UserRound,
   Users,
@@ -27,6 +28,7 @@ import {
 } from "../services/oradoresLocaisService";
 import { listarPublicadoresElegiveis } from "../services/publicadoresService";
 import { assinarTemas, mensagemErroFirestore } from "../services/temasService";
+import { normalizarTexto } from "../utils/normalizarTexto";
 import type { OradorLocal } from "../types/oradorLocal";
 import type { Publicador } from "../types/publicador";
 import type { Tema } from "../types/tema";
@@ -58,6 +60,7 @@ export default function OradoresLocaisPage() {
 
   // Lista expansível
   const [expandido, setExpandido] = useState<string | null>(null);
+  const [busca, setBusca] = useState("");
 
   const carregar = useCallback(async () => {
     setCarregando(true);
@@ -212,6 +215,12 @@ export default function OradoresLocaisPage() {
   );
 
   const temasDisponiveis = useMemo(() => temas, [temas]);
+
+  const oradoresFiltrados = useMemo(() => {
+    const termo = normalizarTexto(busca.trim());
+    if (!termo) return oradores;
+    return oradores.filter((o) => normalizarTexto(o.nome).includes(termo));
+  }, [oradores, busca]);
 
   return (
     <div className="animate-fade-up min-h-dvh bg-page">
@@ -414,10 +423,35 @@ export default function OradoresLocaisPage() {
             aria-label="Lista de oradores locais"
             className="animate-fade-up flex flex-col gap-3"
           >
+            {/* Busca */}
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-slate-400" />
+              <input
+                type="search"
+                value={busca}
+                onChange={(e) => setBusca(e.target.value)}
+                placeholder="Buscar orador pelo nome..."
+                aria-label="Buscar orador"
+                className="h-[52px] w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-11 text-sm text-ink placeholder:text-slate-400 shadow-sm transition-[border-color,box-shadow] duration-200 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
+              />
+              {busca && (
+                <button
+                  type="button"
+                  onClick={() => setBusca("")}
+                  aria-label="Limpar busca"
+                  className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-200/70 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+                >
+                  <X size={16} />
+                </button>
+              )}
+            </div>
+
             <p className="px-1 text-xs font-medium text-ink-soft" aria-live="polite">
               {carregando
                 ? "Carregando..."
-                : `${oradores.length} ${oradores.length === 1 ? "orador" : "oradores"}`}
+                : busca.trim()
+                  ? `${oradoresFiltrados.length} de ${oradores.length} oradores`
+                  : `${oradores.length} ${oradores.length === 1 ? "orador" : "oradores"}`}
             </p>
 
             {carregando ? (
@@ -447,9 +481,26 @@ export default function OradoresLocaisPage() {
                   Ir para Cadastro
                 </button>
               </div>
+            ) : oradoresFiltrados.length === 0 ? (
+              <div className="flex flex-col items-center rounded-3xl border border-slate-200 bg-white px-6 py-12 text-center shadow-sm">
+                <Search size={36} className="mb-3 text-slate-300" />
+                <h2 className="text-base font-bold text-ink">
+                  Nenhum orador encontrado
+                </h2>
+                <p className="mt-1 text-sm text-ink-soft">
+                  Tente outro termo de busca.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setBusca("")}
+                  className="mt-4 inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-5 text-sm font-bold text-brand transition-colors hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+                >
+                  Limpar busca
+                </button>
+              </div>
             ) : (
               <ul className="flex flex-col gap-2.5">
-                {oradores.map((o, idx) => {
+                {oradoresFiltrados.map((o, idx) => {
                   const abertoCard = expandido === o.id;
                   const temasDo = temasDoOrador(o);
                   return (
