@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { ChevronDown } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 import ProfileMenu from "./ProfileMenu";
+import HomeSearch from "./HomeSearch";
 
 interface HomeHeaderProps {
   perfilAberto: boolean;
@@ -68,10 +69,11 @@ export default function HomeHeader({
         </div>
       </div>
 
-      <div className="flex h-16 items-center px-4">
+      <div className="flex h-16 items-center justify-between gap-2 px-4">
         <h1 className="truncate text-lg font-semibold tracking-tight text-ink focus:outline-none sm:text-xl">
           Congregação Sul Guará
         </h1>
+        <HomeSearch />
       </div>
     </header>
   );
