@@ -11,7 +11,6 @@ const Home = lazy(() => import("./pages/Home"));
 const TemasDiscursosPage = lazy(
   () => import("./components/TemasDiscursosPage"),
 );
-const DiagnosticoPage = lazy(() => import("./pages/DiagnosticoPage"));
 const ConfiguracoesPage = lazy(() => import("./pages/ConfiguracoesPage"));
 const OradoresLocaisPage = lazy(() => import("./pages/OradoresLocaisPage"));
 
@@ -48,10 +47,6 @@ export default function App() {
           <Route
             path="/arranjo-oradores/oradores"
             element={rotaProtegida(<OradoresLocaisPage />)}
-          />
-          <Route
-            path="/diagnostico"
-            element={rotaProtegida(<DiagnosticoPage />)}
           />
           <Route
             path="/configuracoes"

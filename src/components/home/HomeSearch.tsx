@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 import {
   FileText,
   Home,
-  LayoutDashboard,
   Search,
   SearchX,
   Settings,
@@ -43,13 +42,6 @@ const DESTINOS: Destino[] = [
     rota: "/arranjo-oradores/oradores",
     Icon: Users,
     palavras: "oradores locais irmaos publicadores",
-  },
-  {
-    label: "Diagnóstico",
-    descricao: "Verificação do sistema",
-    rota: "/diagnostico",
-    Icon: LayoutDashboard,
-    palavras: "diagnostico verificacao teste status",
   },
   {
     label: "Configurações",
