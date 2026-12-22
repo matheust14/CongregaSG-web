@@ -24,10 +24,9 @@ export default function OradorVisitanteIcon({
       style={{ width: size, height: size }}
       {...rest}
     >
-      <UserRound size={size} strokeWidth={strokeWidth} aria-hidden="true" />
       <span
         aria-hidden="true"
-        className="absolute -bottom-1 -right-1 flex items-center justify-center rounded-full border border-line bg-white shadow-sm"
+        className="absolute -bottom-1.5 -right-1.5 flex items-center justify-center rounded-full border border-line bg-white shadow-sm"
         style={{ width: aviao + 4, height: aviao + 4 }}
       >
         <Plane
@@ -37,6 +36,7 @@ export default function OradorVisitanteIcon({
           className="text-brand"
         />
       </span>
+      <UserRound size={size} strokeWidth={strokeWidth} aria-hidden="true" />
     </span>
   );
 }
