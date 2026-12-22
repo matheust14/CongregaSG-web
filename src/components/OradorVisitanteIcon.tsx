@@ -25,13 +25,18 @@ export default function OradorVisitanteIcon({
       {...rest}
     >
       <UserRound size={size} strokeWidth={strokeWidth} aria-hidden="true" />
-      <Plane
+      <span
         aria-hidden="true"
-        size={aviao}
-        strokeWidth={2}
-        fill="currentColor"
-        className="absolute -bottom-1 -right-1 text-brand"
-      />
+        className="absolute -bottom-1 -right-1 flex items-center justify-center rounded-full border border-line bg-white shadow-sm"
+        style={{ width: aviao + 4, height: aviao + 4 }}
+      >
+        <Plane
+          size={aviao}
+          strokeWidth={2}
+          fill="currentColor"
+          className="text-brand"
+        />
+      </span>
     </span>
   );
 }
