@@ -1,11 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
-import { FileText, Home, Mic, Plane, Users, type LucideIcon } from "lucide-react";
+import { FileText, Home, Mic, Users } from "lucide-react";
+import type { ComponentType } from "react";
+import OradorVisitanteIcon from "../OradorVisitanteIcon";
+
+type IconeItem = ComponentType<{
+  size?: number;
+  strokeWidth?: number;
+  className?: string;
+  "aria-hidden"?: boolean | "true" | "false";
+}>;
 
 interface SubItem {
   label: string;
   to: string;
-  Icon: LucideIcon;
+  Icon: IconeItem;
 }
 
 const SUBITENS: SubItem[] = [
@@ -22,7 +31,7 @@ const SUBITENS: SubItem[] = [
   {
     label: "Oradores visitantes",
     to: "/arranjo-oradores/visitantes",
-    Icon: Plane,
+    Icon: OradorVisitanteIcon,
   },
 ];
 

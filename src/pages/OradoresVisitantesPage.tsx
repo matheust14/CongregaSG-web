@@ -19,6 +19,7 @@ import {
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useToast } from "../components/Toast";
 import ConfirmDialog from "../components/ConfirmDialog";
+import OradorVisitanteIcon from "../components/OradorVisitanteIcon";
 import ModalTemas from "../components/oradores/ModalTemas";
 import {
   atualizarVisitante,
@@ -553,7 +554,7 @@ export default function OradoresVisitantesPage() {
                         className="flex min-h-12 w-full items-center gap-3 p-2 pl-3 text-left transition-colors duration-(--dur-fast) hover:bg-page focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
                       >
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-tint text-brand">
-                          <UserRound size={18} strokeWidth={1.75} />
+                          <OradorVisitanteIcon size={20} strokeWidth={2} />
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-[15px] font-bold text-ink">

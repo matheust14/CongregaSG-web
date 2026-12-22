@@ -1,24 +1,30 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import {
   FileText,
   Home,
-  Plane,
   Search,
   SearchX,
   Settings,
   Users,
   X,
-  type LucideIcon,
 } from "lucide-react";
+import OradorVisitanteIcon from "../OradorVisitanteIcon";
 import { normalizarTexto } from "../../utils/normalizarTexto";
+
+type IconeItem = ComponentType<{
+  size?: number;
+  strokeWidth?: number;
+  className?: string;
+  "aria-hidden"?: boolean | "true" | "false";
+}>;
 
 interface Destino {
   label: string;
   descricao: string;
   rota: string;
-  Icon: LucideIcon;
+  Icon: IconeItem;
   palavras: string;
 }
 
@@ -48,7 +54,7 @@ const DESTINOS: Destino[] = [
     label: "Oradores visitantes",
     descricao: "Arranjo de Oradores",
     rota: "/arranjo-oradores/visitantes",
-    Icon: Plane,
+    Icon: OradorVisitanteIcon,
     palavras: "oradores visitantes externos congregacao",
   },
   {
