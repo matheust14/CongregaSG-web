@@ -353,6 +353,13 @@ input::placeholder {
   .font-semibold {
     font-weight: 700 !important;
   }
+
+  /* Evita o zoom automático do iOS/Android ao focar campos de texto */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
