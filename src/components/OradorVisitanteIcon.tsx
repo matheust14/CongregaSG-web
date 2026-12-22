@@ -27,14 +27,10 @@ export default function OradorVisitanteIcon({
       <UserRound size={size} strokeWidth={strokeWidth} aria-hidden="true" />
       <span
         aria-hidden="true"
-        className="absolute -bottom-0.5 -right-0.5 flex items-center justify-center rounded-full border border-white bg-brand text-white shadow-sm"
+        className="absolute -bottom-0.5 -right-0.5 flex items-center justify-center rounded-full border border-line bg-white text-brand shadow-sm"
         style={{ width: badge, height: badge }}
       >
-        <Plane
-          size={Math.round(badge * 0.6)}
-          strokeWidth={2.5}
-          fill="currentColor"
-        />
+        <Plane size={Math.round(badge * 0.72)} strokeWidth={2.25} />
       </span>
     </span>
   );
