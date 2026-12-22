@@ -28,8 +28,9 @@ export default function OradorVisitanteIcon({
       <Plane
         aria-hidden="true"
         size={aviao}
-        strokeWidth={2.5}
-        className="absolute -bottom-1 -right-1 text-brand drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]"
+        strokeWidth={2}
+        fill="currentColor"
+        className="absolute -bottom-1 -right-1 text-brand"
       />
     </span>
   );
