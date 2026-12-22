@@ -17,7 +17,7 @@ export default function OradorVisitanteIcon({
   className = "",
   ...rest
 }: OradorVisitanteIconProps) {
-  const aviao = Math.max(10, Math.round(size * 0.55));
+  const aviao = Math.max(12, Math.round(size * 0.68));
   return (
     <span
       className={`relative inline-flex shrink-0 items-center justify-center ${className}`}
@@ -28,8 +28,8 @@ export default function OradorVisitanteIcon({
       <Plane
         aria-hidden="true"
         size={aviao}
-        strokeWidth={2.25}
-        className="absolute -bottom-0.5 -right-0.5 text-brand"
+        strokeWidth={2.5}
+        className="absolute -bottom-1 -right-1 text-brand drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]"
       />
     </span>
   );
