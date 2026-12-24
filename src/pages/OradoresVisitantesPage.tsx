@@ -447,7 +447,7 @@ export default function OradoresVisitantesPage() {
                 <button
                   type="button"
                   onClick={cancelarEdicao}
-                  className="flex h-11 w-full items-center justify-center rounded-full text-sm font-semibold text-ink-soft transition-colors hover:bg-page focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+                  className="flex h-11 w-full items-center justify-center rounded-full bg-danger text-sm font-bold text-white shadow-sm transition-[background-color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-red-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-danger/35 focus-visible:ring-offset-2 active:scale-[0.97]"
                 >
                   Cancelar edição
                 </button>
