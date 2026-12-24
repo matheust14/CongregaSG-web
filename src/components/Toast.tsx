@@ -165,7 +165,7 @@ function ToastCard({ item, onFechar }: { item: ToastItem; onFechar: () => void }
             item.action!.onClick();
             onFechar();
           }}
-          className="flex min-h-10 shrink-0 items-center rounded-full bg-red-500/10 px-3.5 text-sm font-bold text-[#E53935] transition-colors duration-(--dur-fast) hover:bg-red-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/40 active:scale-[0.97]"
+          className="flex min-h-10 shrink-0 items-center rounded-full bg-red-500/10 px-3.5 text-sm font-bold text-[#E53935] transition-colors duration-(--dur-fast) hover:bg-[#E53935] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/40 active:scale-[0.97]"
         >
           {item.action.label}
         </button>

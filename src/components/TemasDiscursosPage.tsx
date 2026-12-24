@@ -387,7 +387,7 @@ export default function TemasDiscursosPage() {
             <button
               type="button"
               onClick={tentarNovamente}
-              className="mt-4 inline-flex h-10 items-center gap-2 rounded-full border border-red-200 bg-white px-4 text-sm font-semibold text-red-700 transition-[background-color,border-color,color] duration-(--dur-fast) ease-(--ease-out) hover:bg-red-50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-danger/35 active:scale-[0.97]"
+              className="mt-4 inline-flex h-10 items-center gap-2 rounded-full border border-red-200 bg-white px-4 text-sm font-semibold text-red-700 transition-[background-color,border-color,color] duration-(--dur-fast) ease-(--ease-out) hover:bg-danger hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-danger/35 active:scale-[0.97]"
             >
               <RefreshCw size={15} />
               Tentar novamente
