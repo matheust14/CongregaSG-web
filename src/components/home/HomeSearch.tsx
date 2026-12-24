@@ -148,7 +148,7 @@ export default function HomeSearch() {
                       type="button"
                       onClick={() => (busca ? setBusca("") : setAberto(false))}
                       aria-label={busca ? "Limpar busca" : "Fechar busca"}
-                      className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-200/70 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+                      className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-200 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
                     >
                       <X size={16} />
                     </button>
@@ -184,7 +184,7 @@ export default function HomeSearch() {
                           <button
                             type="button"
                             onClick={() => irPara(d.rota)}
-                            className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors hover:bg-page focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+                            className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
                           >
                             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-tint text-brand">
                               <d.Icon size={18} strokeWidth={1.75} />

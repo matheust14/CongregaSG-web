@@ -192,7 +192,7 @@ export default function TemaFormModal({
             onClick={tentativaFechar}
             disabled={salvando}
             aria-label="Fechar"
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-slate-100 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 active:scale-95 disabled:opacity-50"
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-slate-200 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 active:scale-95 disabled:opacity-50"
           >
             <X className="h-5 w-5" />
           </button>
@@ -296,7 +296,7 @@ export default function TemaFormModal({
               type="button"
               onClick={tentativaFechar}
               disabled={salvando}
-              className="rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 active:scale-[0.97] disabled:opacity-60"
+              className="rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 active:scale-[0.97] disabled:opacity-60"
             >
               Cancelar
             </button>

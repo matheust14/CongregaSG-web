@@ -114,7 +114,7 @@ export default function TemaCard({
           }}
           disabled={desabilitado}
           aria-label={`Editar tema ${tema.numero}`}
-          className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition-[color,background-color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-slate-100 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-active/40 active:scale-[0.96] disabled:opacity-50"
+          className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition-[color,background-color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-slate-200 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-active/40 active:scale-[0.96] disabled:opacity-50"
         >
           <Pencil size={17} />
         </button>

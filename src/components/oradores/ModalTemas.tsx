@@ -157,7 +157,7 @@ export default function ModalTemas({
               type="button"
               onClick={onFechar}
               aria-label="Fechar"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink-faint transition-colors hover:bg-page focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink-faint transition-colors hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
             >
               <X size={20} />
             </button>
@@ -179,7 +179,7 @@ export default function ModalTemas({
                 type="button"
                 onClick={() => setBusca("")}
                 aria-label="Limpar busca"
-                className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-200/70 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+                className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-200 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
               >
                 <X size={16} />
               </button>
@@ -218,7 +218,7 @@ export default function ModalTemas({
                       className={`flex min-h-16 w-full items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition-[background-color,border-color] duration-200 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 ${
                         marcado
                           ? "border-brand/50 bg-brand-tint"
-                          : "border-slate-200 bg-white hover:bg-slate-50"
+                          : "border-slate-200 bg-white hover:bg-slate-100"
                       }`}
                     >
                       <span

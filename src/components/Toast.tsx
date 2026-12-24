@@ -174,7 +174,7 @@ function ToastCard({ item, onFechar }: { item: ToastItem; onFechar: () => void }
         type="button"
         onClick={onFechar}
         aria-label="Fechar aviso"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400/50"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-200 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400/50"
       >
         <X size={18} />
       </button>

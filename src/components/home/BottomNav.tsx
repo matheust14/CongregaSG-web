@@ -39,7 +39,7 @@ const classeItem = (ativo: boolean) =>
   `flex h-14 w-[76px] flex-col items-center justify-center gap-1 rounded-2xl transition-[transform,translate,scale,background-color,color,box-shadow] duration-(--dur-base) ease-(--ease-out) active:scale-[0.97] ${
     ativo
       ? "-translate-y-1 bg-brand-tint text-[#2b7bd6] shadow-sm"
-      : "text-ink-faint hover:bg-page hover:text-ink-soft"
+      : "text-ink-faint hover:bg-slate-200 hover:text-ink-soft"
   }`;
 
 const classeIcone = "shrink-0";

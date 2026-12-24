@@ -353,7 +353,7 @@ export default function OradoresLocaisPage() {
                       type="button"
                       onClick={() => setIrmaoSel(null)}
                       aria-label="Remover irmão selecionado"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-white/70 hover:text-ink focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-slate-200 hover:text-ink focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
                     >
                       <X size={16} />
                     </button>
@@ -404,7 +404,7 @@ export default function OradoresLocaisPage() {
                           )
                         }
                         aria-label={`Remover tema ${t.numero}`}
-                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-white hover:text-danger focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-slate-200 hover:text-danger focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
                       >
                         <X size={14} />
                       </button>
@@ -476,7 +476,7 @@ export default function OradoresLocaisPage() {
                   type="button"
                   onClick={() => setBusca("")}
                   aria-label="Limpar busca"
-                  className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-200/70 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+                  className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-200 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
                 >
                   <X size={16} />
                 </button>
@@ -554,7 +554,7 @@ export default function OradoresLocaisPage() {
                             setExpandido(abertoCard ? null : o.id)
                           }
                           aria-expanded={abertoCard}
-                          className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-xl px-2 text-left transition-colors duration-(--dur-fast) hover:bg-page focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+                          className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-xl px-2 text-left transition-colors duration-(--dur-fast) hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
                         >
                           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-tint text-brand">
                             <UserRound size={18} strokeWidth={1.75} />

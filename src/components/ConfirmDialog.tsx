@@ -54,7 +54,7 @@ export default function ConfirmDialog({
             type="button"
             onClick={() => fechar(onCancelar)}
             disabled={processando}
-            className="flex-1 rounded-full px-5 py-2.5 text-center text-sm font-semibold text-ink-soft transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-active/40 disabled:opacity-50"
+            className="flex-1 rounded-full px-5 py-2.5 text-center text-sm font-semibold text-ink-soft transition-colors hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-active/40 disabled:opacity-50"
           >
             Cancelar
           </button>

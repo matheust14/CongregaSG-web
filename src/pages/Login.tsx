@@ -159,7 +159,7 @@ export default function Login() {
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
-                  className="absolute inset-y-1.5 right-1.5 flex w-11 items-center justify-center rounded-xl text-slate-400 transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-slate-200/60 hover:text-slate-600 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+                  className="absolute inset-y-1.5 right-1.5 flex w-11 items-center justify-center rounded-xl text-slate-400 transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-slate-200 hover:text-slate-600 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
                 >
                   {showPassword ? (
                     <EyeOff className="h-5 w-5" />

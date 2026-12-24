@@ -33,7 +33,7 @@ export default function TemaDetalheSheet({
           type="button"
           onClick={onFechar}
           aria-label="Fechar"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink-faint transition-colors hover:bg-page focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink-faint transition-colors hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
         >
           <X size={20} />
         </button>

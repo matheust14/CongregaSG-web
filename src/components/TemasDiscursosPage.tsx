@@ -416,7 +416,7 @@ export default function TemasDiscursosPage() {
                 <button
                   type="button"
                   onClick={() => setBusca("")}
-                  className="mt-4 rounded-full border border-slate-200 px-5 py-2.5 text-sm font-semibold text-ink-soft transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+                  className="mt-4 rounded-full border border-slate-200 px-5 py-2.5 text-sm font-semibold text-ink-soft transition-colors hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
                 >
                   Limpar busca
                 </button>
