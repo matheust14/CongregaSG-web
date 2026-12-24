@@ -21,6 +21,7 @@ import ModalPublicadores from "../components/oradores/ModalPublicadores";
 import ModalTemas from "../components/oradores/ModalTemas";
 import {
   atualizarTemasOrador,
+  buscarOradorPorPublicadorId,
   criarOrador,
   excluirOrador,
   listarOradores,
@@ -132,6 +133,23 @@ export default function OradoresLocaisPage() {
     setAba("lista");
   };
 
+  // Ao escolher um irmão, verifica se já é orador local:
+  // se for, entra direto em modo de edição com os temas vinculados.
+  const aoSelecionarIrmao = async (p: Publicador) => {
+    setModalPub(false);
+    try {
+      const existente = await buscarOradorPorPublicadorId(p.id);
+      if (existente) {
+        iniciarEdicao(existente);
+        toast("info", "Este irmão já está cadastrado. Editando os temas.");
+        return;
+      }
+    } catch (e) {
+      console.error("Erro ao verificar orador existente:", e);
+    }
+    setIrmaoSel(p);
+  };
+
   // Botão voltar: modais > edição > aba Lista > Início
   const aoVoltar = () => {
     if (modalTemas) {
@@ -216,11 +234,30 @@ export default function OradoresLocaisPage() {
 
   const temasDisponiveis = useMemo(() => temas, [temas]);
 
+  // Busca: nome do orador, número exato do tema (se só dígitos)
+  // ou título do tema. Retorna também os temas que casaram com a busca
+  // para destacá-los no card.
   const oradoresFiltrados = useMemo(() => {
-    const termo = normalizarTexto(busca.trim());
-    if (!termo) return oradores;
-    return oradores.filter((o) => normalizarTexto(o.nome).includes(termo));
-  }, [oradores, busca]);
+    const termo = busca.trim();
+    const termoNorm = normalizarTexto(termo);
+    if (!termoNorm) return oradores.map((o) => ({ orador: o, destaque: [] as Tema[] }));
+
+    const somenteDigitos = /^\d+$/.test(termo);
+    const numeroBuscado = somenteDigitos ? Number(termo) : null;
+
+    return oradores
+      .map((o) => {
+        const porNome = normalizarTexto(o.nome).includes(termoNorm);
+        const destaque = temasDoOrador(o).filter((t) =>
+          numeroBuscado !== null
+            ? t.numero === numeroBuscado
+            : normalizarTexto(t.tema).includes(termoNorm),
+        );
+        return { orador: o, destaque, porNome };
+      })
+      .filter((x) => x.porNome || x.destaque.length > 0)
+      .map(({ orador, destaque }) => ({ orador, destaque }));
+  }, [oradores, busca, temasDoOrador]);
 
   return (
     <div className="animate-fade-up min-h-dvh bg-page">
@@ -430,7 +467,7 @@ export default function OradoresLocaisPage() {
                 type="search"
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
-                placeholder="Buscar orador pelo nome..."
+                placeholder="Buscar por nome, número ou tema"
                 aria-label="Buscar orador"
                 className="h-[52px] w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-11 text-sm text-ink placeholder:text-slate-400 shadow-sm transition-[border-color,box-shadow] duration-200 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
               />
@@ -500,9 +537,10 @@ export default function OradoresLocaisPage() {
               </div>
             ) : (
               <ul className="flex flex-col gap-2.5">
-                {oradoresFiltrados.map((o, idx) => {
+                {oradoresFiltrados.map(({ orador: o, destaque }, idx) => {
                   const abertoCard = expandido === o.id;
                   const temasDo = temasDoOrador(o);
+                  const destaqueNumeros = new Set(destaque.map((t) => t.numero));
                   return (
                     <li
                       key={o.id}
@@ -527,7 +565,9 @@ export default function OradoresLocaisPage() {
                             </span>
                             {!abertoCard && (
                               <span className="block truncate text-xs text-ink-faint">
-                                Toque para exibir os discursos
+                                {destaque.length > 0
+                                  ? `Tema ${destaque[0].numero}${destaque.length > 1 ? ` +${destaque.length - 1}` : ""} encontrado${destaque.length > 1 ? "s" : ""}`
+                                  : "Toque para exibir os discursos"}
                               </span>
                             )}
                           </span>
@@ -567,12 +607,24 @@ export default function OradoresLocaisPage() {
                               {temasDo.map((t) => (
                                 <li
                                   key={t.numero}
-                                  className="flex items-baseline gap-2 text-sm"
+                                  className={`flex items-baseline gap-2 rounded-lg px-2 py-1 text-sm ${
+                                    destaqueNumeros.has(t.numero)
+                                      ? "-mx-2 bg-brand-tint font-semibold text-brand"
+                                      : ""
+                                  }`}
                                 >
                                   <span className="shrink-0 font-bold text-brand">
                                     {t.numero}.
                                   </span>
-                                  <span className="text-ink-body">{t.tema}</span>
+                                  <span
+                                    className={
+                                      destaqueNumeros.has(t.numero)
+                                        ? "text-brand"
+                                        : "text-ink-body"
+                                    }
+                                  >
+                                    {t.tema}
+                                  </span>
                                 </li>
                               ))}
                             </ul>
@@ -592,7 +644,7 @@ export default function OradoresLocaisPage() {
       <ModalPublicadores
         aberto={modalPub}
         publicadores={publicadores}
-        onSelecionar={(p) => setIrmaoSel(p)}
+        onSelecionar={(p) => void aoSelecionarIrmao(p)}
         onFechar={() => setModalPub(false)}
       />
       <ModalTemas

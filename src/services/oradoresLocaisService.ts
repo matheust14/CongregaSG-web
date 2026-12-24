@@ -40,6 +40,20 @@ export async function listarOradores(): Promise<OradorLocal[]> {
   return snap.docs.map((d) => docParaOrador(d.id, d.data()));
 }
 
+/** Retorna o orador local vinculado a um publicadorId, ou null. */
+export async function buscarOradorPorPublicadorId(
+  publicadorId: string,
+): Promise<OradorLocal | null> {
+  const q = query(
+    collection(db, ORADORES_COLECAO),
+    where("publicadorId", "==", publicadorId),
+    limit(1),
+  );
+  const snap = await getDocs(q);
+  const d = snap.docs[0];
+  return d ? docParaOrador(d.id, d.data()) : null;
+}
+
 /** true se já existe outro orador local com o mesmo publicadorId. */
 export async function publicadorJaCadastrado(
   publicadorId: string,
