@@ -139,7 +139,7 @@ export default function ProfileMenu({
             onClick={() => irPara("/configuracoes")}
             className="mt-1 flex min-h-11 w-full items-center gap-3 rounded-[12px] px-3 text-sm font-semibold text-ink-body transition-colors duration-(--dur-fast) hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
           >
-            <Settings size={17} className="shrink-0 text-ink-soft" />
+            <Settings size={17} className="shrink-0" />
             Configurações
           </button>
 
