@@ -39,7 +39,7 @@ export default function HomeHeader({
             aria-label="Abrir menu do perfil"
             aria-haspopup="menu"
             aria-expanded={perfilAberto}
-            className="flex h-10 items-center gap-1 rounded-xl py-1 pl-1 pr-1.5 transition-colors duration-(--dur-fast) ease-(--ease-out) hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+            className="glass flex h-10 items-center gap-1 rounded-xl py-1 pl-1 pr-1.5 transition-[color,transform] duration-(--dur-fast) ease-(--ease-out) hover:text-ink focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
           >
             {loading ? (
               <span className="h-9 w-9 animate-pulse rounded-xl bg-slate-200" />
