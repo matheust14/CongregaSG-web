@@ -244,7 +244,7 @@ export default function OradoresVisitantesPage() {
             type="button"
             onClick={aoVoltar}
             aria-label="Voltar"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] text-ink transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-brand-tint hover:text-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] text-ink transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
           >
             <ArrowLeft size={20} strokeWidth={2} />
           </button>
@@ -421,7 +421,7 @@ export default function OradoresVisitantesPage() {
               <button
                 type="button"
                 onClick={() => setModalTemas(true)}
-                className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-brand/30 bg-white text-sm font-bold text-brand transition-[background-color,border-color] duration-(--dur-fast) hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+                className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-brand/30 bg-white text-sm font-bold text-brand transition-[background-color,border-color,color] duration-(--dur-fast) hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
               >
                 <FileText size={16} />
                 {temasSel.length > 0 ? "Editar temas" : "Selecionar temas"}
@@ -531,7 +531,7 @@ export default function OradoresVisitantesPage() {
                 <button
                   type="button"
                   onClick={() => setBusca("")}
-                  className="mt-4 inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-5 text-sm font-bold text-brand transition-colors hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+                  className="mt-4 inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-5 text-sm font-bold text-brand transition-[background-color,color] hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
                 >
                   Limpar busca
                 </button>
@@ -603,7 +603,7 @@ export default function OradoresVisitantesPage() {
                             <button
                               type="button"
                               onClick={() => iniciarEdicao(v)}
-                              className="flex h-10 flex-1 items-center justify-center gap-2 rounded-xl border border-brand/30 bg-white text-sm font-bold text-brand transition-colors hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+                              className="flex h-10 flex-1 items-center justify-center gap-2 rounded-xl border border-brand/30 bg-white text-sm font-bold text-brand transition-[background-color,color] hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
                             >
                               <Pencil size={15} />
                               Editar
@@ -611,7 +611,7 @@ export default function OradoresVisitantesPage() {
                             <button
                               type="button"
                               onClick={() => setExcluindo(v)}
-                              className="flex h-10 flex-1 items-center justify-center gap-2 rounded-xl border border-danger/30 bg-white text-sm font-bold text-danger transition-colors hover:bg-danger-soft focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-danger/35"
+                              className="flex h-10 flex-1 items-center justify-center gap-2 rounded-xl border border-danger/30 bg-white text-sm font-bold text-danger transition-[background-color,color] hover:bg-danger hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-danger/35"
                             >
                               <Trash2 size={15} />
                               Excluir

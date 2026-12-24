@@ -99,7 +99,7 @@ export default function ModalPublicadores({
                     onSelecionar(p);
                     onFechar();
                   }}
-                  className="flex min-h-12 w-full items-center gap-3 rounded-2xl px-3 text-left text-[15px] font-semibold text-ink-body transition-colors duration-(--dur-fast) hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+                  className="flex min-h-12 w-full items-center gap-3 rounded-2xl px-3 text-left text-[15px] font-semibold text-ink-body transition-colors duration-(--dur-fast) hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-tint text-brand">
                     <UserRound size={17} strokeWidth={1.75} />

@@ -113,7 +113,7 @@ export default function HomeSearch() {
         onClick={() => setAberto((v) => !v)}
         aria-label="Pesquisar"
         aria-expanded={aberto}
-        className={`flex h-10 w-10 items-center justify-center rounded-xl transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-brand-tint hover:text-brand focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95 ${
+        className={`flex h-10 w-10 items-center justify-center rounded-xl transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95 ${
           aberto ? "bg-brand-tint text-brand" : "text-ink-soft"
         }`}
       >

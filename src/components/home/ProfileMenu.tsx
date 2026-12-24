@@ -137,7 +137,7 @@ export default function ProfileMenu({
             type="button"
             role="menuitem"
             onClick={() => irPara("/configuracoes")}
-            className="mt-1 flex min-h-11 w-full items-center gap-3 rounded-[12px] px-3 text-sm font-semibold text-ink-body transition-colors duration-(--dur-fast) hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+            className="mt-1 flex min-h-11 w-full items-center gap-3 rounded-[12px] px-3 text-sm font-semibold text-ink-body transition-colors duration-(--dur-fast) hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
           >
             <Settings size={17} className="shrink-0 text-ink-soft" />
             Configurações
@@ -152,7 +152,7 @@ export default function ProfileMenu({
               onFechar();
               setConfirmarSair(true);
             }}
-            className="flex min-h-11 w-full items-center gap-3 rounded-[12px] px-3 text-sm font-semibold text-danger transition-colors duration-(--dur-fast) hover:bg-danger-soft focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-danger/35"
+            className="flex min-h-11 w-full items-center gap-3 rounded-[12px] px-3 text-sm font-semibold text-danger transition-colors duration-(--dur-fast) hover:bg-danger hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-danger/35"
           >
             <LogOut size={17} className="shrink-0" />
             Sair

@@ -268,7 +268,7 @@ export default function OradoresLocaisPage() {
             type="button"
             onClick={aoVoltar}
             aria-label="Voltar"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] text-ink transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-brand-tint hover:text-brand-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] text-ink transition-[background-color,color,transform] duration-(--dur-fast) ease-(--ease-out) hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-95"
           >
             <ArrowLeft size={20} strokeWidth={2} />
           </button>
@@ -363,7 +363,7 @@ export default function OradoresLocaisPage() {
                 <button
                   type="button"
                   onClick={() => setModalPub(true)}
-                  className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-brand/40 bg-brand-tint/50 text-sm font-bold text-brand transition-[background-color,border-color,transform] duration-(--dur-fast) hover:border-brand/60 hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-[0.98]"
+                  className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-brand/40 bg-brand-tint/50 text-sm font-bold text-brand transition-[background-color,border-color,color,transform] duration-(--dur-fast) hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35 active:scale-[0.98]"
                 >
                   <Plus size={17} />
                   Selecionar irmão
@@ -420,7 +420,7 @@ export default function OradoresLocaisPage() {
               <button
                 type="button"
                 onClick={() => setModalTemas(true)}
-                className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-brand/30 bg-white text-sm font-bold text-brand transition-[background-color,border-color] duration-(--dur-fast) hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+                className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-brand/30 bg-white text-sm font-bold text-brand transition-[background-color,border-color,color] duration-(--dur-fast) hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
               >
                 <FileText size={16} />
                 {temasSel.length > 0 ? "Editar temas" : "Selecionar temas"}
@@ -530,7 +530,7 @@ export default function OradoresLocaisPage() {
                 <button
                   type="button"
                   onClick={() => setBusca("")}
-                  className="mt-4 inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-5 text-sm font-bold text-brand transition-colors hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+                  className="mt-4 inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-5 text-sm font-bold text-brand transition-[background-color,color] hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
                 >
                   Limpar busca
                 </button>
@@ -582,7 +582,7 @@ export default function OradoresLocaisPage() {
                           type="button"
                           onClick={() => iniciarEdicao(o)}
                           aria-label={`Editar ${o.nome}`}
-                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink-soft transition-colors hover:bg-brand-tint hover:text-brand focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink-soft transition-colors hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
                         >
                           <Pencil size={17} />
                         </button>
@@ -590,7 +590,7 @@ export default function OradoresLocaisPage() {
                           type="button"
                           onClick={() => setExcluindo(o)}
                           aria-label={`Excluir ${o.nome}`}
-                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink-soft transition-colors hover:bg-danger-soft hover:text-danger focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-danger/35"
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink-soft transition-colors hover:bg-danger hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-danger/35"
                         >
                           <Trash2 size={17} />
                         </button>
