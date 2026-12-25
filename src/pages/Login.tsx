@@ -70,7 +70,7 @@ export default function Login() {
       : null;
 
   return (
-    <div className="relative flex min-h-dvh items-center justify-center px-4 py-6 sm:py-10">
+    <div className="animate-fade-up relative flex min-h-dvh items-center justify-center px-4 py-6 sm:py-10">
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 overflow-hidden bg-gradient-to-br from-slate-50 via-sky-50 to-blue-50"
