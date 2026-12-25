@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
-import { CalendarDays, FileText, Home, Mic, Users } from "lucide-react";
+import { FileText, Home, Mic, Users } from "lucide-react";
 import type { ComponentType } from "react";
+import DesignacaoIcon from "../DesignacaoIcon";
 import OradorVisitanteIcon from "../OradorVisitanteIcon";
 
 type IconeItem = ComponentType<{
@@ -36,7 +37,7 @@ const SUBITENS: SubItem[] = [
   {
     label: "Designação de discursos públicos",
     to: "/arranjo-oradores/designacao",
-    Icon: CalendarDays,
+    Icon: DesignacaoIcon,
   },
 ];
 

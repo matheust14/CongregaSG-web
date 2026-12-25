@@ -3,7 +3,6 @@ import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import {
   Building2,
-  CalendarDays,
   FileText,
   Home,
   Search,
@@ -12,6 +11,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import DesignacaoIcon from "../DesignacaoIcon";
 import OradorVisitanteIcon from "../OradorVisitanteIcon";
 import { normalizarTexto } from "../../utils/normalizarTexto";
 
@@ -63,7 +63,7 @@ const DESTINOS: Destino[] = [
     label: "Designação de discursos públicos",
     descricao: "Arranjo de Oradores",
     rota: "/arranjo-oradores/designacao",
-    Icon: CalendarDays,
+    Icon: DesignacaoIcon,
     palavras: "designacao programacao discursos publicos data tema",
   },
   {
