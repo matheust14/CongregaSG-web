@@ -5,6 +5,8 @@ import {
   CalendarDays,
   Check,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Loader2,
   Pencil,
   RefreshCw,
@@ -34,12 +36,10 @@ import { listarVisitantes } from "../services/oradoresVisitantesService";
 import {
   calcularExpiracao,
   exibicaoDeRaw,
-  faixaDoMes,
   filtrarOradores,
   filtrarTemas,
   montarOradores,
   oradorConflita,
-  rawDeDataLocal,
   rawValido,
   temasParaOrador,
   ultimaUtilizacaoPorTema,
@@ -67,9 +67,24 @@ const CLASSE_STATUS: Record<StatusDesignacao, string> = {
   recusado: "bg-red-100 text-red-700",
 };
 
-function mesAtual(): string {
-  return rawDeDataLocal(new Date()).slice(0, 7);
+function mesAtualMm(): string {
+  return String(new Date().getMonth() + 1).padStart(2, "0");
 }
+
+const MESES_ANO = [
+  "Janeiro",
+  "Fevereiro",
+  "Março",
+  "Abril",
+  "Maio",
+  "Junho",
+  "Julho",
+  "Agosto",
+  "Setembro",
+  "Outubro",
+  "Novembro",
+  "Dezembro",
+];
 
 function mesPorExtenso(mesAno: string): string {
   const [a, m] = mesAno.split("-").map(Number);
@@ -105,12 +120,15 @@ export default function ProgramacaoDiscursoPage() {
   const [salvando, setSalvando] = useState(false);
 
   // Lista / exclusão / limpeza
-  const [mesFiltro, setMesFiltro] = useState(mesAtual());
+  const [ano, setAno] = useState(() => new Date().getFullYear());
+  const [mesesAbertos, setMesesAbertos] = useState<Set<string>>(
+    () => new Set([mesAtualMm()]),
+  );
   const [expandido, setExpandido] = useState<string | null>(null);
   const [excluindo, setExcluindo] = useState<Designacao | null>(null);
   const [excluindoProc, setExcluindoProc] = useState(false);
   const [statusMudando, setStatusMudando] = useState<string | null>(null);
-  const [confirmLimpar, setConfirmLimpar] = useState(false);
+  const [limpezaMes, setLimpezaMes] = useState<string | null>(null);
   const [limpandoProc, setLimpandoProc] = useState(false);
 
   /* ---------- Carga inicial ---------- */
@@ -374,17 +392,17 @@ export default function ProgramacaoDiscursoPage() {
     }
   };
 
-  const handleLimparMes = async () => {
+  const handleLimparMes = async (mesAno: string) => {
     setLimpandoProc(true);
     try {
-      const n = await limparMesProgramacao(mesFiltro);
+      const n = await limparMesProgramacao(mesAno);
       toast(
         "success",
         n === 0
           ? "Nenhuma designação encontrada neste mês."
-          : `${n} designação(ões) de ${mesPorExtenso(mesFiltro)} excluída(s). Histórico preservado.`,
+          : `${n} designação(ões) de ${mesPorExtenso(mesAno)} excluída(s). Histórico preservado.`,
       );
-      setConfirmLimpar(false);
+      setLimpezaMes(null);
     } catch (e) {
       toast("error", mensagemErroFirestore(e));
     } finally {
@@ -392,12 +410,31 @@ export default function ProgramacaoDiscursoPage() {
     }
   };
 
-  /* ---------- Listagem do mês ---------- */
+  /* ---------- Listagem por mês do ano selecionado ---------- */
 
-  const designacoesDoMes = useMemo(() => {
-    const { inicio, fim } = faixaDoMes(mesFiltro);
-    return designacoes.filter((d) => d.dataRaw >= inicio && d.dataRaw <= fim);
-  }, [designacoes, mesFiltro]);
+  const designacoesPorMes = useMemo(() => {
+    const mapa = new Map<string, Designacao[]>();
+    const prefixo = `${ano}-`;
+    for (const d of designacoes) {
+      if (!d.dataRaw.startsWith(prefixo)) continue;
+      const mm = d.dataRaw.slice(5, 7);
+      const lista = mapa.get(mm) ?? [];
+      lista.push(d);
+      mapa.set(mm, lista);
+    }
+    for (const lista of mapa.values()) {
+      lista.sort((a, b) => a.dataRaw.localeCompare(b.dataRaw));
+    }
+    return mapa;
+  }, [designacoes, ano]);
+
+  const alternarMes = (mm: string) =>
+    setMesesAbertos((prev) => {
+      const novo = new Set(prev);
+      if (novo.has(mm)) novo.delete(mm);
+      else novo.add(mm);
+      return novo;
+    });
 
   /* ---------- Estatísticas ---------- */
 
@@ -798,55 +835,84 @@ export default function ProgramacaoDiscursoPage() {
             aria-label="Programação de discursos"
             className="animate-fade-up flex flex-col gap-3"
           >
-            {/* Filtro de mês + limpeza */}
-            <div className="flex items-center gap-2">
-              <input
-                type="month"
-                value={mesFiltro}
-                onChange={(e) => setMesFiltro(e.target.value || mesAtual())}
-                aria-label="Filtrar por mês"
-                className="h-12 min-w-0 flex-1 rounded-2xl border border-slate-200 bg-white px-4 text-sm font-semibold text-ink transition-[border-color,box-shadow] duration-200 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10"
-              />
+            <p className="text-center text-sm text-ink-faint">
+              Organize os discursos públicos na congregação.
+            </p>
+
+            {/* Seletor de ano */}
+            <div className="flex items-center justify-between rounded-3xl border border-line bg-white px-2 py-3 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)]">
               <button
                 type="button"
-                onClick={() => setConfirmLimpar(true)}
-                disabled={limpandoProc || designacoesDoMes.length === 0}
-                title="Limpar programações do mês (histórico preservado)"
-                aria-label="Limpar programações do mês"
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-red-200 bg-white text-danger transition-[background-color,color] duration-(--dur-fast) hover:bg-danger hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-danger/35 disabled:cursor-not-allowed disabled:opacity-50"
+                onClick={() => setAno((a) => a - 1)}
+                aria-label="Ano anterior"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-brand transition-colors hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
               >
-                {limpandoProc ? (
-                  <Loader2 size={18} className="animate-spin" />
-                ) : (
-                  <Trash2 size={18} />
-                )}
+                <ChevronLeft size={22} />
+              </button>
+              <div className="text-center">
+                <p className="text-xl font-bold text-ink">{ano}</p>
+                <p className="text-xs font-semibold text-brand">
+                  Ano selecionado
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAno((a) => a + 1)}
+                aria-label="Próximo ano"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-brand transition-colors hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+              >
+                <ChevronRight size={22} />
               </button>
             </div>
-
-            <p className="px-1 text-xs font-medium capitalize text-ink-soft" aria-live="polite">
-              {carregando
-                ? "Carregando..."
-                : `${designacoesDoMes.length} ${designacoesDoMes.length === 1 ? "designação" : "designações"} em ${mesPorExtenso(mesFiltro)}`}
-            </p>
 
             {carregando ? (
               <div className="flex items-center justify-center gap-2 rounded-3xl border border-line bg-white px-6 py-12 text-sm font-medium text-ink-faint">
                 <Loader2 size={16} className="animate-spin" />
                 Carregando programação...
               </div>
-            ) : designacoesDoMes.length === 0 ? (
-              <div className="flex flex-col items-center rounded-3xl border border-line bg-white px-6 py-12 text-center">
-                <CalendarDays size={30} className="mb-2 text-slate-300" />
-                <p className="text-sm font-semibold text-ink">
-                  Nenhuma designação neste mês
-                </p>
-                <p className="mt-1 text-xs text-ink-faint">
-                  Use a aba Nova para criar a primeira designação.
-                </p>
-              </div>
             ) : (
               <ul className="flex flex-col gap-3">
-                {designacoesDoMes.map((d) => {
+                {MESES_ANO.map((nome, i) => {
+                  const mm = String(i + 1).padStart(2, "0");
+                  const itens = designacoesPorMes.get(mm) ?? [];
+                  const abertoMes = mesesAbertos.has(mm);
+                  const mesAno = `${ano}-${mm}`;
+                  return (
+                    <li
+                      key={mm}
+                      className="overflow-hidden rounded-3xl border border-line bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)]"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => alternarMes(mm)}
+                        aria-expanded={abertoMes}
+                        className="flex w-full items-center gap-3 px-5 py-4 text-left transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-brand/35"
+                      >
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[15px] font-bold text-[#1e4a7a]">
+                            {nome}
+                          </span>
+                          <span className="block text-xs text-ink-faint">
+                            {itens.length} discurso{itens.length === 1 ? "" : "s"}
+                          </span>
+                        </span>
+                        <ChevronDown
+                          size={18}
+                          className={`shrink-0 text-slate-400 transition-transform duration-200 ${abertoMes ? "rotate-180" : ""}`}
+                          aria-hidden="true"
+                        />
+                      </button>
+
+                      {abertoMes && (
+                        <div className="animate-fade-up border-t border-line px-4 pb-4 pt-3">
+                          {itens.length === 0 ? (
+                            <p className="py-3 text-center text-xs text-ink-faint">
+                              Nenhuma designação neste mês.
+                            </p>
+                          ) : (
+                            <>
+                              <ul className="flex flex-col gap-2">
+                                {itens.map((d) => {
                   const aberto = expandido === d.id;
                   return (
                     <li
@@ -969,6 +1035,28 @@ export default function ProgramacaoDiscursoPage() {
                       )}
                     </li>
                   );
+                                })}
+                              </ul>
+
+                              <button
+                                type="button"
+                                onClick={() => setLimpezaMes(mesAno)}
+                                disabled={limpandoProc}
+                                className="mt-3 flex h-10 w-full items-center justify-center gap-1.5 rounded-full border border-red-200 bg-white text-xs font-bold text-danger transition-colors hover:bg-danger hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-danger/35 disabled:cursor-not-allowed disabled:opacity-50"
+                              >
+                                {limpandoProc ? (
+                                  <Loader2 size={13} className="animate-spin" />
+                                ) : (
+                                  <Trash2 size={13} />
+                                )}
+                                Limpar programações do mês
+                              </button>
+                            </>
+                          )}
+                        </div>
+                      )}
+                    </li>
+                  );
                 })}
               </ul>
             )}
@@ -1086,13 +1174,13 @@ export default function ProgramacaoDiscursoPage() {
 
       {/* Confirmação de limpeza mensal */}
       <ConfirmDialog
-        aberto={confirmLimpar}
+        aberto={limpezaMes !== null}
         titulo="Limpar programações do mês"
-        mensagem={`Serão excluídas todas as designações de ${mesPorExtenso(mesFiltro)} (${designacoesDoMes.length} encontradas). O histórico de discursos será preservado.`}
+        mensagem={`Serão excluídas todas as designações de ${limpezaMes ? mesPorExtenso(limpezaMes) : ""} (${limpezaMes ? (designacoesPorMes.get(limpezaMes.slice(5, 7)) ?? []).length : 0} encontradas). O histórico de discursos será preservado.`}
         textoConfirmar="Limpar mês"
         processando={limpandoProc}
-        onConfirmar={() => void handleLimparMes()}
-        onCancelar={() => setConfirmLimpar(false)}
+        onConfirmar={() => limpezaMes && void handleLimparMes(limpezaMes)}
+        onCancelar={() => setLimpezaMes(null)}
       />
     </div>
   );
