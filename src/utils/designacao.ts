@@ -276,26 +276,3 @@ export function ultimaUtilizacaoPorTema(
   );
 }
 
-/* ---------- Reuniões ---------- */
-
-const DIAS_SEMANA = [
-  "domingo",
-  "segunda-feira",
-  "terça-feira",
-  "quarta-feira",
-  "quinta-feira",
-  "sexta-feira",
-  "sábado",
-];
-
-/** "19:00" + dia 0..6 -> "domingo às 19:00". */
-export function formatarReuniao(
-  info?: { horario?: string; dia?: number } | null,
-): string | null {
-  if (!info?.horario) return null;
-  const dia =
-    typeof info.dia === "number" && info.dia >= 0 && info.dia <= 6
-      ? DIAS_SEMANA[info.dia]
-      : null;
-  return dia ? `${dia} às ${info.horario}` : `às ${info.horario}`;
-}

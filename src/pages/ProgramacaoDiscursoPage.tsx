@@ -5,7 +5,6 @@ import {
   CalendarDays,
   Check,
   ChevronDown,
-  Info,
   Loader2,
   Pencil,
   RefreshCw,
@@ -24,7 +23,6 @@ import {
   assinarDesignacoes,
   assinarFontesConflito,
   assinarHistorico,
-  buscarReunioes,
   excluirDesignacao,
   limparMesProgramacao,
   salvarDesignacao,
@@ -39,7 +37,6 @@ import {
   faixaDoMes,
   filtrarOradores,
   filtrarTemas,
-  formatarReuniao,
   montarOradores,
   oradorConflita,
   rawDeDataLocal,
@@ -53,7 +50,6 @@ import type {
   Designacao,
   HistoricoDiscurso,
   OradorOpcao,
-  ReuniaoInfo,
   StatusDesignacao,
   TipoOrador,
 } from "../types/designacao";
@@ -97,7 +93,6 @@ export default function ProgramacaoDiscursoPage() {
   const [fontesExternas, setFontesExternas] = useState<FontesExternas | null>(null);
   const [oradores, setOradores] = useState<OradorOpcao[]>([]);
   const [temas, setTemas] = useState<Tema[]>([]);
-  const [reunioes, setReunioes] = useState<ReuniaoInfo | null>(null);
 
   // Formulário
   const [dataRaw, setDataRaw] = useState("");
@@ -169,11 +164,6 @@ export default function ProgramacaoDiscursoPage() {
         console.error("Erro ao carregar oradores:", e);
         toast("error", mensagemErroFirestore(e));
       });
-    buscarReunioes()
-      .then((r) => {
-        if (ativo) setReunioes(r);
-      })
-      .catch((e) => console.error("Erro ao ler configuracoes/reunioes:", e));
     return () => {
       ativo = false;
     };
@@ -427,16 +417,6 @@ export default function ProgramacaoDiscursoPage() {
     };
   }, [historicos]);
 
-  const reunioesTexto = useMemo(() => {
-    const fim = formatarReuniao(reunioes?.fimSemana);
-    const meio = formatarReuniao(reunioes?.meioSemana);
-    const partes = [
-      fim ? `Reunião de fim de semana: ${fim}` : null,
-      meio ? `Reunião do meio de semana: ${meio}` : null,
-    ].filter(Boolean);
-    return partes.length ? partes.join("  ·  ") : null;
-  }, [reunioes]);
-
   const aoVoltar = () => {
     if (editando) {
       cancelarEdicao();
@@ -528,20 +508,6 @@ export default function ProgramacaoDiscursoPage() {
             aria-label="Nova designação de discurso"
             className="animate-fade-up flex flex-col gap-4"
           >
-            {/* Info da reunião */}
-            {reunioesTexto && (
-              <div className="flex items-start gap-3 rounded-3xl border border-line bg-white/80 px-4 py-3 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
-                <Info
-                  size={16}
-                  className="mt-0.5 shrink-0 text-brand"
-                  aria-hidden="true"
-                />
-                <p className="text-xs font-medium leading-relaxed text-ink-soft">
-                  {reunioesTexto}
-                </p>
-              </div>
-            )}
-
             {editando && (
               <div className="flex items-center justify-between gap-3 rounded-3xl border border-brand/30 bg-brand-tint/60 px-4 py-3">
                 <p className="text-xs font-semibold text-brand">

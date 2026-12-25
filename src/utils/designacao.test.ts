@@ -7,7 +7,6 @@ import {
   faixaDoMes,
   filtrarOradores,
   filtrarTemas,
-  formatarReuniao,
   montarOradores,
   oradorConflita,
   rawDeDataLocal,
@@ -270,11 +269,3 @@ test("ultimaUtilizacaoPorTema: data mais recente por temaId", () => {
   assert.equal(t77?.ultimaDataRaw, "2026-02-01");
 });
 
-/* ---------- Reuniões ---------- */
-
-test("formatarReuniao monta texto com dia e horário", () => {
-  assert.equal(formatarReuniao({ dia: 0, horario: "19:00" }), "domingo às 19:00");
-  assert.equal(formatarReuniao({ dia: 4, horario: "19:30" }), "quinta-feira às 19:30");
-  assert.equal(formatarReuniao({ horario: "19:00" }), "às 19:00");
-  assert.equal(formatarReuniao(null), null);
-});

@@ -57,12 +57,6 @@ export interface DesignacaoConflito {
   status?: unknown;
 }
 
-/** Informações da reunião (configuracoes/reunioes). */
-export interface ReuniaoInfo {
-  fimSemana?: { horario?: string; dia?: number };
-  meioSemana?: { horario?: string; dia?: number };
-}
-
 /** Orador unificado para seleção (local ou visitante). */
 export interface OradorOpcao {
   /** Valor gravado em oradorId: publicadorId (local) ou id do doc (visitante). */

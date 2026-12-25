@@ -1,7 +1,6 @@
 import {
   collection,
   doc,
-  getDoc,
   getDocs,
   limit,
   onSnapshot,
@@ -22,7 +21,6 @@ import type {
   Ausencia,
   Designacao,
   HistoricoDiscurso,
-  ReuniaoInfo,
   StatusDesignacao,
   TipoOrador,
 } from "../types/designacao";
@@ -36,7 +34,6 @@ export const COL_INTERCAMBIO = "programacao_intercambio";
 export const COL_INTERCAMBIO_LS = "programacao_intercambio_ls";
 export const COL_HISTORICO = "historico_discursos";
 export const COL_AUSENCIAS = "ausencias";
-export const COL_CONFIGURACOES = "configuracoes";
 
 const TAMANHO_LOTE = 400;
 
@@ -202,12 +199,6 @@ export function assinarFontesConflito(
   ];
 
   return () => subs.forEach((u) => u());
-}
-
-/** Lê configuracoes/reunioes (informações da reunião). */
-export async function buscarReunioes(): Promise<ReuniaoInfo | null> {
-  const snap = await getDoc(doc(db, COL_CONFIGURACOES, "reunioes"));
-  return snap.exists() ? (snap.data() as ReuniaoInfo) : null;
 }
 
 /* ---------- Escrita ----------
