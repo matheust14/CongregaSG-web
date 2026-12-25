@@ -16,6 +16,9 @@ const OradoresLocaisPage = lazy(() => import("./pages/OradoresLocaisPage"));
 const OradoresVisitantesPage = lazy(
   () => import("./pages/OradoresVisitantesPage"),
 );
+const ProgramacaoDiscursoPage = lazy(
+  () => import("./pages/ProgramacaoDiscursoPage"),
+);
 
 function rotaProtegida(element: ReactNode) {
   return (
@@ -54,6 +57,10 @@ export default function App() {
           <Route
             path="/arranjo-oradores/visitantes"
             element={rotaProtegida(<OradoresVisitantesPage />)}
+          />
+          <Route
+            path="/arranjo-oradores/designacao"
+            element={rotaProtegida(<ProgramacaoDiscursoPage />)}
           />
           <Route
             path="/configuracoes"

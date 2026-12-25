@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentType } from "react"
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import {
+  CalendarDays,
   FileText,
   Home,
   Search,
@@ -56,6 +57,13 @@ const DESTINOS: Destino[] = [
     rota: "/arranjo-oradores/visitantes",
     Icon: OradorVisitanteIcon,
     palavras: "oradores visitantes externos congregacao",
+  },
+  {
+    label: "Designação de discursos",
+    descricao: "Arranjo de Oradores",
+    rota: "/arranjo-oradores/designacao",
+    Icon: CalendarDays,
+    palavras: "designacao programacao discursos publicos data tema",
   },
   {
     label: "Configurações",

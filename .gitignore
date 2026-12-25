@@ -14,3 +14,6 @@ adminsdk-*.json
 # Exports de dados pessoais — nunca versionar
 publicadores.json
 oradores_locais.json
+temas_discursos.json
+firebase-backup-*/
+*.backup.json
