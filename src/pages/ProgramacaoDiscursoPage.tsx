@@ -20,6 +20,7 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import { useToast } from "../components/Toast";
 import ConfirmDialog from "../components/ConfirmDialog";
 import BottomSheet from "../components/BottomSheet";
+import DateField from "../components/datas/DateField";
 import {
   alterarStatusDesignacao,
   assinarDesignacoes,
@@ -428,6 +429,12 @@ export default function ProgramacaoDiscursoPage() {
     return mapa;
   }, [designacoes, ano]);
 
+  /** Datas já com designação — marcadas como ocupadas no DatePicker. */
+  const datasOcupadas = useMemo(
+    () => new Set(designacoes.map((d) => d.dataRaw)),
+    [designacoes],
+  );
+
   const alternarMes = (mm: string) =>
     setMesesAbertos((prev) => {
       const novo = new Set(prev);
@@ -563,18 +570,13 @@ export default function ProgramacaoDiscursoPage() {
 
             {/* Data */}
             <div className="rounded-3xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)]">
-              <label
-                htmlFor="designacao-data"
-                className="text-sm font-semibold text-ink"
-              >
-                Data do discurso <span className="text-danger">*</span>
-              </label>
-              <input
+              <DateField
                 id="designacao-data"
-                type="date"
+                rotulo="Data do discurso"
+                obrigatorio
                 value={dataRaw}
-                onChange={(e) => setDataRaw(e.target.value)}
-                className="mt-2 h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-[15px] text-ink transition-[border-color,background-color,box-shadow] duration-200 focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/10"
+                onChange={setDataRaw}
+                ocupadas={datasOcupadas}
               />
               {dataValida && (
                 <p className="mt-2 text-xs font-medium text-ink-faint">
@@ -877,10 +879,12 @@ export default function ProgramacaoDiscursoPage() {
                   const itens = designacoesPorMes.get(mm) ?? [];
                   const abertoMes = mesesAbertos.has(mm);
                   const mesAno = `${ano}-${mm}`;
+                  const ehMesAtual =
+                    ano === new Date().getFullYear() && mm === mesAtualMm();
                   return (
                     <li
                       key={mm}
-                      className="overflow-hidden rounded-3xl border border-line bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)]"
+                      className={`overflow-hidden rounded-3xl border border-line bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)] ${ehMesAtual ? "ring-2 ring-brand/30" : ""}`}
                     >
                       <button
                         type="button"
@@ -889,8 +893,15 @@ export default function ProgramacaoDiscursoPage() {
                         className="flex w-full items-center gap-3 px-5 py-4 text-left transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-brand/35"
                       >
                         <span className="min-w-0 flex-1">
-                          <span className="block text-[15px] font-bold text-[#1e4a7a]">
-                            {nome}
+                          <span className="flex items-center gap-1.5">
+                            <span className="block text-[15px] font-bold text-[#1e4a7a]">
+                              {nome}
+                            </span>
+                            {ehMesAtual && (
+                              <span className="rounded-full bg-brand-tint px-1.5 py-0.5 text-[10px] font-bold text-brand">
+                                Atual
+                              </span>
+                            )}
                           </span>
                           <span className="block text-xs text-ink-faint">
                             {itens.length} discurso{itens.length === 1 ? "" : "s"}

@@ -4,59 +4,25 @@ import type { OradorLocal } from "../types/oradorLocal.ts";
 import type { OradorVisitante } from "../types/oradorVisitante.ts";
 import type { Tema } from "../types/tema.ts";
 
-/* ---------- Datas (sempre em horário local, sem conversão UTC) ---------- */
-
-const RE_RAW = /^\d{4}-\d{2}-\d{2}$/;
-
-/** "AAAA-MM-DD" a partir de um Date usando componentes locais. */
-export function rawDeDataLocal(d: Date): string {
-  const a = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const dia = String(d.getDate()).padStart(2, "0");
-  return `${a}-${m}-${dia}`;
-}
-
-/** Date local à meia-noite a partir de "AAAA-MM-DD". */
-export function dataLocalDeRaw(raw: string): Date {
-  const [a, m, d] = raw.split("-").map(Number);
-  return new Date(a, m - 1, d);
-}
-
-export function rawValido(raw: string): boolean {
-  return RE_RAW.test(raw);
-}
-
-/** "DD/MM/AAAA" a partir de "AAAA-MM-DD". */
-export function exibicaoDeRaw(raw: string): string {
-  const [a, m, d] = raw.split("-");
-  return `${d}/${m}/${a}`;
-}
-
-/** "AAAA-MM-DD" -> Date local; null se inválida. */
-export function dataOpcionalDeRaw(raw: string): Date | null {
-  if (!rawValido(raw)) return null;
-  const d = dataLocalDeRaw(raw);
-  return Number.isNaN(d.getTime()) ? null : d;
-}
-
-/**
- * dataExpiracao = dia seguinte à dataRaw, calculado em data local.
- * Cobre viradas de mês, ano e anos bissextos (ex.: 31/12 -> 01/01,
- * 28/02 -> 01/03 ou 29/02 -> 01/03).
+/* ---------- Datas ----------
+ * Implementação em ./datas.ts (fonte única de datas pt-BR).
+ * Reexportadas aqui para manter os imports existentes.
  */
-export function calcularExpiracao(dataRaw: string): string {
-  const d = dataLocalDeRaw(dataRaw);
-  d.setDate(d.getDate() + 1);
-  return rawDeDataLocal(d);
-}
+import {
+  exibicaoDeRaw,
+  rawDeDataLocal,
+  rawValido,
+} from "./datas.ts";
 
-/** "AAAA-MM" (input type=month) -> { inicio: "AAAA-MM-01", fim: "AAAA-MM-31" }. */
-export function faixaDoMes(mesAno: string): { inicio: string; fim: string } {
-  const [a, m] = mesAno.split("-").map(Number);
-  const ultimoDia = new Date(a, m, 0).getDate();
-  const mm = String(m).padStart(2, "0");
-  return { inicio: `${a}-${mm}-01`, fim: `${a}-${mm}-${String(ultimoDia).padStart(2, "0")}` };
-}
+export {
+  calcularExpiracao,
+  dataLocalDeRaw,
+  dataOpcionalDeRaw,
+  exibicaoDeRaw,
+  faixaDoMes,
+  rawDeDataLocal,
+  rawValido,
+} from "./datas.ts";
 
 /* ---------- Oradores ---------- */
 
