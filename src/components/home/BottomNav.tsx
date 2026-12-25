@@ -34,7 +34,7 @@ const SUBITENS: SubItem[] = [
     Icon: OradorVisitanteIcon,
   },
   {
-    label: "Designação de discursos",
+    label: "Designação de discursos públicos",
     to: "/arranjo-oradores/designacao",
     Icon: CalendarDays,
   },
@@ -179,7 +179,7 @@ export default function BottomNav() {
             <div
               role="menu"
               aria-label="Arranjo de Oradores"
-              className="absolute bottom-[calc(100%+10px)] right-0 w-56 max-w-[calc(100vw-2rem)] origin-bottom-right animate-scale-in rounded-2xl border border-white/60 bg-white/90 p-1.5 shadow-[0_12px_40px_rgba(43,127,212,0.20),0_2px_8px_rgba(16,24,40,0.08)] backdrop-blur-xl"
+              className="absolute bottom-[calc(100%+10px)] right-0 w-64 max-w-[calc(100vw-2rem)] origin-bottom-right animate-scale-in rounded-2xl border border-white/60 bg-white/90 p-1.5 shadow-[0_12px_40px_rgba(43,127,212,0.20),0_2px_8px_rgba(16,24,40,0.08)] backdrop-blur-xl"
             >
               {SUBITENS.map(({ label, to, Icon }) => (
                 <NavLink
@@ -188,7 +188,7 @@ export default function BottomNav() {
                   role="menuitem"
                   onClick={() => setPainelAberto(false)}
                   className={({ isActive }) =>
-                    `flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-sm font-semibold transition-colors duration-(--dur-fast) ${
+                    `flex min-h-11 items-center gap-3 whitespace-nowrap rounded-xl px-3.5 text-[13px] font-semibold transition-colors duration-(--dur-fast) ${
                       isActive
                         ? "bg-brand-tint text-[#2b7bd6]"
                         : "text-ink-body hover:bg-brand hover:text-white"

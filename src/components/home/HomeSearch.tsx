@@ -60,7 +60,7 @@ const DESTINOS: Destino[] = [
     palavras: "oradores visitantes externos congregacao",
   },
   {
-    label: "Designação de discursos",
+    label: "Designação de discursos públicos",
     descricao: "Arranjo de Oradores",
     rota: "/arranjo-oradores/designacao",
     Icon: CalendarDays,
