@@ -35,7 +35,7 @@ const SUBITENS: SubItem[] = [
     Icon: OradorVisitanteIcon,
   },
   {
-    label: "Designação de discursos públicos",
+    label: "Desig. de discursos públicos",
     to: "/arranjo-oradores/designacao",
     Icon: DesignacaoIcon,
   },
