@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentType } from "react"
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import {
+  Building2,
   CalendarDays,
   FileText,
   Home,
@@ -71,6 +72,13 @@ const DESTINOS: Destino[] = [
     rota: "/configuracoes",
     Icon: Settings,
     palavras: "configuracoes ajustes conta perfil",
+  },
+  {
+    label: "Configurações da Congregação",
+    descricao: "Dados e horários",
+    rota: "/configuracoes/congregacao",
+    Icon: Building2,
+    palavras: "configuracoes congregacao dados horarios reuniao cidade estado",
   },
 ];
 
