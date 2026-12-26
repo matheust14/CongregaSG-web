@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   CalendarDays,
-  Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -22,7 +21,6 @@ import ConfirmDialog from "../components/ConfirmDialog";
 import BottomSheet from "../components/BottomSheet";
 import DateField from "../components/datas/DateField";
 import {
-  alterarStatusDesignacao,
   assinarDesignacoes,
   assinarFontesConflito,
   excluirDesignacao,
@@ -123,7 +121,6 @@ export default function ProgramacaoDiscursoPage() {
   const [expandido, setExpandido] = useState<string | null>(null);
   const [excluindo, setExcluindo] = useState<Designacao | null>(null);
   const [excluindoProc, setExcluindoProc] = useState(false);
-  const [statusMudando, setStatusMudando] = useState<string | null>(null);
   const [limpezaMes, setLimpezaMes] = useState<string | null>(null);
   const [limpandoProc, setLimpandoProc] = useState(false);
 
@@ -350,18 +347,6 @@ export default function ProgramacaoDiscursoPage() {
   };
 
   /* ---------- Status / exclusão / limpeza ---------- */
-
-  const handleStatus = async (d: Designacao) => {
-    setStatusMudando(d.id);
-    try {
-      await alterarStatusDesignacao(d.id, "aceito");
-      toast("success", `Status alterado para ${ROTULO_STATUS.aceito.toLowerCase()}.`);
-    } catch (e) {
-      toast("error", mensagemErroFirestore(e));
-    } finally {
-      setStatusMudando(null);
-    }
-  };
 
   const handleExcluir = async (manterHistorico: boolean) => {
     if (!excluindo) return;
@@ -964,25 +949,6 @@ export default function ProgramacaoDiscursoPage() {
                               </dd>
                             </div>
                           </dl>
-
-                          {/* Status manual */}
-                          {d.status !== "aceito" && (
-                            <div className="mt-3">
-                              <button
-                                type="button"
-                                onClick={() => void handleStatus(d)}
-                                disabled={statusMudando === d.id}
-                                className="flex h-9 w-full items-center justify-center gap-1.5 rounded-full bg-emerald-600 text-xs font-bold text-white transition-colors hover:bg-emerald-700 disabled:opacity-60"
-                              >
-                                {statusMudando === d.id ? (
-                                  <Loader2 size={13} className="animate-spin" />
-                                ) : (
-                                  <Check size={13} />
-                                )}
-                                Aceitar
-                              </button>
-                            </div>
-                          )}
 
                           {/* Editar / excluir */}
                           <div className="mt-2 flex gap-2">
