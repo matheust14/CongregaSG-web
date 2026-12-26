@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, BarChart3, Loader2, RefreshCw } from "lucide-react";
 import { usePageMeta } from "../hooks/usePageMeta";
+import DateField from "../components/datas/DateField";
 import { assinarHistorico } from "../services/designacaoService";
 import { mensagemErroFirestore } from "../services/temasService";
 import {
@@ -24,6 +25,8 @@ export default function ControleDiscursosPage() {
     null,
   );
   const [erro, setErro] = useState<string | null>(null);
+  const [dataInicio, setDataInicio] = useState("");
+  const [dataFim, setDataFim] = useState("");
 
   useEffect(() => {
     const unsub = assinarHistorico(
@@ -41,7 +44,12 @@ export default function ControleDiscursosPage() {
   }, []);
 
   const estatisticas = useMemo(() => {
-    const hs = (historicos ?? []).map((h) => ({
+    const filtrados = (historicos ?? []).filter(
+      (h) =>
+        (!dataInicio || h.dataRaw >= dataInicio) &&
+        (!dataFim || h.dataRaw <= dataFim),
+    );
+    const hs = filtrados.map((h) => ({
       oradorId: h.oradorId,
       oradorNome: h.oradorNome,
       dataRaw: h.dataRaw,
@@ -53,8 +61,9 @@ export default function ControleDiscursosPage() {
     return {
       ultimas: ultimasDesignacoesPorOrador(hs),
       temas: ultimaUtilizacaoPorTema(hs),
+      total: filtrados.length,
     };
-  }, [historicos]);
+  }, [historicos, dataInicio, dataFim]);
 
   const carregando = historicos === null;
 
@@ -97,6 +106,40 @@ export default function ControleDiscursosPage() {
           </div>
         )}
 
+        {!erro && !carregando && (historicos ?? []).length > 0 && (
+          <div className="animate-fade-up rounded-3xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)]">
+            <p className="text-sm font-bold text-ink">Filtrar por data</p>
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <DateField
+                id="controle-data-inicio"
+                rotulo="De"
+                opcional
+                value={dataInicio}
+                onChange={setDataInicio}
+              />
+              <DateField
+                id="controle-data-fim"
+                rotulo="Até"
+                opcional
+                value={dataFim}
+                onChange={setDataFim}
+              />
+            </div>
+            {(dataInicio || dataFim) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setDataInicio("");
+                  setDataFim("");
+                }}
+                className="mt-3 flex h-9 w-full items-center justify-center rounded-full border border-line bg-white text-xs font-bold text-ink-soft transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+              >
+                Limpar filtros
+              </button>
+            )}
+          </div>
+        )}
+
         {carregando ? (
           <div className="flex items-center justify-center gap-2 rounded-3xl border border-line bg-white px-6 py-12 text-sm font-medium text-ink-faint">
             <Loader2 size={16} className="animate-spin" />
@@ -113,6 +156,17 @@ export default function ControleDiscursosPage() {
             </p>
           </div>
         ) : !erro ? (
+          estatisticas.total === 0 ? (
+            <div className="flex flex-col items-center rounded-3xl border border-line bg-white px-6 py-10 text-center">
+              <BarChart3 size={28} className="mb-2 text-slate-300" />
+              <p className="text-sm font-semibold text-ink">
+                Nenhum discurso no período selecionado
+              </p>
+              <p className="mt-1 text-xs text-ink-faint">
+                Ajuste as datas do filtro ou limpe para ver todo o histórico.
+              </p>
+            </div>
+          ) : (
           <div className="animate-fade-up flex flex-col gap-3">
             <div className="rounded-3xl border border-line bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)]">
               <p className="text-xs font-bold uppercase tracking-wide text-ink-faint">
@@ -165,6 +219,7 @@ export default function ControleDiscursosPage() {
               )}
             </div>
           </div>
+          )
         ) : null}
       </main>
     </div>
