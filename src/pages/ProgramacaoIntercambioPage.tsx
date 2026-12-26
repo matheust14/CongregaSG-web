@@ -772,7 +772,7 @@ export default function ProgramacaoIntercambioPage() {
                   type="text"
                   value={detalhes}
                   onChange={(e) => setDetalhes(e.target.value)}
-                  placeholder="Ex.: trazer memento"
+                  placeholder="Opcional — anotações sobre o intercâmbio"
                   className={`${CLASSE_CAMPO} mt-2`}
                 />
               </div>
