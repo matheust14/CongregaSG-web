@@ -1,21 +1,23 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   BarChart3,
+  CalendarDays,
   ChevronDown,
   Loader2,
   RefreshCw,
 } from "lucide-react";
 import { usePageMeta } from "../hooks/usePageMeta";
-import DateField from "../components/datas/DateField";
+import BottomSheet from "../components/BottomSheet";
+import MonthYearPicker from "../components/datas/MonthYearPicker";
 import {
   assinarDesignacoes,
   assinarHistorico,
 } from "../services/designacaoService";
 import { mensagemErroFirestore } from "../services/temasService";
-import { ultimaUtilizacaoPorTema } from "../utils/designacao";
-import { exibicaoDeRaw } from "../utils/datas";
+import { mesAnoAtual, mesAnoRaw, tituloMesAno } from "../utils/datas";
 import type { Designacao, HistoricoDiscurso } from "../types/designacao";
 
 function rotuloMesAno(mesAno: string): string {
@@ -30,6 +32,12 @@ function rotuloMesAno(mesAno: string): string {
 /** "AAAA-MM" no fuso local a partir de um Date. */
 function mesAnoDeData(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+}
+
+/** "AAAA-MM" -> "Dezembro 2026". */
+function rotuloMesFiltro(mesAno: string): string {
+  const [a, m] = mesAno.split("-").map(Number);
+  return tituloMesAno(a, m);
 }
 
 /** "dd/mm/aaaa às hh:mm" no fuso local. */
@@ -53,8 +61,9 @@ export default function ControleDiscursosPage() {
   );
   const [designacoes, setDesignacoes] = useState<Designacao[] | null>(null);
   const [erro, setErro] = useState<string | null>(null);
-  const [dataInicio, setDataInicio] = useState("");
-  const [dataFim, setDataFim] = useState("");
+  const [mesFiltro, setMesFiltro] = useState(""); // "AAAA-MM" ou "" = todos
+  const [sheetMes, setSheetMes] = useState(false);
+  const hoje = mesAnoAtual();
   const [aba, setAba] = useState<"discursos" | "atualizacoes">("discursos");
   const [mesesAbertos, setMesesAbertos] = useState<Set<string>>(new Set());
   const [mesesFechados, setMesesFechados] = useState<Set<string>>(new Set());
@@ -85,36 +94,11 @@ export default function ControleDiscursosPage() {
     return unsub;
   }, []);
 
-  const estatisticas = useMemo(() => {
-    const filtrados = (historicos ?? []).filter(
-      (h) =>
-        (!dataInicio || h.dataRaw >= dataInicio) &&
-        (!dataFim || h.dataRaw <= dataFim),
-    );
-    const hs = filtrados.map((h) => ({
-      oradorId: h.oradorId,
-      oradorNome: h.oradorNome,
-      dataRaw: h.dataRaw,
-      temaId: h.temaId,
-      temaNumero: h.temaNumero,
-      temaTitulo: h.temaTitulo,
-      tipoOrador: h.tipoOrador,
-    }));
-    return {
-      temas: ultimaUtilizacaoPorTema(hs),
-      total: filtrados.length,
-    };
-  }, [historicos, dataInicio, dataFim]);
-
   /* Aba "Últimos discursos": todos os discursos do histórico (realizados
      e futuros), agrupados pelo mês/ano da data do discurso. */
   const gruposUltimosDiscursos = useMemo(() => {
     const filtrados = (historicos ?? [])
-      .filter(
-        (h) =>
-          (!dataInicio || h.dataRaw >= dataInicio) &&
-          (!dataFim || h.dataRaw <= dataFim),
-      )
+      .filter((h) => !mesFiltro || h.dataRaw.slice(0, 7) === mesFiltro)
       .sort((a, b) => b.dataRaw.localeCompare(a.dataRaw));
     const mapa = new Map<string, HistoricoDiscurso[]>();
     for (const h of filtrados) {
@@ -124,7 +108,7 @@ export default function ControleDiscursosPage() {
     return [...mapa.entries()]
       .sort(([a], [b]) => b.localeCompare(a))
       .map(([chave, itens]) => ({ chave, itens, rotulo: rotuloMesAno(chave) }));
-  }, [historicos, dataInicio, dataFim]);
+  }, [historicos, mesFiltro]);
 
   /* Aba "Últimas atualizações": designações com atualizadoEm, agrupadas
      pelo mês/ano local da atualização. Registros sem o campo não entram. */
@@ -133,10 +117,9 @@ export default function ControleDiscursosPage() {
       const ts = d.atualizadoEm;
       if (!ts || typeof ts.toDate !== "function") return [];
       const dt = ts.toDate();
-      const diaRaw = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
-      if (dataInicio && diaRaw < dataInicio) return [];
-      if (dataFim && diaRaw > dataFim) return [];
-      return [{ d, dt, mesAno: mesAnoDeData(dt) }];
+      const mesAno = mesAnoDeData(dt);
+      if (mesFiltro && mesAno !== mesFiltro) return [];
+      return [{ d, dt, mesAno }];
     });
     filtrados.sort((a, b) => b.dt.getTime() - a.dt.getTime());
     const mapa = new Map<string, typeof filtrados>();
@@ -150,7 +133,7 @@ export default function ControleDiscursosPage() {
         itens: lista,
         rotulo: rotuloMesAno(chave),
       }));
-  }, [designacoes, dataInicio, dataFim]);
+  }, [designacoes, mesFiltro]);
 
   const carregando = historicos === null || designacoes === null;
 
@@ -215,33 +198,31 @@ export default function ControleDiscursosPage() {
           ((historicos ?? []).length > 0 ||
             (designacoes ?? []).length > 0) && (
           <div className="animate-fade-up rounded-3xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)]">
-            <p className="text-sm font-bold text-ink">Filtrar por data</p>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <DateField
-                id="controle-data-inicio"
-                rotulo="De"
-                opcional
-                value={dataInicio}
-                onChange={setDataInicio}
+            <p className="text-sm font-bold text-ink">Filtrar por mês</p>
+            <button
+              type="button"
+              onClick={() => setSheetMes(true)}
+              aria-haspopup="dialog"
+              className="mt-3 flex h-12 w-full items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-left text-[15px] transition-[border-color,background-color,box-shadow] duration-200 hover:border-brand/40 focus:outline-none focus:ring-4 focus:ring-brand/10"
+            >
+              <CalendarDays
+                size={18}
+                className={mesFiltro ? "shrink-0 text-brand" : "shrink-0 text-ink-faint"}
+                aria-hidden="true"
               />
-              <DateField
-                id="controle-data-fim"
-                rotulo="Até"
-                opcional
-                value={dataFim}
-                onChange={setDataFim}
-              />
-            </div>
-            {(dataInicio || dataFim) && (
+              <span
+                className={`min-w-0 flex-1 truncate ${mesFiltro ? "font-medium text-ink" : "text-ink-faint"}`}
+              >
+                {mesFiltro ? rotuloMesFiltro(mesFiltro) : "Todos os meses"}
+              </span>
+            </button>
+            {mesFiltro && (
               <button
                 type="button"
-                onClick={() => {
-                  setDataInicio("");
-                  setDataFim("");
-                }}
+                onClick={() => setMesFiltro("")}
                 className="mt-3 flex h-9 w-full items-center justify-center rounded-full border border-line bg-white text-xs font-bold text-ink-soft transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
               >
-                Limpar filtros
+                Limpar filtro
               </button>
             )}
           </div>
@@ -261,7 +242,7 @@ export default function ControleDiscursosPage() {
               Nenhum registro no histórico
             </p>
             <p className="mt-1 text-xs text-ink-faint">
-              As estatísticas aparecem após a primeira designação de discurso.
+              Os registros aparecem após a primeira designação de discurso.
             </p>
           </div>
         ) : !erro ? (
@@ -392,34 +373,36 @@ export default function ControleDiscursosPage() {
             </div>
           )}
 
-          <div className="animate-fade-up rounded-3xl border border-line bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)]">
-              <p className="text-xs font-bold uppercase tracking-wide text-ink-faint">
-                Última utilização dos temas
-              </p>
-              {estatisticas.temas.length === 0 ? (
-                <p className="mt-2 text-xs text-ink-faint">Sem registros.</p>
-              ) : (
-                <ul className="mt-2 flex flex-col gap-1.5">
-                  {estatisticas.temas.slice(0, 10).map((t) => (
-                    <li
-                      key={t.temaChave}
-                      className="flex items-center justify-between gap-2 text-xs"
-                    >
-                      <span className="min-w-0 truncate font-medium text-ink">
-                        {t.temaNumero != null && `${t.temaNumero}. `}
-                        {t.temaTitulo ?? ""}
-                      </span>
-                      <span className="shrink-0 font-semibold text-ink-faint">
-                        {exibicaoDeRaw(t.ultimaDataRaw)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
           </>
           ) : null}
       </main>
+
+      {createPortal(
+        <BottomSheet
+          aberto={sheetMes}
+          onFechar={() => setSheetMes(false)}
+          rotulo="Filtrar por mês"
+        >
+          <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-1">
+            <MonthYearPicker
+              ano={mesFiltro ? Number(mesFiltro.slice(0, 4)) : hoje.ano}
+              mesSelecionado={
+                mesFiltro ? Number(mesFiltro.slice(5, 7)) : undefined
+              }
+              mesAtualVisivel={
+                mesFiltro ? Number(mesFiltro.slice(5, 7)) : hoje.mes
+              }
+              onSelecionar={(a, m) => {
+                setMesFiltro(mesAnoRaw(a, m));
+                setSheetMes(false);
+              }}
+              onVoltar={() => setSheetMes(false)}
+              mostrarVoltar={false}
+            />
+          </div>
+        </BottomSheet>,
+        document.body,
+      )}
     </div>
   );
 }

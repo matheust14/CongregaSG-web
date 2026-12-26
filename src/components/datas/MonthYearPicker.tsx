@@ -12,6 +12,8 @@ interface MonthYearPickerProps {
   onSelecionar: (ano: number, mes: number) => void;
   /** Volta para a grade de dias. */
   onVoltar: () => void;
+  /** Exibe o botão "Voltar aos dias" (usado dentro do DatePicker). */
+  mostrarVoltar?: boolean;
 }
 
 /**
@@ -24,6 +26,7 @@ export default function MonthYearPicker({
   mesSelecionado,
   onSelecionar,
   onVoltar,
+  mostrarVoltar = true,
 }: MonthYearPickerProps) {
   const [anoGrade, setAnoGrade] = useState(ano);
   const hoje = mesAnoAtual();
@@ -85,13 +88,15 @@ export default function MonthYearPicker({
         })}
       </div>
 
-      <button
-        type="button"
-        onClick={onVoltar}
-        className="mt-3 flex h-10 w-full items-center justify-center rounded-full text-sm font-bold text-brand transition-colors hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
-      >
-        Voltar aos dias
-      </button>
+      {mostrarVoltar && (
+        <button
+          type="button"
+          onClick={onVoltar}
+          className="mt-3 flex h-10 w-full items-center justify-center rounded-full text-sm font-bold text-brand transition-colors hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/35"
+        >
+          Voltar aos dias
+        </button>
+      )}
     </div>
   );
 }
