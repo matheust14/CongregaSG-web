@@ -15,7 +15,7 @@ import {
 } from "../services/designacaoService";
 import { mensagemErroFirestore } from "../services/temasService";
 import { ultimaUtilizacaoPorTema } from "../utils/designacao";
-import { exibicaoDeRaw, hojeRaw } from "../utils/datas";
+import { exibicaoDeRaw } from "../utils/datas";
 import type { Designacao, HistoricoDiscurso } from "../types/designacao";
 
 function rotuloMesAno(mesAno: string): string {
@@ -106,34 +106,25 @@ export default function ControleDiscursosPage() {
     };
   }, [historicos, dataInicio, dataFim]);
 
-  const hoje = hojeRaw();
-
-  /* Aba "Últimos discursos": última designação por orador, só datas já
-     realizadas (dataRaw <= hoje), agrupadas pelo mês da data do discurso. */
+  /* Aba "Últimos discursos": todos os discursos do histórico (realizados
+     e futuros), agrupados pelo mês/ano da data do discurso. */
   const gruposUltimosDiscursos = useMemo(() => {
-    const filtrados = (historicos ?? []).filter(
-      (h) =>
-        h.dataRaw <= hoje &&
-        (!dataInicio || h.dataRaw >= dataInicio) &&
-        (!dataFim || h.dataRaw <= dataFim),
-    );
-    const porOrador = new Map<string, HistoricoDiscurso>();
-    for (const h of filtrados) {
-      const atual = porOrador.get(h.oradorId);
-      if (!atual || h.dataRaw > atual.dataRaw) porOrador.set(h.oradorId, h);
-    }
-    const itens = [...porOrador.values()].sort((a, b) =>
-      b.dataRaw.localeCompare(a.dataRaw),
-    );
+    const filtrados = (historicos ?? [])
+      .filter(
+        (h) =>
+          (!dataInicio || h.dataRaw >= dataInicio) &&
+          (!dataFim || h.dataRaw <= dataFim),
+      )
+      .sort((a, b) => b.dataRaw.localeCompare(a.dataRaw));
     const mapa = new Map<string, HistoricoDiscurso[]>();
-    for (const h of itens) {
+    for (const h of filtrados) {
       const chave = h.dataRaw.slice(0, 7);
       mapa.set(chave, [...(mapa.get(chave) ?? []), h]);
     }
     return [...mapa.entries()]
       .sort(([a], [b]) => b.localeCompare(a))
-      .map(([chave, lista]) => ({ chave, itens: lista, rotulo: rotuloMesAno(chave) }));
-  }, [historicos, dataInicio, dataFim, hoje]);
+      .map(([chave, itens]) => ({ chave, itens, rotulo: rotuloMesAno(chave) }));
+  }, [historicos, dataInicio, dataFim]);
 
   /* Aba "Últimas atualizações": designações com atualizadoEm, agrupadas
      pelo mês/ano local da atualização. Registros sem o campo não entram. */
@@ -160,28 +151,6 @@ export default function ControleDiscursosPage() {
         rotulo: rotuloMesAno(chave),
       }));
   }, [designacoes, dataInicio, dataFim]);
-
-  const gruposPorMes = useMemo(() => {
-    const filtrados = (historicos ?? []).filter(
-      (h) =>
-        (!dataInicio || h.dataRaw >= dataInicio) &&
-        (!dataFim || h.dataRaw <= dataFim),
-    );
-    const mapa = new Map<string, HistoricoDiscurso[]>();
-    for (const h of filtrados) {
-      const chave = h.dataRaw.slice(0, 7); // AAAA-MM
-      const lista = mapa.get(chave) ?? [];
-      lista.push(h);
-      mapa.set(chave, lista);
-    }
-    return [...mapa.entries()]
-      .sort(([a], [b]) => b.localeCompare(a))
-      .map(([chave, itens]) => ({
-        chave,
-        itens: [...itens].sort((a, b) => b.dataRaw.localeCompare(a.dataRaw)),
-        rotulo: rotuloMesAno(chave),
-      }));
-  }, [historicos, dataInicio, dataFim]);
 
   const carregando = historicos === null || designacoes === null;
 
@@ -331,7 +300,7 @@ export default function ControleDiscursosPage() {
               <div className="flex flex-col items-center rounded-3xl border border-line bg-white px-6 py-10 text-center">
                 <BarChart3 size={28} className="mb-2 text-slate-300" />
                 <p className="text-sm font-semibold text-ink">
-                  Nenhum discurso realizado no período
+                  Nenhum discurso no período
                 </p>
                 <p className="mt-1 text-xs text-ink-faint">
                   Ajuste as datas do filtro ou limpe para ver todo o histórico.
@@ -354,10 +323,10 @@ export default function ControleDiscursosPage() {
                       <ul className="flex flex-col">
                         {g.itens.map((h) => (
                           <li
-                            key={h.oradorId}
+                            key={`${h.oradorId}-${h.dataRaw}`}
                             className="flex items-center gap-3 border-b border-line/60 px-4 py-3 last:border-b-0"
                           >
-                            <span className="w-14 shrink-0 text-sm font-bold text-ink">
+                            <span className="w-20 shrink-0 text-sm font-bold text-ink">
                               {h.dataExibicao}
                             </span>
                             <span className="min-w-0 flex-1">
@@ -448,48 +417,6 @@ export default function ControleDiscursosPage() {
                 </ul>
               )}
             </div>
-
-          {gruposPorMes.length > 0 && (
-            <div className="animate-fade-up flex flex-col gap-3">
-              <p className="px-1 text-xs font-bold uppercase tracking-wide text-ink-faint">
-                Discursos por mês
-              </p>
-              {gruposPorMes.map((g) => (
-                <div
-                  key={g.chave}
-                  className="overflow-hidden rounded-3xl border border-line bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)]"
-                >
-                  <div className="flex items-center justify-between border-b border-line px-4 py-3">
-                    <p className="text-sm font-bold text-[#1e4a7a]">{g.rotulo}</p>
-                    <p className="text-xs font-semibold text-ink-faint">
-                      {g.itens.length} discurso{g.itens.length === 1 ? "" : "s"}
-                    </p>
-                  </div>
-                  <ul className="flex flex-col">
-                    {g.itens.map((h) => (
-                      <li
-                        key={`${h.oradorId}-${h.dataRaw}`}
-                        className="flex items-center gap-3 border-b border-line/60 px-4 py-3 last:border-b-0"
-                      >
-                        <span className="w-14 shrink-0 text-sm font-bold text-ink">
-                          {h.dataExibicao}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-semibold text-ink">
-                            {h.oradorNome}
-                          </span>
-                          <span className="block truncate text-xs text-ink-faint">
-                            {h.temaNumero != null && `${h.temaNumero}. `}
-                            {h.temaTitulo}
-                          </span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          )}
           </>
           ) : null}
       </main>
