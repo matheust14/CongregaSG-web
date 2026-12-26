@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
-import { FileText, Home, Mic, Users } from "lucide-react";
+import { BarChart3, FileText, Home, Mic, Users } from "lucide-react";
 import type { ComponentType } from "react";
 import DesignacaoIcon from "../DesignacaoIcon";
 import OradorVisitanteIcon from "../OradorVisitanteIcon";
@@ -38,6 +38,11 @@ const SUBITENS: SubItem[] = [
     label: "Desig. de discursos públicos",
     to: "/arranjo-oradores/designacao",
     Icon: DesignacaoIcon,
+  },
+  {
+    label: "Controle de discursos",
+    to: "/arranjo-oradores/controle-discursos",
+    Icon: BarChart3,
   },
 ];
 

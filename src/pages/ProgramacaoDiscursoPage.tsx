@@ -25,7 +25,6 @@ import {
   alterarStatusDesignacao,
   assinarDesignacoes,
   assinarFontesConflito,
-  assinarHistorico,
   excluirDesignacao,
   limparMesProgramacao,
   salvarDesignacao,
@@ -43,13 +42,10 @@ import {
   oradorConflita,
   rawValido,
   temasParaOrador,
-  ultimaUtilizacaoPorTema,
-  ultimasDesignacoesPorOrador,
   type FontesConflito,
 } from "../utils/designacao";
 import type {
   Designacao,
-  HistoricoDiscurso,
   OradorOpcao,
   StatusDesignacao,
   TipoOrador,
@@ -105,7 +101,6 @@ export default function ProgramacaoDiscursoPage() {
   const [erroCarga, setErroCarga] = useState<string | null>(null);
 
   const [designacoes, setDesignacoes] = useState<Designacao[]>([]);
-  const [historicos, setHistoricos] = useState<HistoricoDiscurso[]>([]);
   const [fontesExternas, setFontesExternas] = useState<FontesExternas | null>(null);
   const [oradores, setOradores] = useState<OradorOpcao[]>([]);
   const [temas, setTemas] = useState<Tema[]>([]);
@@ -150,10 +145,6 @@ export default function ProgramacaoDiscursoPage() {
   }, []);
 
   useEffect(() => {
-    const unsubH = assinarHistorico(
-      setHistoricos,
-      (e) => console.error("Erro ao ler historico_discursos:", e),
-    );
     const unsubF = assinarFontesConflito(
       setFontesExternas,
       (e) => console.error("Erro ao ler fontes de conflito:", e),
@@ -166,7 +157,6 @@ export default function ProgramacaoDiscursoPage() {
       },
     );
     return () => {
-      unsubH();
       unsubF();
       unsubT();
     };
@@ -361,11 +351,11 @@ export default function ProgramacaoDiscursoPage() {
 
   /* ---------- Status / exclusão / limpeza ---------- */
 
-  const handleStatus = async (d: Designacao, status: "aceito" | "recusado") => {
+  const handleStatus = async (d: Designacao) => {
     setStatusMudando(d.id);
     try {
-      await alterarStatusDesignacao(d.id, status);
-      toast("success", `Status alterado para ${ROTULO_STATUS[status].toLowerCase()}.`);
+      await alterarStatusDesignacao(d.id, "aceito");
+      toast("success", `Status alterado para ${ROTULO_STATUS.aceito.toLowerCase()}.`);
     } catch (e) {
       toast("error", mensagemErroFirestore(e));
     } finally {
@@ -442,24 +432,6 @@ export default function ProgramacaoDiscursoPage() {
       else novo.add(mm);
       return novo;
     });
-
-  /* ---------- Estatísticas ---------- */
-
-  const estatisticas = useMemo(() => {
-    const hs = historicos.map((h) => ({
-      oradorId: h.oradorId,
-      oradorNome: h.oradorNome,
-      dataRaw: h.dataRaw,
-      temaId: h.temaId,
-      temaNumero: h.temaNumero,
-      temaTitulo: h.temaTitulo,
-      tipoOrador: h.tipoOrador,
-    }));
-    return {
-      ultimas: ultimasDesignacoesPorOrador(hs),
-      temas: ultimaUtilizacaoPorTema(hs),
-    };
-  }, [historicos]);
 
   const aoVoltar = () => {
     if (editando) {
@@ -994,13 +966,13 @@ export default function ProgramacaoDiscursoPage() {
                           </dl>
 
                           {/* Status manual */}
-                          <div className="mt-3 flex gap-2">
-                            {d.status !== "aceito" && (
+                          {d.status !== "aceito" && (
+                            <div className="mt-3">
                               <button
                                 type="button"
-                                onClick={() => void handleStatus(d, "aceito")}
+                                onClick={() => void handleStatus(d)}
                                 disabled={statusMudando === d.id}
-                                className="flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-emerald-600 text-xs font-bold text-white transition-colors hover:bg-emerald-700 disabled:opacity-60"
+                                className="flex h-9 w-full items-center justify-center gap-1.5 rounded-full bg-emerald-600 text-xs font-bold text-white transition-colors hover:bg-emerald-700 disabled:opacity-60"
                               >
                                 {statusMudando === d.id ? (
                                   <Loader2 size={13} className="animate-spin" />
@@ -1009,19 +981,8 @@ export default function ProgramacaoDiscursoPage() {
                                 )}
                                 Aceitar
                               </button>
-                            )}
-                            {d.status !== "recusado" && (
-                              <button
-                                type="button"
-                                onClick={() => void handleStatus(d, "recusado")}
-                                disabled={statusMudando === d.id}
-                                className="flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-red-500 text-xs font-bold text-white transition-colors hover:bg-red-600 disabled:opacity-60"
-                              >
-                                <X size={13} />
-                                Recusar
-                              </button>
-                            )}
-                          </div>
+                            </div>
+                          )}
 
                           {/* Editar / excluir */}
                           <div className="mt-2 flex gap-2">
@@ -1070,70 +1031,6 @@ export default function ProgramacaoDiscursoPage() {
                   );
                 })}
               </ul>
-            )}
-
-            {/* Estatísticas do histórico */}
-            {!carregando && historicos.length > 0 && (
-              <div className="mt-2 flex flex-col gap-3">
-                <h2 className="px-1 text-sm font-bold text-ink">
-                  Estatísticas do histórico
-                </h2>
-
-                <div className="rounded-3xl border border-line bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)]">
-                  <p className="text-xs font-bold uppercase tracking-wide text-ink-faint">
-                    Últimas designações por orador
-                  </p>
-                  {estatisticas.ultimas.length === 0 ? (
-                    <p className="mt-2 text-xs text-ink-faint">
-                      Sem registros.
-                    </p>
-                  ) : (
-                    <ul className="mt-2 flex flex-col gap-1.5">
-                      {estatisticas.ultimas.map((u) => (
-                        <li
-                          key={`${u.oradorId}-${u.dataRaw}`}
-                          className="flex items-center justify-between gap-2 text-xs"
-                        >
-                          <span className="min-w-0 truncate font-medium text-ink">
-                            {u.oradorNome}
-                          </span>
-                          <span className="shrink-0 font-semibold text-ink-faint">
-                            {u.dataExibicao}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-
-                <div className="rounded-3xl border border-line bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)]">
-                  <p className="text-xs font-bold uppercase tracking-wide text-ink-faint">
-                    Última utilização dos temas
-                  </p>
-                  {estatisticas.temas.length === 0 ? (
-                    <p className="mt-2 text-xs text-ink-faint">
-                      Sem registros.
-                    </p>
-                  ) : (
-                    <ul className="mt-2 flex flex-col gap-1.5">
-                      {estatisticas.temas.slice(0, 10).map((t) => (
-                        <li
-                          key={t.temaChave}
-                          className="flex items-center justify-between gap-2 text-xs"
-                        >
-                          <span className="min-w-0 truncate font-medium text-ink">
-                            {t.temaNumero != null && `${t.temaNumero}. `}
-                            {t.temaTitulo ?? ""}
-                          </span>
-                          <span className="shrink-0 font-semibold text-ink-faint">
-                            {exibicaoDeRaw(t.ultimaDataRaw)}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </div>
             )}
           </section>
         )}

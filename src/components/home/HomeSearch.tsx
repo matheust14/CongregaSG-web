@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentType } from "react"
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import {
+  BarChart3,
   Building2,
   FileText,
   Home,
@@ -65,6 +66,13 @@ const DESTINOS: Destino[] = [
     rota: "/arranjo-oradores/designacao",
     Icon: DesignacaoIcon,
     palavras: "designacao programacao discursos publicos data tema",
+  },
+  {
+    label: "Controle de discursos",
+    descricao: "Arranjo de Oradores",
+    rota: "/arranjo-oradores/controle-discursos",
+    Icon: BarChart3,
+    palavras: "controle estatisticas historico discursos oradores temas",
   },
   {
     label: "Configurações",
