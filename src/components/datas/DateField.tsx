@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { CalendarDays } from "lucide-react";
 import BottomSheet from "../BottomSheet";
@@ -16,23 +16,9 @@ interface DateFieldProps
   className?: string;
 }
 
-function useEhMobile(): boolean {
-  const [mobile, setMobile] = useState(
-    () => window.matchMedia("(max-width: 767px)").matches,
-  );
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const aoMudar = () => setMobile(mq.matches);
-    mq.addEventListener("change", aoMudar);
-    return () => mq.removeEventListener("change", aoMudar);
-  }, []);
-  return mobile;
-}
-
 /**
- * Campo de data clicável: mostra a data por extenso e abre o DatePicker.
- * No celular abre um painel (BottomSheet) subindo de baixo;
- * no computador, um popover ancorado ao campo.
+ * Campo de data clicável: mostra a data por extenso e abre o DatePicker
+ * em um painel (BottomSheet) que sobe de baixo em qualquer tela.
  * Fecha ao escolher, clicar fora ou apertar Esc.
  */
 export default function DateField({
@@ -50,9 +36,7 @@ export default function DateField({
   className = "",
 }: DateFieldProps) {
   const [aberto, setAberto] = useState(false);
-  const mobile = useEhMobile();
   const gatilhoRef = useRef<HTMLButtonElement>(null);
-  const painelRef = useRef<HTMLDivElement>(null);
 
   const fechar = () => {
     setAberto(false);
@@ -60,51 +44,8 @@ export default function DateField({
     requestAnimationFrame(() => gatilhoRef.current?.focus());
   };
 
-  // Esc fecha o popover (o BottomSheet já trata Esc internamente)
-  useEffect(() => {
-    if (!aberto || mobile) return;
-    const aoTeclar = (e: KeyboardEvent) => {
-      if (e.key === "Escape") fechar();
-    };
-    document.addEventListener("keydown", aoTeclar);
-    return () => document.removeEventListener("keydown", aoTeclar);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [aberto, mobile]);
-
-  // Clique fora fecha o popover
-  useEffect(() => {
-    if (!aberto || mobile) return;
-    const aoClicar = (e: MouseEvent) => {
-      const alvo = e.target as Node;
-      if (
-        painelRef.current &&
-        !painelRef.current.contains(alvo) &&
-        gatilhoRef.current &&
-        !gatilhoRef.current.contains(alvo)
-      ) {
-        fechar();
-      }
-    };
-    document.addEventListener("mousedown", aoClicar);
-    return () => document.removeEventListener("mousedown", aoClicar);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [aberto, mobile]);
-
-  const picker = (
-    <DatePicker
-      value={value}
-      onChange={onChange}
-      opcional={opcional}
-      ocupadas={ocupadas}
-      destacadas={destacadas}
-      desabilitar={desabilitar}
-      rotulo={rotulo}
-      onFechar={fechar}
-    />
-  );
-
   return (
-    <div className={`relative ${className}`}>
+    <div className={className}>
       <span
         id={`${id}-rotulo`}
         className="text-sm font-semibold text-ink"
@@ -146,29 +87,27 @@ export default function DateField({
         </p>
       )}
 
-      {/* Painel mobile */}
-      {mobile &&
-        createPortal(
-          <BottomSheet
-            aberto={aberto}
-            onFechar={fechar}
-            rotulo={rotulo}
-          >
-            <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-1">
-              {picker}
-            </div>
-          </BottomSheet>,
-          document.body,
-        )}
-
-      {/* Popover desktop */}
-      {!mobile && aberto && (
-        <div
-          ref={painelRef}
-          className="absolute left-0 right-0 top-full z-50 mt-2 rounded-3xl border border-line bg-white p-4 shadow-[0_12px_40px_rgba(16,24,40,0.16)] animate-scale-in sm:left-0 sm:right-auto sm:w-[21rem]"
+      {createPortal(
+        <BottomSheet
+          aberto={aberto}
+          onFechar={fechar}
+          rotulo={rotulo}
+          className="sm:max-w-md"
         >
-          {picker}
-        </div>
+          <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-1">
+            <DatePicker
+              value={value}
+              onChange={onChange}
+              opcional={opcional}
+              ocupadas={ocupadas}
+              destacadas={destacadas}
+              desabilitar={desabilitar}
+              rotulo={rotulo}
+              onFechar={fechar}
+            />
+          </div>
+        </BottomSheet>,
+        document.body,
       )}
     </div>
   );
