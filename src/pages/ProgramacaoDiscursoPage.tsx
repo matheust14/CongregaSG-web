@@ -45,22 +45,9 @@ import {
 import type {
   Designacao,
   OradorOpcao,
-  StatusDesignacao,
   TipoOrador,
 } from "../types/designacao";
 import type { Tema } from "../types/tema";
-
-const ROTULO_STATUS: Record<StatusDesignacao, string> = {
-  pendente: "Pendente",
-  aceito: "Aceito",
-  recusado: "Recusado",
-};
-
-const CLASSE_STATUS: Record<StatusDesignacao, string> = {
-  pendente: "bg-amber-100 text-amber-700",
-  aceito: "bg-emerald-100 text-emerald-700",
-  recusado: "bg-red-100 text-red-700",
-};
 
 function mesAtualMm(): string {
   return String(new Date().getMonth() + 1).padStart(2, "0");
@@ -897,11 +884,6 @@ export default function ProgramacaoDiscursoPage() {
                           <div className="flex items-center gap-2">
                             <span className="text-sm font-bold text-ink">
                               {d.dataExibicao}
-                            </span>
-                            <span
-                              className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${CLASSE_STATUS[d.status]}`}
-                            >
-                              {ROTULO_STATUS[d.status]}
                             </span>
                           </div>
                           <p className="mt-0.5 truncate text-sm font-medium text-ink-body">

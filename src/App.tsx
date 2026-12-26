@@ -25,6 +25,9 @@ const ProgramacaoDiscursoPage = lazy(
 const ControleDiscursosPage = lazy(
   () => import("./pages/ControleDiscursosPage"),
 );
+const ProgramacaoIntercambioPage = lazy(
+  () => import("./pages/ProgramacaoIntercambioPage"),
+);
 
 function rotaProtegida(element: ReactNode) {
   return (
@@ -71,6 +74,10 @@ export default function App() {
           <Route
             path="/arranjo-oradores/controle-discursos"
             element={rotaProtegida(<ControleDiscursosPage />)}
+          />
+          <Route
+            path="/arranjo-oradores/intercambio"
+            element={rotaProtegida(<ProgramacaoIntercambioPage />)}
           />
           <Route
             path="/configuracoes"
