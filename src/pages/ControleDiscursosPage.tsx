@@ -12,6 +12,15 @@ import {
 import { exibicaoDeRaw } from "../utils/datas";
 import type { HistoricoDiscurso } from "../types/designacao";
 
+function rotuloMesAno(mesAno: string): string {
+  const [a, m] = mesAno.split("-").map(Number);
+  const texto = new Intl.DateTimeFormat("pt-BR", {
+    month: "long",
+    year: "numeric",
+  }).format(new Date(a, m - 1, 1));
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
 /**
  * Controle de discursos: estatísticas do histórico de designações
  * (últimas designações por orador e última utilização dos temas).
@@ -63,6 +72,28 @@ export default function ControleDiscursosPage() {
       temas: ultimaUtilizacaoPorTema(hs),
       total: filtrados.length,
     };
+  }, [historicos, dataInicio, dataFim]);
+
+  const gruposPorMes = useMemo(() => {
+    const filtrados = (historicos ?? []).filter(
+      (h) =>
+        (!dataInicio || h.dataRaw >= dataInicio) &&
+        (!dataFim || h.dataRaw <= dataFim),
+    );
+    const mapa = new Map<string, HistoricoDiscurso[]>();
+    for (const h of filtrados) {
+      const chave = h.dataRaw.slice(0, 7); // AAAA-MM
+      const lista = mapa.get(chave) ?? [];
+      lista.push(h);
+      mapa.set(chave, lista);
+    }
+    return [...mapa.entries()]
+      .sort(([a], [b]) => b.localeCompare(a))
+      .map(([chave, itens]) => ({
+        chave,
+        itens: [...itens].sort((a, b) => b.dataRaw.localeCompare(a.dataRaw)),
+        rotulo: rotuloMesAno(chave),
+      }));
   }, [historicos, dataInicio, dataFim]);
 
   const carregando = historicos === null;
@@ -167,6 +198,7 @@ export default function ControleDiscursosPage() {
               </p>
             </div>
           ) : (
+          <>
           <div className="animate-fade-up flex flex-col gap-3">
             <div className="rounded-3xl border border-line bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)]">
               <p className="text-xs font-bold uppercase tracking-wide text-ink-faint">
@@ -219,6 +251,49 @@ export default function ControleDiscursosPage() {
               )}
             </div>
           </div>
+
+          {gruposPorMes.length > 0 && (
+            <div className="animate-fade-up flex flex-col gap-3">
+              <p className="px-1 text-xs font-bold uppercase tracking-wide text-ink-faint">
+                Discursos por mês
+              </p>
+              {gruposPorMes.map((g) => (
+                <div
+                  key={g.chave}
+                  className="overflow-hidden rounded-3xl border border-line bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.06)]"
+                >
+                  <div className="flex items-center justify-between border-b border-line px-4 py-3">
+                    <p className="text-sm font-bold text-[#1e4a7a]">{g.rotulo}</p>
+                    <p className="text-xs font-semibold text-ink-faint">
+                      {g.itens.length} discurso{g.itens.length === 1 ? "" : "s"}
+                    </p>
+                  </div>
+                  <ul className="flex flex-col">
+                    {g.itens.map((h) => (
+                      <li
+                        key={`${h.oradorId}-${h.dataRaw}`}
+                        className="flex items-center gap-3 border-b border-line/60 px-4 py-3 last:border-b-0"
+                      >
+                        <span className="w-14 shrink-0 text-sm font-bold text-ink">
+                          {h.dataExibicao}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-semibold text-ink">
+                            {h.oradorNome}
+                          </span>
+                          <span className="block truncate text-xs text-ink-faint">
+                            {h.temaNumero != null && `${h.temaNumero}. `}
+                            {h.temaTitulo}
+                          </span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
+          </>
           )
         ) : null}
       </main>
